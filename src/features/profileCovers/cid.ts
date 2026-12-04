@@ -19,5 +19,5 @@ export const RAW_MULTICODEC_CODE = 0x55
 export function createSourceCidV1Blake3(bytes: Uint8Array): string {
   const hash = blake3(bytes)
   const digest = Digest.create(BLAKE3_MULTIHASH_CODE, hash)
-  return CID.create(1, RAW_MULTICODEC_CODE, digest).toString(base32)
+  return CID.createV1(RAW_MULTICODEC_CODE, digest).toString(base32)
 }

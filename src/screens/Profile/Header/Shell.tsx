@@ -1,4 +1,4 @@
-import {memo, useCallback, useEffect, useMemo} from 'react'
+import {memo, useCallback, useEffect} from 'react'
 import {Pressable, useWindowDimensions, View} from 'react-native'
 import Animated, {
   type AnimatedRef,
@@ -15,7 +15,6 @@ import {useHaptics} from '#/lib/haptics'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'
 import {type Shadow} from '#/state/cache/types'
-import {useSession} from '#/state/session'
 import {LoadingPlaceholder} from '#/view/com/util/LoadingPlaceholder'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {UserBanner} from '#/view/com/util/UserBanner'
@@ -31,7 +30,7 @@ import {IS_IOS} from '#/env'
 import {useActorStatus} from '#/features/liveNow'
 import {
   getProfileCoverBlobUrl,
-  useOwnProfileCoverQuery,
+  useProfileCoverQuery,
 } from '#/features/profileCovers/record'
 import {EditLiveDialog} from '#/features/liveNow/components/EditLiveDialog'
 import {LiveIndicator} from '#/features/liveNow/components/LiveIndicator'
@@ -59,18 +58,22 @@ let ProfileHeaderShell = ({
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
   const ax = useAnalytics()
-  const {currentAccount} = useSession()
-  const isMe = currentAccount?.did === profile.did
   const {width} = useWindowDimensions()
-  const {data: ownCover} = useOwnProfileCoverQuery(isMe)
+  const {data: coverData} = useProfileCoverQuery(profile.did)
   const responsiveBanner =
-    isMe && currentAccount?.pdsUrl && ownCover
-      ? width < 600
-        ? getProfileCoverBlobUrl(currentAccount.pdsUrl, profile.did, ownCover.mobileBanner)
-        : width >= 1600
-          ? getProfileCoverBlobUrl(currentAccount.pdsUrl, profile.did, ownCover.tvBanner)
-          : undefined
-      : undefined
+    coverData && width < 600
+      ? getProfileCoverBlobUrl(
+          coverData.pdsUrl,
+          profile.did,
+          coverData.record.mobileBanner,
+        )
+      : coverData && width >= 1600
+        ? getProfileCoverBlobUrl(
+            coverData.pdsUrl,
+            profile.did,
+            coverData.record.tvBanner,
+          )
+        : undefined
   const bannerUri = responsiveBanner || profile.banner
   const {t: l} = useLingui()
   const {openLightbox} = useLightboxControls()

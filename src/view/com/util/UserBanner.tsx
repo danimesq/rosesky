@@ -18,6 +18,7 @@ import {isCancelledError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {
   type ComposerImage,
+  type ImageMeta,
   compressImage,
   createComposerImage,
 } from '#/state/gallery'
@@ -52,7 +53,7 @@ export function UserBanner({
   moderation?: ModerationUI
   onSelectNewBanner?: (
     img: PickerImage | null,
-    source?: PickerImage,
+    source?: ImageMeta,
     responsive?: {mobile: PickerImage; tv: PickerImage},
   ) => void
 }) {

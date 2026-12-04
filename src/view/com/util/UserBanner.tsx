@@ -89,13 +89,17 @@ export function UserBanner({
         )
       }
       const [desktop, mobile, tv] = await Promise.all(
-        crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
+        crops.map(crop =>
+          compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB),
+        ),
       )
       onSelectNewBanner?.(desktop, original.source, {mobile, tv})
     } catch (e) {
-      if (!isCancelledError(e)) logger.error('Failed to crop banner modes', {error: e})
+      if (!isCancelledError(e)) {
+        logger.error('Failed to crop banner modes', {error: e})
+      }
     }
-  }, [onSelectNewBanner, requestCameraAccessIfNeeded, CROP_MODES])
+  }, [onSelectNewBanner, requestCameraAccessIfNeeded])
 
   const onOpenLibrary = useCallback(async () => {
     if (!(await requestPhotoAccessIfNeeded())) {
@@ -141,7 +145,6 @@ export function UserBanner({
     requestPhotoAccessIfNeeded,
     sheetWrapper,
     editImageDialogControl,
-    CROP_MODES,
   ])
 
   const onRemoveBanner = useCallback(() => {
@@ -168,7 +171,7 @@ export function UserBanner({
       setCroppedModes({})
       setCropStep(0)
     },
-    [onSelectNewBanner, CROP_MODES, cropStep, croppedModes, editImageDialogControl],
+    [onSelectNewBanner, cropStep, croppedModes, editImageDialogControl],
   )
 
   // setUserBanner is only passed as prop on the EditProfile component

@@ -187,7 +187,11 @@ export function getProfileCoverBlobUrl(
 
 /** Read image bytes from data, blob, or native file URIs without fetch(file://). */
 async function readImageBytes(path: string): Promise<Uint8Array> {
-  if (path.startsWith('data:') || path.startsWith('blob:') || /^https?:/.test(path)) {
+  if (
+    path.startsWith('data:') ||
+    path.startsWith('blob:') ||
+    /^https?:/.test(path)
+  ) {
     return new Uint8Array(await (await fetch(path)).arrayBuffer())
   }
 

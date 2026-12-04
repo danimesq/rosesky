@@ -29,7 +29,10 @@
             "accept": [
               "image/jpeg",
               "image/png",
-              "image/webp"
+              "image/webp",
+              "image/heic",
+              "image/heif",
+              "image/gif"
             ],
             "maxSize": 10000000,
             "description": "Sanitized original image before any crop or resize."

@@ -15,8 +15,8 @@
           "sourceWidth",
           "sourceHeight",
           "desktopBannerCid",
-          "mobileCrop",
-          "tvCrop"
+          "mobileBanner",
+          "tvBanner"
         ],
         "properties": {
           "version": {
@@ -54,46 +54,26 @@
             "maxLength": 128,
             "description": "CID of the current standard app.bsky.actor.profile.banner blob; used to detect stale crop settings."
           },
-          "mobileCrop": {
-            "type": "ref",
-            "ref": "#crop"
+          "mobileBanner": {
+            "type": "blob",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "description": "Mobile crop rendition; the original source is preserved separately."
           },
-          "tvCrop": {
-            "type": "ref",
-            "ref": "#crop"
+          "tvBanner": {
+            "type": "blob",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "description": "TV crop rendition; the original source is preserved separately."
           }
-        }
-      }
-    },
-    "crop": {
-      "type": "object",
-      "description": "Normalized crop rectangle in basis points relative to the original source image.",
-      "required": [
-        "x",
-        "y",
-        "width",
-        "height"
-      ],
-      "properties": {
-        "x": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 10000
-        },
-        "y": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 10000
-        },
-        "width": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10000
-        },
-        "height": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10000
         }
       }
     }

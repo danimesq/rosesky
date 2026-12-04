@@ -1,14 +1,15 @@
 import {type l} from '@atproto/lex'
-import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
+import {type AtIdentifierString} from '@atproto/syntax'
 import {upsertProfile} from '@bsky/sdk'
+import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 
+import {com} from '#/lexicons'
 import {uploadBlob} from '#/lib/api'
 import {createServiceClient} from '#/lib/lexClient'
 import {isRecordNotFoundError} from '#/lib/xrpc-error'
+import {type ImageMeta} from '#/state/gallery'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
-import {com} from '#/lexicons'
 import {createSourceCidV1Blake3} from './cid'
-import type {ImageMeta} from '#/state/gallery'
 
 export const PROFILE_COVER_COLLECTION = 'app.rosesky.actor.profilecover'
 
@@ -64,7 +65,7 @@ export function useProfileCoverQuery(did: string) {
       const client = createServiceClient(pds)
       const result = await client
         .call(com.atproto.repo.getRecord, {
-          repo: did,
+          repo: did as AtIdentifierString,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
@@ -74,7 +75,7 @@ export function useProfileCoverQuery(did: string) {
         })
       if (!result) return undefined
       return {
-        record: result.value as ProfileCoverRecord,
+        record: result.value as unknown as ProfileCoverRecord,
         pdsUrl: pds,
       }
     },
@@ -126,7 +127,7 @@ export function useSaveProfileCoverMutation() {
         banner: desktopUpload.blob,
       }))
 
-      const desktopBannerCid = desktopUpload.blob.ref.$link
+      const desktopBannerCid = desktopUpload.blob.cid
 
       const record: ProfileCoverRecord = {
         $type: PROFILE_COVER_COLLECTION,
@@ -142,7 +143,7 @@ export function useSaveProfileCoverMutation() {
 
       const existing = await pdsClient
         .call(com.atproto.repo.getRecord, {
-          repo: currentAccount.did,
+          repo: currentAccount.did as AtIdentifierString,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
@@ -155,7 +156,7 @@ export function useSaveProfileCoverMutation() {
         repo: currentAccount.did,
         collection: PROFILE_COVER_COLLECTION,
         rkey: 'self',
-        record,
+        record: record as unknown as l.LexMap,
         validate: false,
         swapRecord: existing?.cid || null,
       })
@@ -215,7 +216,7 @@ export function getProfileCoverBlobUrl(
 ): string {
   const url = new URL('/xrpc/com.atproto.sync.getBlob', pdsUrl)
   url.searchParams.set('did', did)
-  url.searchParams.set('cid', blob.ref.$link)
+  url.searchParams.set('cid', blob.cid)
   return url.toString()
 }
 

@@ -155,7 +155,7 @@ function DialogInner({
     profile.avatar,
   )
   const [newUserBanner, setNewUserBanner] = useState<
-    ImageMeta | undefined | null
+    (ImageMeta & {source?: ImageMeta}) | undefined | null
   >()
   const [newUserAvatar, setNewUserAvatar] = useState<
     ImageMeta | undefined | null
@@ -222,7 +222,7 @@ function DialogInner({
   )
 
   const onSelectNewBanner = useCallback(
-    (img: ImageMeta | null) => {
+    (img: ImageMeta | null, source?: ImageMeta) => {
       setImageError('')
       if (!img) {
         setNewUserBanner(null)
@@ -230,7 +230,9 @@ function DialogInner({
         return
       }
       try {
-        setNewUserBanner(img)
+        // Keep the untouched picker source attached to the Desktop crop so
+        // the responsive-cover save flow can upload both independently.
+        setNewUserBanner({...img, source})
         setUserBanner(img.path)
       } catch (e: any) {
         setImageError(cleanError(e))

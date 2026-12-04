@@ -10,7 +10,6 @@ import {cleanError} from '#/lib/strings/errors'
 import {isOverMaxGraphemeCount} from '#/lib/strings/helpers'
 import {logger} from '#/logger'
 import {type ImageMeta} from '#/state/gallery'
-import {useSaveProfileCoverMutation} from '#/features/profileCovers/record'
 import {useProfileUpdateMutation} from '#/state/queries/profile'
 import {ErrorMessage} from '#/view/com/util/error/ErrorMessage'
 import {EditableUserAvatar} from '#/view/com/util/UserAvatar'
@@ -29,6 +28,7 @@ import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useSimpleVerificationState} from '#/components/verification'
 import {useAnalytics} from '#/analytics'
+import {useSaveProfileCoverMutation} from '#/features/profileCovers/record'
 import {
   logProfileLinkChanges,
   type ProfileLink,

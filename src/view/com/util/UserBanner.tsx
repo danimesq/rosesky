@@ -44,7 +44,7 @@ export function UserBanner({
   type?: 'labeler' | 'default'
   banner?: string | null
   moderation?: ModerationUI
-  onSelectNewBanner?: (img: PickerImage | null) => void
+  onSelectNewBanner?: (img: PickerImage | null, source?: PickerImage) => void
 }) {
   const t = useTheme()
   const {_} = useLingui()
@@ -65,7 +65,10 @@ export function UserBanner({
       return
     }
 
-    onSelectNewBanner?.(await compressIfNeeded(image, IMAGE_SIZE_CONFIG_2K_1MB))
+    onSelectNewBanner?.(
+      await compressIfNeeded(image, IMAGE_SIZE_CONFIG_2K_1MB),
+      image,
+    )
   }, [onSelectNewBanner, requestCameraAccessIfNeeded])
 
   const onOpenLibrary = useCallback(async () => {
@@ -93,6 +96,7 @@ export function UserBanner({
               }),
               IMAGE_SIZE_CONFIG_2K_1MB,
             ),
+            items[0],
           )
         }
       } else {
@@ -119,7 +123,9 @@ export function UserBanner({
   const onChangeEditImage = useCallback(
     async (image: ComposerImage) => {
       const compressed = await compressImage(image, IMAGE_SIZE_CONFIG_2K_1MB)
-      onSelectNewBanner?.(compressed)
+      // `image.source` is the untouched picker asset; `transformed` is only
+      // the crop returned by the existing Bluesky editor.
+      onSelectNewBanner?.(compressed, image.source)
     },
     [onSelectNewBanner],
   )

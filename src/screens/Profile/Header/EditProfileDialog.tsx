@@ -303,6 +303,7 @@ function DialogInner({
       Toast.show(_(msg({message: 'Profile updated', context: 'toast'})))
     } catch (e: any) {
       logger.error('Failed to update user profile', {message: String(e)})
+      setImageError(cleanError(e))
       // left set on success, so Save stays off while the dialog closes
       isSavingRef.current = false
       setIsSaving(false)

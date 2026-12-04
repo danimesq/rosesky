@@ -153,6 +153,7 @@
     "@growthbook/growthbook": "^1.6.5",
     "@growthbook/growthbook-react": "^1.6.5",
     "@ipld/dag-cbor": "^9.2.7",
+    "@noble/hashes": "1.8.0",
     "@lingui/core": "^5.9.2",
     "@lingui/react": "^5.9.2",
     "@react-native-async-storage/async-storage": "2.2.0",
@@ -290,8 +291,7 @@
     "tlds": "^1.234.0",
     "tldts": "^6.1.46",
     "unicode-segmenter": "0.14.5",
-    "zod": "^3.25.76",
-    "@noble/hashes": "1.8.0"
+    "zod": "^3.25.76"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",

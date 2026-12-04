@@ -1,3 +1,9 @@
+/*
+ * The Jest suite mocks multiformats/cid globally to keep unrelated tests
+ * lightweight. These vectors verify real CID encoding, so use the real module.
+ */
+jest.unmock('multiformats/cid')
+
 import {createSourceCidV1Blake3} from './cid'
 
 function hexToBytes(hex: string) {

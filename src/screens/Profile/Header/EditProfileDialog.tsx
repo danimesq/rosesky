@@ -10,6 +10,7 @@ import {cleanError} from '#/lib/strings/errors'
 import {isOverMaxGraphemeCount} from '#/lib/strings/helpers'
 import {logger} from '#/logger'
 import {type ImageMeta} from '#/state/gallery'
+import {useSaveProfileCoverMutation} from '#/features/profileCovers/record'
 import {useProfileUpdateMutation} from '#/state/queries/profile'
 import {ErrorMessage} from '#/view/com/util/error/ErrorMessage'
 import {EditableUserAvatar} from '#/view/com/util/UserAvatar'
@@ -128,6 +129,7 @@ function DialogInner({
   const verification = useSimpleVerificationState({
     profile,
   })
+  const {mutateAsync: saveProfileCoverMutation} = useSaveProfileCoverMutation()
   const {
     mutateAsync: updateProfileMutation,
     error: updateProfileError,
@@ -155,7 +157,14 @@ function DialogInner({
     profile.avatar,
   )
   const [newUserBanner, setNewUserBanner] = useState<
-    (ImageMeta & {source?: ImageMeta}) | undefined | null
+    | {
+        desktop: ImageMeta
+        source: ImageMeta
+        mobile: ImageMeta
+        tv: ImageMeta
+      }
+    | undefined
+    | null
   >()
   const [newUserAvatar, setNewUserAvatar] = useState<
     ImageMeta | undefined | null
@@ -222,7 +231,11 @@ function DialogInner({
   )
 
   const onSelectNewBanner = useCallback(
-    (img: ImageMeta | null, source?: ImageMeta) => {
+    (
+      img: ImageMeta | null,
+      source?: ImageMeta,
+      responsive?: {mobile: ImageMeta; tv: ImageMeta},
+    ) => {
       setImageError('')
       if (!img) {
         setNewUserBanner(null)
@@ -230,9 +243,10 @@ function DialogInner({
         return
       }
       try {
-        // Keep the untouched picker source attached to the Desktop crop so
-        // the responsive-cover save flow can upload both independently.
-        setNewUserBanner({...img, source})
+        if (!source || !responsive) {
+          throw new Error('The original image and all viewport crops are required')
+        }
+        setNewUserBanner({desktop: img, source, ...responsive})
         setUserBanner(img.path)
       } catch (e: any) {
         setImageError(cleanError(e))
@@ -252,6 +266,9 @@ function DialogInner({
       const written = nextLinks
         ? await writeProfileLinks(profile.did, nextLinks, storedLinks ?? [])
         : undefined
+      if (newUserBanner) {
+        await saveProfileCoverMutation(newUserBanner)
+      }
       await updateProfileMutation({
         profile,
         updates: {
@@ -263,7 +280,7 @@ function DialogInner({
           }),
         },
         newUserAvatar,
-        newUserBanner,
+        newUserBanner: newUserBanner === null ? null : undefined,
       })
       const pronounsChange = describePronounsChange(
         initialPronouns,
@@ -292,6 +309,7 @@ function DialogInner({
     }
   }, [
     updateProfileMutation,
+    saveProfileCoverMutation,
     profile,
     onUpdate,
     control,

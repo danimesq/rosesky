@@ -318,6 +318,9 @@ importers:
       '@ipld/dag-cbor':
         specifier: ^9.2.7
         version: 9.2.7
+      '@noble/hashes':
+        specifier: 1.8.0
+        version: 1.8.0
       '@lingui/core':
         specifier: ^5.9.2
         version: 5.9.5(@lingui/babel-plugin-lingui-macro@5.9.5(@typescript/typescript6@6.0.2)(supports-color@8.1.1))

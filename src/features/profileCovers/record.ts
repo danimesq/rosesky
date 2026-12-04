@@ -106,9 +106,7 @@ export function useSaveProfileCoverMutation() {
         throw new Error('Original image dimensions are missing')
       }
 
-      const sourceBytes = new Uint8Array(
-        await (await fetch(source.path)).arrayBuffer(),
-      )
+      const sourceBytes = await readImageBytes(source.path)
       const sourceCidV1Blake3 = createSourceCidV1Blake3(sourceBytes)
 
       const [sourceUpload, desktopUpload, mobileUpload, tvUpload] =
@@ -181,4 +179,29 @@ export function getProfileCoverBlobUrl(
   url.searchParams.set('did', did)
   url.searchParams.set('cid', blob.ref.$link)
   return url.toString()
+}
+
+
+/** Read image bytes from data, blob, or native file URIs without fetch(file://). */
+async function readImageBytes(path: string): Promise<Uint8Array> {
+  if (path.startsWith('data:') || path.startsWith('blob:') || /^https?:/.test(path)) {
+    return new Uint8Array(await (await fetch(path)).arrayBuffer())
+  }
+
+  const uri = path.startsWith('/') ? `file://${path}` : path
+  return await new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.onload = () => {
+      if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
+        resolve(new Uint8Array(xhr.response as ArrayBuffer))
+      } else {
+        reject(new Error(`Failed to read original profile-cover image: ${xhr.status}`))
+      }
+    }
+    xhr.onerror = () =>
+      reject(new Error('Failed to read original profile-cover image'))
+    xhr.responseType = 'arraybuffer'
+    xhr.open('GET', uri, true)
+    xhr.send(null)
+  })
 }

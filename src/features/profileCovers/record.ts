@@ -127,7 +127,7 @@ export function useSaveProfileCoverMutation() {
         banner: desktopUpload.blob,
       }))
 
-      const desktopBannerCid = desktopUpload.blob.cid
+      const desktopBannerCid = String(desktopUpload.blob.ref)
 
       const record: ProfileCoverRecord = {
         $type: PROFILE_COVER_COLLECTION,
@@ -153,10 +153,10 @@ export function useSaveProfileCoverMutation() {
         })
 
       await pdsClient.call(com.atproto.repo.putRecord, {
-        repo: currentAccount.did,
+        repo: currentAccount.did as AtIdentifierString,
         collection: PROFILE_COVER_COLLECTION,
         rkey: 'self',
-        record: record as unknown as l.LexMap,
+        record,
         validate: false,
         swapRecord: existing?.cid || null,
       })
@@ -216,7 +216,7 @@ export function getProfileCoverBlobUrl(
 ): string {
   const url = new URL('/xrpc/com.atproto.sync.getBlob', pdsUrl)
   url.searchParams.set('did', did)
-  url.searchParams.set('cid', blob.cid)
+  url.searchParams.set('cid', String(blob.ref))
   return url.toString()
 }
 

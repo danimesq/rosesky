@@ -28,7 +28,10 @@ import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {useSimpleVerificationState} from '#/components/verification'
 import {useAnalytics} from '#/analytics'
-import {useSaveProfileCoverMutation} from '#/features/profileCovers/record'
+import {
+  useDeleteProfileCoverMutation,
+  useSaveProfileCoverMutation,
+} from '#/features/profileCovers/record'
 import {
   logProfileLinkChanges,
   type ProfileLink,
@@ -130,6 +133,8 @@ function DialogInner({
     profile,
   })
   const {mutateAsync: saveProfileCoverMutation} = useSaveProfileCoverMutation()
+  const {mutateAsync: deleteProfileCoverMutation} =
+    useDeleteProfileCoverMutation()
   const {
     mutateAsync: updateProfileMutation,
     error: updateProfileError,
@@ -282,6 +287,9 @@ function DialogInner({
         newUserAvatar,
         newUserBanner: newUserBanner === null ? null : undefined,
       })
+      if (newUserBanner === null) {
+        await deleteProfileCoverMutation()
+      }
       const pronounsChange = describePronounsChange(
         initialPronouns,
         pronouns,
@@ -311,6 +319,7 @@ function DialogInner({
   }, [
     updateProfileMutation,
     saveProfileCoverMutation,
+    deleteProfileCoverMutation,
     profile,
     onUpdate,
     control,

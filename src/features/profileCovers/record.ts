@@ -37,13 +37,13 @@ export interface SaveProfileCoverParams {
  * Reading other actors requires resolving their DID document/PDS endpoint;
  * it must not accidentally query the viewer's PDS for somebody else's repo.
  */
-export function useOwnProfileCoverQuery() {
+export function useOwnProfileCoverQuery(enabled = true) {
   const {currentAccount} = useSession()
   const pdsClient = usePdsClient()
 
   return useQuery({
     queryKey: ['profile-cover', currentAccount?.did],
-    enabled: !!currentAccount?.did,
+    enabled: enabled && !!currentAccount?.did,
     queryFn: async () => {
       if (!currentAccount) return undefined
       const result = await pdsClient
@@ -148,4 +148,17 @@ export function useSaveProfileCoverMutation() {
       return record
     },
   })
+}
+
+
+/** Build the public PDS blob URL for a profile-cover rendition. */
+export function getProfileCoverBlobUrl(
+  pdsUrl: string,
+  did: string,
+  blob: l.BlobRef,
+): string {
+  const url = new URL('/xrpc/com.atproto.sync.getBlob', pdsUrl)
+  url.searchParams.set('did', did)
+  url.searchParams.set('cid', blob.ref.$link)
+  return url.toString()
 }

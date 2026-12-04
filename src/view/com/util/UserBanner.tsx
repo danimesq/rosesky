@@ -78,11 +78,12 @@ export function UserBanner({
     const image = await openCamera({})
     if (!image) return
     try {
+      const original = await createComposerImage(image)
       const crops: PickerImage[] = []
       for (const mode of CROP_MODES) {
         crops.push(
           await openCropper({
-            imageUri: image.path,
+            imageUri: original.source.path,
             aspectRatio: mode.aspectRatio,
           }),
         )
@@ -90,7 +91,7 @@ export function UserBanner({
       const [desktop, mobile, tv] = await Promise.all(
         crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
       )
-      onSelectNewBanner?.(desktop, image, {mobile, tv})
+      onSelectNewBanner?.(desktop, original.source, {mobile, tv})
     } catch (e) {
       if (!isCancelledError(e)) logger.error('Failed to crop banner modes', {error: e})
     }
@@ -108,11 +109,12 @@ export function UserBanner({
     try {
       if (IS_NATIVE) {
         if (onSelectNewBanner) {
+          const original = await createComposerImage(items[0])
           const crops: PickerImage[] = []
           for (const mode of CROP_MODES) {
             crops.push(
               await openCropper({
-                imageUri: items[0].path,
+                imageUri: original.source.path,
                 aspectRatio: mode.aspectRatio,
               }),
             )
@@ -120,7 +122,7 @@ export function UserBanner({
           const [desktop, mobile, tv] = await Promise.all(
             crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
           )
-          onSelectNewBanner(desktop, items[0], {mobile, tv})
+          onSelectNewBanner(desktop, original.source, {mobile, tv})
         }
       } else {
         setCroppedModes({})

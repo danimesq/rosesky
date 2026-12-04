@@ -1,0 +1,101 @@
+{
+  "lexicon": 1,
+  "id": "app.rosesky.actor.profilecover",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "description": "Rosesky responsive profile-cover source and non-Desktop crop settings. Desktop remains app.bsky.actor.profile.banner.",
+      "record": {
+        "type": "object",
+        "required": [
+          "version",
+          "source",
+          "sourceCidV1Blake3",
+          "sourceWidth",
+          "sourceHeight",
+          "desktopBannerCid",
+          "mobileCrop",
+          "tvCrop"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1
+          },
+          "source": {
+            "type": "blob",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "maxSize": 10000000,
+            "description": "Sanitized original image before any crop or resize."
+          },
+          "sourceCidV1Blake3": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "CIDv1 raw/BLAKE3/base32 computed over the exact original source bytes. This is not the ATProto blob reference."
+          },
+          "sourceWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "sourceHeight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "desktopBannerCid": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "CID of the current standard app.bsky.actor.profile.banner blob; used to detect stale crop settings."
+          },
+          "mobileCrop": {
+            "type": "ref",
+            "ref": "#crop"
+          },
+          "tvCrop": {
+            "type": "ref",
+            "ref": "#crop"
+          }
+        }
+      }
+    },
+    "crop": {
+      "type": "object",
+      "description": "Normalized crop rectangle in basis points relative to the original source image.",
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        }
+      }
+    }
+  }
+}

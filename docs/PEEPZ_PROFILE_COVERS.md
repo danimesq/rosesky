@@ -72,6 +72,11 @@ The BLAKE3 CID must be computed over the exact bytes uploaded as the original
 blob, after any intentional metadata stripping or normalization. It must not
 be computed over a preview, crop, or re-encoded derivative.
 
+The BLAKE3 multihash code (0x1e) is currently marked draft in the Multicodec
+registry. Keep the algorithm and codec explicit in the field contract, add
+known test vectors, and verify library interoperability before treating these
+identifiers as a permanent cross-network storage contract.
+
 ## Crop representation
 
 Crop rectangles use integer basis points relative to the original image:

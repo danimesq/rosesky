@@ -1,0 +1,218 @@
+ROSESKY GPT CONTRIBUTOR NOTES
+=============================
+
+Purpose
+-------
+This file records concrete integration and CI mistakes encountered while
+implementing Peepz responsive profile covers. Read it before starting a new
+implementation from a clean conversation or making a fresh PR.
+
+These are repository-specific guardrails, not a substitute for inspecting the
+current source, lockfile, generated types, and CI configuration. Some failures
+below describe a mistake made during this implementation; do not assume the
+same API or code still exists without checking the current branch.
+
+NON-NEGOTIABLE WORKFLOW
+----------------------
+
+1. Start from the actual current repository state.
+   - Fetch the target PR, base branch, and current head SHA before editing.
+   - Inspect the relevant source files, package.json, lockfile, generated
+     lexicons, tsconfig files, lint config, and existing tests.
+   - Do not rely on summaries or remembered snippets when the current file can
+     be fetched.
+   - For a parallel PR, branch from the intended base (normally main), not from
+     an unrelated feature branch. Keep the PRs independent unless asked to
+     stack them.
+
+2. Make changes traceable.
+   - Commit every intentional change with a descriptive message.
+   - After committing, verify the branch head SHA and inspect the resulting
+     diff.
+   - Do not say a fix is validated until a CI run for that exact SHA reports
+     its result.
+   - Never merge unless explicitly asked.
+
+3. Treat CI as a matrix, not a single green/red number.
+   - Identify the exact commit SHA behind every run.
+   - Inspect failed jobs and their logs; do not infer causes from the summary
+     count.
+   - Separate source failures from missing external secrets or service
+     credentials.
+   - Re-check queued/in-progress jobs before reporting final counts.
+   - A passing test suite does not imply lint, typechecks, formatting, or
+     platform builds pass.
+
+4. Do not invent APIs or type shapes.
+   - Search existing project usage and inspect installed package declarations
+     before choosing methods or properties.
+   - Check all supported platform typechecks, not only the editor's inferred
+     type or one platform.
+   - Prefer a small typed adapter/helper when an external type has a union or
+     version-specific shape.
+   - Avoid broad casts, double casts, and any/as-any patches used only to silence
+     the compiler. Explain and constrain unavoidable boundary casts.
+
+LESSONS FROM THE PEEPZ IMPLEMENTATION
+-------------------------------------
+
+A. multiformats CID construction and tests
+   - In this repository's installed multiformats version, CID.createV1 is the
+     compatible constructor used by existing code. Do not assume CID.create
+     exists. Verify against the installed package and local usage before
+     changing it.
+   - The Jest setup globally mocks multiformats/cid for unrelated tests. A test
+     intended to verify real CID encoding must explicitly unmock that module
+     (jest.unmock('multiformats/cid')) before importing the implementation.
+   - A test passing against a mock is not proof that the real CID encoder works.
+   - Keep independent known-answer tests for BLAKE3 itself and for the final
+     CID encoding. Use official test vectors and verify the digest bytes, not
+     only a hand-copied expected CID string.
+   - Keep the distinction explicit: the BLAKE3 multihash CID is an additional
+     content identifier. It is not the ATProto PDS blob CID and does not imply
+     IPFS pinning or availability.
+   - The BLAKE3 multihash code used here is draft in the Multicodec registry;
+     do not describe it as universally standardized or silently change it.
+
+B. ATProto DID, BlobRef, and LexMap typing
+   - Do not pass an arbitrary string where the SDK expects the DID template
+     type (did:${string}:${string}) or AtIdentifierString. Inspect the
+     installed @atproto/syntax and SDK signatures. Normalize/validate at the
+     boundary and use the narrowest justified type conversion.
+   - BlobRef is a versioned/union-shaped type in the SDK. Do not assume that
+     every BlobRef has a .ref property. The implementation attempted both
+     .cid and .ref assumptions at different points and still failed CI.
+     Inspect the actual BlobRef and LegacyBlobRef declarations and existing
+     project access patterns, then centralize CID extraction in one typed
+     helper. Handle every union member deliberately.
+   - A named record interface is not automatically assignable to the SDK's
+     LexMap index-signature type. Do not pass it blindly to putRecord. Inspect
+     the method's generated input type and construct/validate a compatible
+     LexMap at the protocol boundary. Keep the application-level record type
+     separately typed.
+   - Do not remove validation or lexicon registration just to silence a CI
+     resolver failure. Determine whether the authority/NSID is published and
+     resolvable, and document the deployment prerequisite. Keep the lexicon
+     source file even if a temporary resolver limitation means it cannot yet
+     be included in a generated online-resolution manifest.
+
+C. Lint and formatting
+   - The repository runs:
+       pnpm lint
+       pnpm prettier
+     The lint script runs oxlint over src and modules, then a Sentry version
+     check. The Prettier script checks the entire repository.
+   - Import sorting is enforced. Four import-order violations remained even
+     after manually rearranging imports. Use the repository's configured
+     autofix/editor integration, then inspect the diff; do not assume visual
+     ordering is sufficient.
+   - Oxlint also reported an unnecessary type assertion and new violations
+     not covered by the suppressions file. Fix the underlying code and update
+     suppressions only when a violation is genuinely intentional and follows
+     repository policy. Never add blanket suppressions to get a green check.
+   - Run Prettier on every changed file and re-run pnpm prettier. A previous
+     check still reported four files, including UserBanner.tsx, after several
+     manual formatting edits.
+   - Do not claim lint is clean based on a partial log or a run from an older
+     commit.
+
+D. React Native / Web crop flow
+   - Reuse existing picker, cropper, compression, and dialog infrastructure
+     instead of introducing a second image-editing stack.
+   - Preserve the original selected image separately from the generated crops.
+     Do not accidentally use the last cropped image as the source for the next
+     ratio.
+   - Keep crop steps sequential when the same editor/cropper is reused, and
+     reset crop state when the source image changes.
+   - Verify native and web paths independently. A successful web path does not
+     establish native correctness, and vice versa.
+   - Keep the standard Bluesky banner field as the Desktop rendition. Do not
+     add a custom Desktop field that Bluesky clients will not understand.
+   - Test cancellation and partial failure paths: cancellation must not save a
+     partial set of renditions, and errors should be logged without turning
+     user cancellation into an error report.
+
+E. ATProto storage and rendering
+   - Upload all blobs before writing records that reference them.
+   - Treat the PDS blob reference as authoritative for ATProto blob retrieval.
+     Do not substitute the supplemental BLAKE3 source CID for the PDS blob CID.
+   - When reading another actor's record, resolve that actor's DID document
+     and use the PDS service endpoint from that document. Do not query the
+     viewer's PDS for someone else's repository.
+   - Guard responsive renditions against stale state. If the standard Desktop
+     banner changes and its CID no longer matches the custom record, ignore
+     the old Mobile/TV renditions.
+   - Check record visibility, deletion, cache invalidation, and failure between
+     the standard profile update and custom-record write. These are separate
+     writes and must not be described as atomic.
+   - Do not assume a 3:1, 2:1, or 16:9 crop will display without additional
+     cropping in the existing fixed-height banner container. Confirm intended
+     rendering dimensions and responsive behavior before changing layout.
+
+F. Lexicons and generated artifacts
+   - Inspect the repository's lexicon generation and verification workflow
+     before editing lexicons.json or generated files.
+   - A custom NSID whose authority is not published may fail CI resolution even
+     when its local JSON schema is valid. Distinguish schema correctness from
+     resolver/publishing availability.
+   - Do not leave generated artifacts stale after changing a lexicon. Run the
+     supported generation/verification commands and inspect all changed files.
+   - Never claim a custom record is interoperable merely because a local
+     Lexicon JSON file exists.
+
+G. CI credentials and external services
+   - The OTA workflow requires an EXPO_TOKEN secret connected to the project's
+     Expo account. A missing token is an environment/configuration failure,
+     not evidence that the feature code failed.
+   - The Claude review workflow requires an Anthropic API key, Claude Code
+     OAuth token, or configured workload identity. Missing credentials make
+     that check fail before review; they do not constitute a code review.
+   - Report these separately from source-code failures. Do not ask users to
+     expose secrets in chat or commit secrets to the repository.
+
+H. Reporting discipline
+   - Report the exact tested SHA and the actual status of each relevant job.
+   - Distinguish passed, failed, skipped, queued, and in-progress checks.
+   - Say "not verified" when no run exists for the latest commit.
+   - Never turn an earlier green run into a claim about a newer commit.
+   - If a workflow is blocked by missing credentials, state which secret or
+     external setup is missing without implying the implementation passed.
+   - Do not pad status reports with stale counts. Fetch current GitHub Actions
+     runs and logs first.
+
+PEEPZ FEATURE CONTRACT TO PRESERVE
+----------------------------------
+
+- One original image is selected by the user.
+- The original bytes remain available and are identified with a BLAKE3 CIDv1.
+- Three independent crops are produced from that original:
+    Desktop: 3:1
+    Mobile:  2:1
+    TV:      16:9
+- Desktop remains the normal Bluesky profile banner field.
+- Mobile and TV are Rosesky-specific renditions.
+- The PDS blob CIDs and the supplemental BLAKE3 source CID are different
+  concepts and must remain separate.
+- Responsive renditions must be ignored when their Desktop reference is stale.
+- Do not merge PR #2 without explicit user approval.
+
+FINAL CHECKLIST BEFORE CALLING A CHANGE DONE
+-------------------------------------------
+
+[ ] Fetched current branch, PR, base, and exact head SHA.
+[ ] Inspected actual SDK/package types and existing usage.
+[ ] Implemented without speculative APIs or broad type casts.
+[ ] Added/updated tests that exercise real implementations, not global mocks.
+[ ] Ran the relevant test suite.
+[ ] Ran pnpm lint.
+[ ] Ran pnpm prettier.
+[ ] Ran pnpm typecheck (iOS, Android, and Web) where applicable.
+[ ] Ran lexicon generation/verification when lexicons changed.
+[ ] Inspected native and web behavior when both are affected.
+[ ] Inspected the final diff and confirmed no unrelated/generated noise.
+[ ] Committed the changes and verified the new SHA.
+[ ] Checked CI for that exact SHA and reported every state accurately.
+[ ] Left merging to the user unless explicitly authorized.
+
+If any box is unchecked, describe the work as incomplete or unverified. Do not
+invent an implementation, a successful test, a passing workflow, or a commit.

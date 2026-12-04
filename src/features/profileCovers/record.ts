@@ -4,7 +4,8 @@ import {upsertProfile} from '@bsky/sdk'
 
 import {uploadBlob} from '#/lib/api'
 import {isRecordNotFoundError} from '#/lib/xrpc-error'
-import {usePdsClient, useSession} from '#/state/session'
+import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
+import {createServiceClient} from '#/lib/lexClient'
 import {com} from '#/lexicons'
 import {createSourceCidV1Blake3} from './cid'
 import type {ImageMeta} from '#/state/gallery'
@@ -31,24 +32,39 @@ export interface SaveProfileCoverParams {
 }
 
 /**
- * Read the custom cover record for the signed-in account.
- *
- * This first client integration intentionally targets the account's own PDS.
- * Reading other actors requires resolving their DID document/PDS endpoint;
- * it must not accidentally query the viewer's PDS for somebody else's repo.
+ * Resolve the actor's PDS from their DID document and read their public
+ * responsive-cover record. Never query the viewer's PDS for another DID.
  */
-export function useOwnProfileCoverQuery(enabled = true) {
-  const {currentAccount} = useSession()
-  const pdsClient = usePdsClient()
+export function useProfileCoverQuery(did: string) {
+  const appviewClient = useAppviewClient()
 
   return useQuery({
-    queryKey: ['profile-cover', currentAccount?.did],
-    enabled: enabled && !!currentAccount?.did,
+    queryKey: ['profile-cover', did],
+    enabled: !!did,
     queryFn: async () => {
-      if (!currentAccount) return undefined
-      const result = await pdsClient
+      const {didDoc} = await appviewClient.call(
+        com.atproto.identity.resolveDid,
+        {did},
+      )
+      const document = didDoc as {
+        service?: Array<{
+          id?: string
+          type?: string
+          serviceEndpoint?: string
+        }>
+      }
+      const pds = document.service?.find(
+        service =>
+          service.type === 'AtprotoPersonalDataServer' &&
+          (service.id === '#atproto_pds' ||
+            service.id?.endsWith('#atproto_pds')),
+      )?.serviceEndpoint
+      if (!pds) return undefined
+
+      const client = createServiceClient(pds)
+      const result = await client
         .call(com.atproto.repo.getRecord, {
-          repo: currentAccount.did,
+          repo: did,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
@@ -56,7 +72,11 @@ export function useOwnProfileCoverQuery(enabled = true) {
           if (isRecordNotFoundError(error)) return undefined
           throw error
         })
-      return result?.value as ProfileCoverRecord | undefined
+      if (!result) return undefined
+      return {
+        record: result.value as ProfileCoverRecord,
+        pdsUrl: pds,
+      }
     },
   })
 }

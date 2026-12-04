@@ -82,12 +82,12 @@ export function useProfileCoverQuery(did: string) {
 }
 
 /**
- * Uploads the untouched source and Desktop rendition, then writes the
- * standard Bluesky banner and the Rosesky-only Mobile/TV crop metadata.
+ * Uploads the untouched source and all three renditions, then writes the
+ * standard Bluesky Desktop banner and Rosesky-only Mobile/TV blob references.
  *
  * The operations are deliberately ordered so the custom record never points
- * at a source blob that has not been uploaded. The standard banner and custom
- * record are separate writes, so a failed second write is surfaced to caller.
+ * at blobs that have not been uploaded. The standard banner and custom record
+ * are separate writes, so a failed second write is surfaced to the caller.
  */
 export function useSaveProfileCoverMutation() {
   const {currentAccount} = useSession()

@@ -10,8 +10,12 @@ import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
-import {Pencil_Stroke2_Corner2_Rounded as PencilIcon} from '#/components/icons/Pencil'
-import {PlusSmall_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
+import {
+  Pencil_Stroke2_Corner2_Rounded as PencilIcon,
+} from '#/components/icons/Pencil'
+import {
+  PlusSmall_Stroke2_Corner0_Rounded as PlusIcon,
+} from '#/components/icons/Plus'
 import {InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'
@@ -249,7 +253,9 @@ function DialogInner({
       }
       try {
         if (!source || !responsive) {
-          throw new Error('The original image and all viewport crops are required')
+          throw new Error(
+            'The original image and all viewport crops are required',
+          )
         }
         setNewUserBanner({desktop: img, source, ...responsive})
         setUserBanner(img.path)

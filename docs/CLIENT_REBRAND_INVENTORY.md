@@ -6,7 +6,7 @@
 
 ## 🌈 1. Project lineage and upstream source
 
-the rebranded client is an independently branded client derived from the Bluesky Social application. Keep this lineage documented after the product identity is separated from the Bluesky brand.
+This guide covers independently branding a client derived from the Bluesky Social application while preserving upstream lineage and network compatibility.
 
 - **Original upstream source:** https://github.com/bluesky-social/social-app
 - **Upstream project:** Bluesky Social App (`bluesky-social/social-app`)

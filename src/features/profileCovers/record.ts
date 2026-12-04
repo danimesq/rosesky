@@ -7,7 +7,6 @@ import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {usePdsClient, useSession} from '#/state/session'
 import {com} from '#/lexicons'
 import {createSourceCidV1Blake3} from './cid'
-import type {NormalizedCrop} from './crop'
 import type {ImageMeta} from '#/state/gallery'
 
 export const PROFILE_COVER_COLLECTION = 'app.rosesky.actor.profilecover'
@@ -20,15 +19,15 @@ export interface ProfileCoverRecord {
   sourceWidth: number
   sourceHeight: number
   desktopBannerCid: string
-  mobileCrop: NormalizedCrop
-  tvCrop: NormalizedCrop
+  mobileBanner: l.BlobRef
+  tvBanner: l.BlobRef
 }
 
 export interface SaveProfileCoverParams {
   source: ImageMeta
   desktop: ImageMeta
-  mobileCrop: NormalizedCrop
-  tvCrop: NormalizedCrop
+  mobile: ImageMeta
+  tv: ImageMeta
 }
 
 /**
@@ -79,8 +78,8 @@ export function useSaveProfileCoverMutation() {
     mutationFn: async ({
       source,
       desktop,
-      mobileCrop,
-      tvCrop,
+      mobile,
+      tv,
     }: SaveProfileCoverParams) => {
       if (!currentAccount) throw new Error('Not logged in')
       if (!source.width || !source.height) {
@@ -92,10 +91,13 @@ export function useSaveProfileCoverMutation() {
       )
       const sourceCidV1Blake3 = createSourceCidV1Blake3(sourceBytes)
 
-      const [sourceUpload, desktopUpload] = await Promise.all([
-        uploadBlob(pdsClient, source.path, source.mime),
-        uploadBlob(pdsClient, desktop.path, desktop.mime),
-      ])
+      const [sourceUpload, desktopUpload, mobileUpload, tvUpload] =
+        await Promise.all([
+          uploadBlob(pdsClient, source.path, source.mime),
+          uploadBlob(pdsClient, desktop.path, desktop.mime),
+          uploadBlob(pdsClient, mobile.path, mobile.mime),
+          uploadBlob(pdsClient, tv.path, tv.mime),
+        ])
 
       // Desktop remains the standard Bluesky profile banner.
       await pdsClient.call(upsertProfile, async existing => ({
@@ -113,8 +115,8 @@ export function useSaveProfileCoverMutation() {
         sourceWidth: source.width,
         sourceHeight: source.height,
         desktopBannerCid,
-        mobileCrop,
-        tvCrop,
+        mobileBanner: mobileUpload.blob,
+        tvBanner: tvUpload.blob,
       }
 
       const existing = await pdsClient

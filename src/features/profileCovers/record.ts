@@ -122,7 +122,7 @@ export function useSaveProfileCoverMutation() {
         ])
 
       // Desktop remains the standard Bluesky profile banner.
-      await pdsClient.call(upsertProfile, async existing => ({
+      await pdsClient.call(upsertProfile, existing => ({
         ...(existing || {}),
         banner: desktopUpload.blob,
       }))

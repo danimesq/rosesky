@@ -1,7 +1,9 @@
+import {type l} from '@atproto/lex'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 import {upsertProfile} from '@bsky/sdk'
 
 import {uploadBlob} from '#/lib/api'
+import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {usePdsClient, useSession} from '#/state/session'
 import {com} from '#/lexicons'
 import {createSourceCidV1Blake3} from './cid'
@@ -13,7 +15,7 @@ export const PROFILE_COVER_COLLECTION = 'app.rosesky.actor.profilecover'
 export interface ProfileCoverRecord {
   $type: typeof PROFILE_COVER_COLLECTION
   version: 1
-  source: unknown
+  source: l.BlobRef
   sourceCidV1Blake3: string
   sourceWidth: number
   sourceHeight: number
@@ -51,7 +53,10 @@ export function useOwnProfileCoverQuery() {
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
-        .catch(() => undefined)
+        .catch(error => {
+          if (isRecordNotFoundError(error)) return undefined
+          throw error
+        })
       return result?.value as ProfileCoverRecord | undefined
     },
   })
@@ -98,9 +103,7 @@ export function useSaveProfileCoverMutation() {
         banner: desktopUpload.blob,
       }))
 
-      const desktopBannerCid = (
-        desktopUpload.blob as {ref: {$link: string}}
-      ).ref.$link
+      const desktopBannerCid = desktopUpload.blob.ref.$link
 
       const record: ProfileCoverRecord = {
         $type: PROFILE_COVER_COLLECTION,
@@ -120,13 +123,17 @@ export function useSaveProfileCoverMutation() {
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
-        .catch(() => undefined)
+        .catch(error => {
+          if (isRecordNotFoundError(error)) return undefined
+          throw error
+        })
 
       await pdsClient.call(com.atproto.repo.putRecord, {
         repo: currentAccount.did,
         collection: PROFILE_COVER_COLLECTION,
         rkey: 'self',
         record,
+        validate: false,
         swapRecord: existing?.cid || null,
       })
 

@@ -15,6 +15,7 @@ import {useHaptics} from '#/lib/haptics'
 import {getHomeNavigationAction} from '#/lib/routes/navigation'
 import {type NavigationProp} from '#/lib/routes/types'
 import {type Shadow} from '#/state/cache/types'
+import {useSession} from '#/state/session'
 import {LoadingPlaceholder} from '#/view/com/util/LoadingPlaceholder'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {UserBanner} from '#/view/com/util/UserBanner'
@@ -58,6 +59,8 @@ let ProfileHeaderShell = ({
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
   const ax = useAnalytics()
+  const {currentAccount} = useSession()
+  const isMe = currentAccount?.did === profile.did
   const {width} = useWindowDimensions()
   const {data: coverData} = useProfileCoverQuery(profile.did)
   const bannerCid = profile.banner?.split('/').pop()?.split('@')[0]

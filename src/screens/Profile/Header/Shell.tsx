@@ -60,14 +60,17 @@ let ProfileHeaderShell = ({
   const ax = useAnalytics()
   const {width} = useWindowDimensions()
   const {data: coverData} = useProfileCoverQuery(profile.did)
+  const bannerCid = profile.banner?.split('/').pop()?.split('@')[0]
+  const hasCurrentCover =
+    !!coverData && bannerCid === coverData.record.desktopBannerCid
   const responsiveBanner =
-    coverData && width < 600
+    hasCurrentCover && coverData && width < 600
       ? getProfileCoverBlobUrl(
           coverData.pdsUrl,
           profile.did,
           coverData.record.mobileBanner,
         )
-      : coverData && width >= 1600
+      : hasCurrentCover && coverData && width >= 1600
         ? getProfileCoverBlobUrl(
             coverData.pdsUrl,
             profile.did,

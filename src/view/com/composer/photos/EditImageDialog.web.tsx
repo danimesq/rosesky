@@ -94,7 +94,7 @@ function DialogInner({
       {image && (
         <EditImageInner
           saveRef={ref}
-          key={image.source.id}
+          key={`${image.source.id}-${aspectRatio ?? 'free'}`}
           image={image}
           onChange={onChange}
           circularCrop={circularCrop}

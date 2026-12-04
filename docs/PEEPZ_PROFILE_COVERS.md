@@ -152,3 +152,35 @@ target the user's own PDS.
 - [ ] Read extension records from the account's PDS.
 - [ ] Handle partial writes, stale crops, missing blobs, and unknown versions.
 - [ ] Add tests for CID encoding, crop bounds, and fallback behavior.
+
+
+## Initial implementation status
+
+The current branch now contains:
+
+- A BLAKE3-256 to CIDv1/raw/base32 helper using `@noble/hashes` and
+  `multiformats`.
+- Official BLAKE3 empty-input and `abc` digest/CID test vectors.
+- Normalized crop validation and conversion to source-image pixel coordinates,
+  with unit tests.
+- A PDS read/write hook for the signed-in account. It uploads the original
+  source blob and Desktop rendition, updates the standard profile banner,
+  then writes the custom record with `validate: false` for the unknown custom
+  Lexicon case and record-swap protection.
+- The custom Lexicon registered in the repository's `lexicons.json`.
+
+Still outstanding before this can be considered a complete feature:
+
+- The visual crop editor and its integration into `EditProfileDialog`.
+- A source-preserving picker path. The existing banner picker crops to 3:1
+  before returning its image, so it cannot yet supply the untouched original.
+- Reading another actor's custom record via that actor's DID-document PDS
+  endpoint. The first query hook deliberately reads only the signed-in
+  account's own repo.
+- Rendering Mobile/TV crops in `ProfileHeader`, including a reliable
+  large-screen/TV viewport policy.
+- Running the repository's generated-Lexicon, typecheck, lint, and Jest suites.
+
+The write helper is an integration primitive, not yet connected to the profile
+editor UI. Do not expose it as a finished user-facing workflow until the
+remaining items are implemented and tested.

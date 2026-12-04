@@ -1,5 +1,7 @@
 # Bluesky Social App
 
+> AI-assisted contributors: read the [GPT contributor guardrails](./docs/GPT.txt) before planning or implementing changes. This file records repository-specific integration, typing, testing, and CI pitfalls that must be checked against the current code.
+
 Welcome friends! This is the codebase for the Bluesky Social app.
 
 Get the app itself:
@@ -44,9 +46,9 @@ The Bluesky Social application encompasses a set of schemas and APIs built in th
 - Stay away from PRs like...
   - Changing "Post" to "Skeet."
   - Refactoring the codebase, e.g., to replace React Query with Redux Toolkit or something.
-  - Adding entirely new features without prior discussion. 
+  - Adding entirely new features without prior discussion.
 
-Remember, we serve a wide community of users. Our day-to-day involves us constantly asking "which top priority is our top priority." If you submit well-written PRs that solve problems concisely, that's an awesome contribution. Otherwise, as much as we'd love to accept your ideas and contributions, we really don't have the bandwidth. That's what forking is for!
+Remember, we serve a wide community of users. Our day-to-day involves us constantly asking "which top priority is our top priority." If you submit well-written PRs that solve problems concisely, that's an awesome contribution. Otherwise, as much as we'd love to accept your ideas, we really don't have the bandwidth. That's what forking is for!
 
 ## Forking guidelines
 
@@ -83,7 +85,8 @@ It does not cover every file. Certain images, icons, fonts, and brand assets are
 by third parties, or are trademarks, and are carved out — see [./ASSETS.md](./ASSETS.md). Required
 third-party attribution notices are collected in [./NOTICE.md](./NOTICE.md).
 
-Bluesky Social PBC has committed to a software patent non-aggression pledge. For details see [the original announcement](https://bsky.social/about/blog/10-01-2025-patent-pledge).
+Bluesky Social PBC has committed to a software patent non-aggression pledge. For details see
+[the original announcement](https://bsky.social/about/blog/10-01-2025-patent-pledge).
 
 ## P.S.
 

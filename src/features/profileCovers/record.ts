@@ -107,6 +107,9 @@ export function useSaveProfileCoverMutation() {
       }
 
       const sourceBytes = await readImageBytes(source.path)
+      if (sourceBytes.byteLength > 10_000_000) {
+        throw new Error('The original cover image must be 10 MB or smaller')
+      }
       const sourceCidV1Blake3 = createSourceCidV1Blake3(sourceBytes)
 
       const [sourceUpload, desktopUpload, mobileUpload, tvUpload] =

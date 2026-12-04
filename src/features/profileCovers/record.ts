@@ -182,15 +182,22 @@ export function useDeleteProfileCoverMutation() {
   return useMutation({
     mutationFn: async () => {
       if (!currentAccount) throw new Error('Not logged in')
-      await pdsClient
-        .call(com.atproto.repo.deleteRecord, {
+      const existing = await pdsClient
+        .call(com.atproto.repo.getRecord, {
           repo: currentAccount.did,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
         .catch(error => {
-          if (!isRecordNotFoundError(error)) throw error
+          if (isRecordNotFoundError(error)) return undefined
+          throw error
         })
+      if (!existing) return
+      await pdsClient.call(com.atproto.repo.deleteRecord, {
+        repo: currentAccount.did,
+        collection: PROFILE_COVER_COLLECTION,
+        rkey: 'self',
+      })
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({

@@ -172,6 +172,34 @@ export function useSaveProfileCoverMutation() {
 }
 
 
+
+/** Remove responsive renditions when the user removes their standard banner. */
+export function useDeleteProfileCoverMutation() {
+  const {currentAccount} = useSession()
+  const pdsClient = usePdsClient()
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async () => {
+      if (!currentAccount) throw new Error('Not logged in')
+      await pdsClient
+        .call(com.atproto.repo.deleteRecord, {
+          repo: currentAccount.did,
+          collection: PROFILE_COVER_COLLECTION,
+          rkey: 'self',
+        })
+        .catch(error => {
+          if (!isRecordNotFoundError(error)) throw error
+        })
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ['profile-cover', currentAccount?.did],
+      })
+    },
+  })
+}
+
 /** Build the public PDS blob URL for a profile-cover rendition. */
 export function getProfileCoverBlobUrl(
   pdsUrl: string,

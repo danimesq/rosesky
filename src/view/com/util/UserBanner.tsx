@@ -76,7 +76,9 @@ export function UserBanner({
       return
     }
     const image = await openCamera({})
-    if (!image) return
+    if (!image) {
+      return
+    }
     try {
       const original = await createComposerImage(image)
       const crops: PickerImage[] = []
@@ -124,7 +126,9 @@ export function UserBanner({
             )
           }
           const [desktop, mobile, tv] = await Promise.all(
-            crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
+            crops.map(crop =>
+              compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB),
+            ),
           )
           onSelectNewBanner(desktop, original.source, {mobile, tv})
         }

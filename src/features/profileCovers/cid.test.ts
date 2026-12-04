@@ -10,7 +10,7 @@ describe('createSourceCidV1Blake3', () => {
   it('matches the BLAKE3-256 empty-input test vector', () => {
     const cid = createSourceCidV1Blake3(new Uint8Array())
     expect(cid).toBe(
-      'bafkr4ihp2p6x7l4p5k6y5w3p6w2m6xq6y5z4x3q2p7v6n5m4k3j2h1g0',
+      'bafkr4ifpcne3t5pzugtkaqcn5i3nzskjtpfslsnnyejlpte2spfoihzsmi',
     )
   })
 
@@ -20,8 +20,8 @@ describe('createSourceCidV1Blake3', () => {
       '6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85',
     )
     expect(digest).toHaveLength(32)
-    expect(createSourceCidV1Blake3(new TextEncoder().encode('abc'))).toMatch(
-      /^bafkr4/,
+    expect(createSourceCidV1Blake3(new TextEncoder().encode('abc'))).toBe(
+      'bafkr4ideg6z2yocgkez77nr3outtvdnvjdcvqrs5phnqh7jvtrwnlpm5qu',
     )
   })
 })

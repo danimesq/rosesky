@@ -263,6 +263,13 @@ export function UserBanner({
         image={rawImage}
         onChange={onChangeEditImage}
         key={`${rawImage?.source.id ?? 'banner'}-${cropStep}`}
+        title={
+          cropStep === 0
+            ? _(msg`Desktop cover`)
+            : cropStep === 1
+              ? _(msg`Mobile cover`)
+              : _(msg`TV cover`)
+        }
         aspectRatio={CROP_MODES[cropStep].aspectRatio}
       />
     </>

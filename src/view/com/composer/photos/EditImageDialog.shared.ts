@@ -6,5 +6,6 @@ export type EditImageDialogProps = {
   image?: ComposerImage
   onChange: (next: ComposerImage) => void
   aspectRatio?: number
+  title?: string
   circularCrop?: boolean
 }

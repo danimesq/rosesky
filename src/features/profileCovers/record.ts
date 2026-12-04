@@ -143,7 +143,7 @@ export function useSaveProfileCoverMutation() {
 
       const existing = await pdsClient
         .call(com.atproto.repo.getRecord, {
-          repo: currentAccount.did as AtIdentifierString,
+          repo: currentAccount.did,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
@@ -171,8 +171,6 @@ export function useSaveProfileCoverMutation() {
     },
   })
 }
-
-
 
 /** Remove responsive renditions when the user removes their standard banner. */
 export function useDeleteProfileCoverMutation() {
@@ -220,8 +218,9 @@ export function getProfileCoverBlobUrl(
   return url.toString()
 }
 
-
-/** Read image bytes from data, blob, or native file URIs without fetch(file://). */
+/**
+ * Read image bytes from data, blob, or native file URIs without fetch(file://).
+ */
 async function readImageBytes(path: string): Promise<Uint8Array> {
   if (
     path.startsWith('data:') ||
@@ -238,7 +237,11 @@ async function readImageBytes(path: string): Promise<Uint8Array> {
       if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
         resolve(new Uint8Array(xhr.response as ArrayBuffer))
       } else {
-        reject(new Error(`Failed to read original profile-cover image: ${xhr.status}`))
+        reject(
+          new Error(
+            `Failed to read original profile-cover image: ${xhr.status}`,
+          ),
+        )
       }
     }
     xhr.onerror = () =>

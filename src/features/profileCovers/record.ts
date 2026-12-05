@@ -55,7 +55,6 @@ function isProfileCoverRecord(value: unknown): value is ProfileCoverRecord {
   return (
     value.$type === PROFILE_COVER_COLLECTION &&
     value.version === 1 &&
-    isBlobRef(value.source) &&
     typeof value.sourceCidV1Blake3 === 'string' &&
     value.sourceCidV1Blake3.length > 0 &&
     isPositiveInteger(value.sourceWidth) &&
@@ -75,7 +74,6 @@ function getBlobCid(blob: l.BlobRef): string {
 export interface ProfileCoverRecord {
   $type: typeof PROFILE_COVER_COLLECTION
   version: 1
-  source: l.BlobRef
   sourceCidV1Blake3: string
   sourceWidth: number
   sourceHeight: number
@@ -135,8 +133,8 @@ export function useProfileCoverQuery(did: string) {
 }
 
 /**
- * Uploads the untouched source and all three renditions, then writes the
- * standard Bluesky Desktop banner and Rosesky-only Mobile/TV blob references.
+ * Hashes the untouched source locally, uploads only the three renditions,
+ * then writes the standard Bluesky Desktop banner and Mobile/TV blob refs.
  *
  * The operations are deliberately ordered so the custom record never points
  * at blobs that have not been uploaded. The standard banner and custom record
@@ -167,13 +165,12 @@ export function useSaveProfileCoverMutation() {
       }
       const sourceCidV1Blake3 = createSourceCidV1Blake3(sourceBytes)
 
-      const [sourceUpload, desktopUpload, mobileUpload, tvUpload] =
-        await Promise.all([
-          uploadBlob(pdsClient, source.path, source.mime),
-          uploadBlob(pdsClient, desktop.path, desktop.mime),
-          uploadBlob(pdsClient, mobile.path, mobile.mime),
-          uploadBlob(pdsClient, tv.path, tv.mime),
-        ])
+      // The original is never uploaded. Only the three renditions go to PDS.
+      const [desktopUpload, mobileUpload, tvUpload] = await Promise.all([
+        uploadBlob(pdsClient, desktop.path, desktop.mime),
+        uploadBlob(pdsClient, mobile.path, mobile.mime),
+        uploadBlob(pdsClient, tv.path, tv.mime),
+      ])
 
       // Desktop remains the standard Bluesky profile banner.
       await pdsClient.call(upsertProfile, existing => ({
@@ -186,7 +183,6 @@ export function useSaveProfileCoverMutation() {
       const record: ProfileCoverRecord = {
         $type: PROFILE_COVER_COLLECTION,
         version: 1,
-        source: sourceUpload.blob,
         sourceCidV1Blake3,
         sourceWidth: source.width,
         sourceHeight: source.height,
@@ -209,7 +205,6 @@ export function useSaveProfileCoverMutation() {
       const lexRecord: l.LexMap = {
         $type: record.$type,
         version: record.version,
-        source: record.source,
         sourceCidV1Blake3: record.sourceCidV1Blake3,
         sourceWidth: record.sourceWidth,
         sourceHeight: record.sourceHeight,

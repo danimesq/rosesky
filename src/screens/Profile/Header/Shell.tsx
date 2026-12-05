@@ -22,9 +22,7 @@ import {UserBanner} from '#/view/com/util/UserBanner'
 import {atoms as a, platform, useBreakpoints, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
-import {
-  ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon,
-} from '#/components/icons/Arrow'
+import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon} from '#/components/icons/Arrow'
 import {useLightboxControls} from '#/components/Lightbox/state'
 import {LabelsOnMe} from '#/components/moderation/LabelsOnMe'
 import {ProfileHeaderAlerts} from '#/components/moderation/ProfileHeaderAlerts'
@@ -186,9 +184,7 @@ let ProfileHeaderShell = ({
         <GrowableBanner
           testID={bannerUri ? 'userBannerImage' : 'userBannerFallback'}
           label={
-            bannerUri
-              ? l`View profile banner`
-              : l`Profile banner placeholder`
+            bannerUri ? l`View profile banner` : l`Profile banner placeholder`
           }
           onPress={isPlaceholderProfile ? undefined : onPressBanner}
           bannerRef={bannerRef}

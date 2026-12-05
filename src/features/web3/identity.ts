@@ -47,8 +47,7 @@ export function extractAtprotoBlobCid(
     const url = new URL(imageUrl)
     const pathSegment = url.pathname.split('/').filter(Boolean).at(-1)
     const candidate =
-      url.searchParams.get('cid') ??
-      pathSegment?.split('@', 1)[0]
+      url.searchParams.get('cid') ?? pathSegment?.split('@', 1)[0]
 
     if (!candidate) return undefined
     return CID.parse(candidate).toString()

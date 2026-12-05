@@ -126,8 +126,7 @@ export function useEnsEthereumAddressForHandle(handle: string) {
   return useQuery({
     queryKey: ['web3', 'ens-address', handle, rootName, fullName],
     enabled: !!rootName,
-    queryFn: ({signal}) =>
-      resolveEnsEthereumAddressForHandle(handle, signal),
+    queryFn: ({signal}) => resolveEnsEthereumAddressForHandle(handle, signal),
     staleTime: 72 * 60 * 60 * 1000,
     gcTime: 72 * 60 * 60 * 1000,
     retry: false,

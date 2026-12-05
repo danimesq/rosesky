@@ -21,7 +21,7 @@ infers an address from the handle text itself.
 
 The initial resolver is ENSData's public HTTP API:
 
-`https://api.ensdata.net/{ens-name}`
+`https://ensdata.net/{ens-name}`
 
 It requires no API key. Rosesky validates the returned address as a
 40-hex-character Ethereum address before exposing the copy action. Missing,

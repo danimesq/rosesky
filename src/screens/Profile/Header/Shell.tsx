@@ -313,8 +313,9 @@ let ProfileHeaderShell = ({
               minHeight: portraitBackgroundHeight,
             },
           ]}>
-          {bannerUri ? (
+          {!isPlaceholderProfile && bannerUri ? (
             <Pressable
+              testID="userBannerImage"
               accessibilityRole="image"
               accessibilityLabel={l`View ${profile.handle}'s banner`}
               accessibilityHint=""
@@ -336,6 +337,7 @@ let ProfileHeaderShell = ({
             </Pressable>
           ) : (
             <View
+              testID="userBannerFallback"
               pointerEvents="none"
               style={[
                 a.absolute,

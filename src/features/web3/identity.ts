@@ -2,7 +2,7 @@ import {useQuery} from '@tanstack/react-query'
 import {CID} from 'multiformats/cid'
 
 const ENS_XYZ_SUFFIX = '.eth.xyz'
-const ENS_DATA_API = 'https://api.ensdata.net'
+const ENS_DATA_API = 'https://ensdata.net'
 
 /**
  * Map an ATProto handle like "en.alice.eth.xyz" to its full ENS name

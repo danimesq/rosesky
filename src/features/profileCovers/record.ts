@@ -17,9 +17,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-function isPdsService(
-  value: unknown,
-): value is {
+function isPdsService(value: unknown): value is {
   id: string
   type: 'AtprotoPersonalDataServer'
   serviceEndpoint: string
@@ -46,11 +44,7 @@ function isBlobRef(value: unknown): value is l.BlobRef {
 }
 
 function isPositiveInteger(value: unknown): value is number {
-  return (
-    typeof value === 'number' &&
-    Number.isSafeInteger(value) &&
-    value > 0
-  )
+  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
 }
 
 /**

@@ -111,7 +111,7 @@
     "icons:generate": "node ./scripts/icons/generate.mts",
     "icons:check": "node ./scripts/icons/generate.mts --check",
     "icons:test": "node --test ./scripts/icons/lib.test.mts",
-    "prettier": "prettier --write src/components/Lightbox/chrome/ImageMenu.tsx src/features/web3/identity.test.ts src/features/web3/identity.ts src/screens/Profile/Header/Shell.tsx && git diff -- src/components/Lightbox/chrome/ImageMenu.tsx src/features/web3/identity.test.ts src/features/web3/identity.ts src/screens/Profile/Header/Shell.tsx"
+    "prettier": "prettier --check ."
   },
   "dependencies": {
     "@atproto/common-web": "0.5.10",

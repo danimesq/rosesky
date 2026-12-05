@@ -143,12 +143,18 @@ C. Lint and formatting
      not covered by the suppressions file. Fix the underlying code and update
      suppressions only when a violation is genuinely intentional and follows
      repository policy. Never add blanket suppressions to get a green check.
-   - Run Prettier on every changed file and re-run pnpm prettier. A previous
-     check still reported four files, including UserBanner.tsx, after several
-     manual formatting edits.
-   - `prettier.config.ts` sets `bracketSpacing: false`; inline objects must
-     not have spaces immediately inside braces (for example, `{key: value}`).
-     A new crop test violated this despite looking conventionally formatted.
+   - Run Prettier on every changed file and re-run `pnpm prettier`. Prettier
+     may collapse multiline calls, callback expressions, type-guard
+     signatures, imports, and ternaries when they fit the configured width.
+     Do not manually preserve line breaks for visual preference.
+   - `prettier.config.ts` sets `bracketSpacing: false`: object literals have
+     no spaces immediately inside braces, but still keep a space after each
+     colon. Use `{key: value}`, not `{ key: value }` or `{key:value}`.
+   - When the CI check lists files but not the formatting diff, run
+     `pnpm exec prettier --write <reported-files>` in a disposable worktree
+     and inspect `git diff -- <reported-files>`. Apply that exact formatter
+     output, then rerun `pnpm prettier`; never leave the check script in
+     write mode.
    - Prettier failures and Oxlint import-sort failures are separate. Run the
      configured autofix, inspect its diff, then run Prettier and inspect every
      remaining path instead of guessing at formatting by eye.

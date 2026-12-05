@@ -20,6 +20,7 @@ import {
   type ComposerImage,
   compressImage,
   createComposerImage,
+  type ImageMeta,
 } from '#/state/gallery'
 import {EditImageDialog} from '#/view/com/composer/photos/EditImageDialog'
 import {EventStopper} from '#/view/com/util/EventStopper'
@@ -35,6 +36,12 @@ import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/Tra
 import * as Menu from '#/components/Menu'
 import {IS_ANDROID, IS_NATIVE} from '#/env'
 
+const CROP_MODES = [
+  {key: 'desktop', aspectRatio: 3 / 1},
+  {key: 'mobile', aspectRatio: 2 / 1},
+  {key: 'tv', aspectRatio: 16 / 9},
+] as const
+
 export function UserBanner({
   type,
   banner,
@@ -44,7 +51,11 @@ export function UserBanner({
   type?: 'labeler' | 'default'
   banner?: string | null
   moderation?: ModerationUI
-  onSelectNewBanner?: (img: PickerImage | null) => void
+  onSelectNewBanner?: (
+    img: PickerImage | null,
+    source?: ImageMeta,
+    responsive?: {mobile: PickerImage; tv: PickerImage},
+  ) => void
 }) {
   const t = useTheme()
   const {_} = useLingui()
@@ -52,20 +63,42 @@ export function UserBanner({
   const {requestPhotoAccessIfNeeded} = usePhotoLibraryPermission()
   const sheetWrapper = useSheetWrapper()
   const [rawImage, setRawImage] = useState<ComposerImage | undefined>()
+  const [cropStep, setCropStep] = useState(0)
+  const [croppedModes, setCroppedModes] = useState<{
+    desktop?: PickerImage
+    mobile?: PickerImage
+    tv?: PickerImage
+  }>({})
   const editImageDialogControl = useDialogControl()
 
   const onOpenCamera = useCallback(async () => {
     if (!(await requestCameraAccessIfNeeded())) {
       return
     }
-    const image = await openCamera({
-      aspect: [3, 1],
-    })
+    const image = await openCamera({})
     if (!image) {
       return
     }
-
-    onSelectNewBanner?.(await compressIfNeeded(image, IMAGE_SIZE_CONFIG_2K_1MB))
+    try {
+      const original = await createComposerImage(image)
+      const crops: PickerImage[] = []
+      for (const mode of CROP_MODES) {
+        crops.push(
+          await openCropper({
+            imageUri: original.source.path,
+            aspectRatio: mode.aspectRatio,
+          }),
+        )
+      }
+      const [desktop, mobile, tv] = await Promise.all(
+        crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
+      )
+      onSelectNewBanner?.(desktop, original.source, {mobile, tv})
+    } catch (e) {
+      if (!isCancelledError(e)) {
+        logger.error('Failed to crop banner modes', {error: e})
+      }
+    }
   }, [onSelectNewBanner, requestCameraAccessIfNeeded])
 
   const onOpenLibrary = useCallback(async () => {
@@ -79,23 +112,25 @@ export function UserBanner({
 
     try {
       if (IS_NATIVE) {
-        /*
-         * Nested rather than `?.()`: React Compiler cannot lower an optional
-         * call inside a `try`. Like `?.()`, this leaves the arguments
-         * unevaluated when the callback is absent.
-         */
         if (onSelectNewBanner) {
-          onSelectNewBanner(
-            await compressIfNeeded(
+          const original = await createComposerImage(items[0])
+          const crops: PickerImage[] = []
+          for (const mode of CROP_MODES) {
+            crops.push(
               await openCropper({
-                imageUri: items[0].path,
-                aspectRatio: 3 / 1,
+                imageUri: original.source.path,
+                aspectRatio: mode.aspectRatio,
               }),
-              IMAGE_SIZE_CONFIG_2K_1MB,
-            ),
+            )
+          }
+          const [desktop, mobile, tv] = await Promise.all(
+            crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
           )
+          onSelectNewBanner(desktop, original.source, {mobile, tv})
         }
       } else {
+        setCroppedModes({})
+        setCropStep(0)
         setRawImage(await createComposerImage(items[0]))
         editImageDialogControl.open()
       }
@@ -119,9 +154,24 @@ export function UserBanner({
   const onChangeEditImage = useCallback(
     async (image: ComposerImage) => {
       const compressed = await compressImage(image, IMAGE_SIZE_CONFIG_2K_1MB)
-      onSelectNewBanner?.(compressed)
+      const mode = CROP_MODES[cropStep]
+      const next = {...croppedModes, [mode.key]: compressed}
+      if (cropStep < CROP_MODES.length - 1) {
+        setCroppedModes(next)
+        setCropStep(step => step + 1)
+        editImageDialogControl.open()
+        return
+      }
+      const desktop = next.desktop
+      const mobile = next.mobile
+      const tv = next.tv
+      if (desktop && mobile && tv) {
+        onSelectNewBanner?.(desktop, image.source, {mobile, tv})
+      }
+      setCroppedModes({})
+      setCropStep(0)
     },
-    [onSelectNewBanner],
+    [onSelectNewBanner, cropStep, croppedModes, editImageDialogControl],
   )
 
   // setUserBanner is only passed as prop on the EditProfile component
@@ -215,7 +265,15 @@ export function UserBanner({
         control={editImageDialogControl}
         image={rawImage}
         onChange={onChangeEditImage}
-        aspectRatio={3}
+        key={`${rawImage?.source.id ?? 'banner'}-${cropStep}`}
+        title={
+          cropStep === 0
+            ? _(msg`Desktop cover`)
+            : cropStep === 1
+              ? _(msg`Mobile cover`)
+              : _(msg`TV cover`)
+        }
+        aspectRatio={CROP_MODES[cropStep].aspectRatio}
       />
     </>
   ) : banner &&

@@ -29,6 +29,10 @@ import {Text} from '#/components/Typography'
 import {useSimpleVerificationState} from '#/components/verification'
 import {useAnalytics} from '#/analytics'
 import {
+  useDeleteProfileCoverMutation,
+  useSaveProfileCoverMutation,
+} from '#/features/profileCovers/record'
+import {
   logProfileLinkChanges,
   type ProfileLink,
   ProfileLinksEditor,
@@ -128,6 +132,9 @@ function DialogInner({
   const verification = useSimpleVerificationState({
     profile,
   })
+  const {mutateAsync: saveProfileCoverMutation} = useSaveProfileCoverMutation()
+  const {mutateAsync: deleteProfileCoverMutation} =
+    useDeleteProfileCoverMutation()
   const {
     mutateAsync: updateProfileMutation,
     error: updateProfileError,
@@ -155,7 +162,14 @@ function DialogInner({
     profile.avatar,
   )
   const [newUserBanner, setNewUserBanner] = useState<
-    ImageMeta | undefined | null
+    | {
+        desktop: ImageMeta
+        source: ImageMeta
+        mobile: ImageMeta
+        tv: ImageMeta
+      }
+    | undefined
+    | null
   >()
   const [newUserAvatar, setNewUserAvatar] = useState<
     ImageMeta | undefined | null
@@ -222,7 +236,11 @@ function DialogInner({
   )
 
   const onSelectNewBanner = useCallback(
-    (img: ImageMeta | null) => {
+    (
+      img: ImageMeta | null,
+      source?: ImageMeta,
+      responsive?: {mobile: ImageMeta; tv: ImageMeta},
+    ) => {
       setImageError('')
       if (!img) {
         setNewUserBanner(null)
@@ -230,7 +248,12 @@ function DialogInner({
         return
       }
       try {
-        setNewUserBanner(img)
+        if (!source || !responsive) {
+          throw new Error(
+            'The original image and all viewport crops are required',
+          )
+        }
+        setNewUserBanner({desktop: img, source, ...responsive})
         setUserBanner(img.path)
       } catch (e: any) {
         setImageError(cleanError(e))
@@ -250,6 +273,9 @@ function DialogInner({
       const written = nextLinks
         ? await writeProfileLinks(profile.did, nextLinks, storedLinks ?? [])
         : undefined
+      if (newUserBanner) {
+        await saveProfileCoverMutation(newUserBanner)
+      }
       await updateProfileMutation({
         profile,
         updates: {
@@ -261,8 +287,11 @@ function DialogInner({
           }),
         },
         newUserAvatar,
-        newUserBanner,
+        newUserBanner: newUserBanner === null ? null : undefined,
       })
+      if (newUserBanner === null) {
+        await deleteProfileCoverMutation()
+      }
       const pronounsChange = describePronounsChange(
         initialPronouns,
         pronouns,
@@ -284,12 +313,15 @@ function DialogInner({
       Toast.show(_(msg({message: 'Profile updated', context: 'toast'})))
     } catch (e: any) {
       logger.error('Failed to update user profile', {message: String(e)})
+      setImageError(cleanError(e))
       // left set on success, so Save stays off while the dialog closes
       isSavingRef.current = false
       setIsSaving(false)
     }
   }, [
     updateProfileMutation,
+    saveProfileCoverMutation,
+    deleteProfileCoverMutation,
     profile,
     onUpdate,
     control,

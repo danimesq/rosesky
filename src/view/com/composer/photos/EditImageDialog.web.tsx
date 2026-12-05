@@ -33,6 +33,7 @@ function DialogInner({
   onChange,
   circularCrop,
   aspectRatio,
+  title,
 }: EditImageDialogProps) {
   const {_} = useLingui()
   const [pending, setPending] = useState(false)
@@ -83,18 +84,18 @@ function DialogInner({
 
   return (
     <Dialog.Inner
-      label={_(msg`Edit image`)}
+      label={title || _(msg`Edit image`)}
       header={
         <Dialog.Header renderLeft={cancelButton} renderRight={saveButton}>
           <Dialog.HeaderText>
-            <Trans>Edit image</Trans>
+            {title || <Trans>Edit image</Trans>}
           </Dialog.HeaderText>
         </Dialog.Header>
       }>
       {image && (
         <EditImageInner
           saveRef={ref}
-          key={image.source.id}
+          key={`${image.source.id}-${aspectRatio ?? 'free'}`}
           image={image}
           onChange={onChange}
           circularCrop={circularCrop}

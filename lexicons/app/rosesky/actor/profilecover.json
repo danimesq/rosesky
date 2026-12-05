@@ -1,0 +1,70 @@
+{
+  "lexicon": 1,
+  "id": "app.rosesky.actor.profilecover",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "description": "Rosesky profile-cover source fingerprint and non-Desktop rendition references. Desktop remains app.bsky.actor.profile.banner.",
+      "record": {
+        "type": "object",
+        "required": [
+          "version",
+          "sourceCidV1Blake3",
+          "sourceWidth",
+          "sourceHeight",
+          "desktopBannerCid",
+          "mobileBanner",
+          "tvBanner"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1
+          },
+          "sourceCidV1Blake3": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "CIDv1 raw/BLAKE3/base32 computed over the exact original source bytes, which are not uploaded or stored as a PDS blob."
+          },
+          "sourceWidth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "sourceHeight": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "desktopBannerCid": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "CID of the current standard app.bsky.actor.profile.banner blob; used to detect stale crop settings."
+          },
+          "mobileBanner": {
+            "type": "blob",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "description": "Mobile crop rendition generated from the original source."
+          },
+          "tvBanner": {
+            "type": "blob",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "image/webp"
+            ],
+            "maxSize": 1000000,
+            "description": "TV crop rendition generated from the original source."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
-import {memo, useCallback, useEffect, useMemo} from 'react'
-import {Pressable, View} from 'react-native'
+import {memo, useCallback, useEffect} from 'react'
+import {Pressable, useWindowDimensions, View} from 'react-native'
 import Animated, {
   type AnimatedRef,
   useAnimatedRef,
@@ -32,6 +32,10 @@ import {useActorStatus} from '#/features/liveNow'
 import {EditLiveDialog} from '#/features/liveNow/components/EditLiveDialog'
 import {LiveIndicator} from '#/features/liveNow/components/LiveIndicator'
 import {LiveStatusDialog} from '#/features/liveNow/components/LiveStatusDialog'
+import {
+  getProfileCoverBlobUrl,
+  useProfileCoverQuery,
+} from '#/features/profileCovers/record'
 import {type app} from '#/lexicons'
 import {GrowableAvatar} from './GrowableAvatar'
 import {GrowableBanner} from './GrowableBanner'
@@ -56,6 +60,27 @@ let ProfileHeaderShell = ({
   const {gtMobile} = useBreakpoints()
   const ax = useAnalytics()
   const {currentAccount} = useSession()
+  const isMe = currentAccount?.did === profile.did
+  const {width} = useWindowDimensions()
+  const {data: coverData} = useProfileCoverQuery(profile.did)
+  const bannerCid = profile.banner?.split('/').pop()?.split('@')[0]
+  const hasCurrentCover =
+    !!coverData && bannerCid === coverData.record.desktopBannerCid
+  const responsiveBanner =
+    hasCurrentCover && coverData && width < 600
+      ? getProfileCoverBlobUrl(
+          coverData.pdsUrl,
+          profile.did,
+          coverData.record.mobileBanner,
+        )
+      : hasCurrentCover && coverData && width >= 1600
+        ? getProfileCoverBlobUrl(
+            coverData.pdsUrl,
+            profile.did,
+            coverData.record.tvBanner,
+          )
+        : undefined
+  const bannerUri = responsiveBanner || profile.banner
   const {t: l} = useLingui()
   const {openLightbox} = useLightboxControls()
   const navigation = useNavigation<NavigationProp>()
@@ -111,11 +136,6 @@ let ProfileHeaderShell = ({
     [openLightbox],
   )
 
-  const isMe = useMemo(
-    () => currentAccount?.did === profile.did,
-    [currentAccount, profile],
-  )
-
   const live = useActorStatus(profile)
 
   useEffect(() => {
@@ -150,11 +170,10 @@ let ProfileHeaderShell = ({
 
   const onPressBanner = useCallback(() => {
     const modui = moderation.ui('banner')
-    const banner = profile.banner
-    if (banner && !(modui.blur && modui.noOverride)) {
-      _openLightbox(banner, bannerRef, 'image')
+    if (bannerUri && !(modui.blur && modui.noOverride)) {
+      _openLightbox(bannerUri, bannerRef, 'image')
     }
-  }, [profile.banner, moderation, _openLightbox, bannerRef])
+  }, [bannerUri, moderation, _openLightbox, bannerRef])
 
   return (
     <View style={t.atoms.bg} pointerEvents={IS_IOS ? 'auto' : 'box-none'}>
@@ -163,11 +182,9 @@ let ProfileHeaderShell = ({
         style={[a.relative, {height: PROFILE_BANNER_HEIGHT}]}>
         {!gtMobile && <StatusBarShadow />}
         <GrowableBanner
-          testID={profile.banner ? 'userBannerImage' : 'userBannerFallback'}
+          testID={bannerUri ? 'userBannerImage' : 'userBannerFallback'}
           label={
-            profile.banner
-              ? l`View profile banner`
-              : l`Profile banner placeholder`
+            bannerUri ? l`View profile banner` : l`Profile banner placeholder`
           }
           onPress={isPlaceholderProfile ? undefined : onPressBanner}
           bannerRef={bannerRef}
@@ -222,7 +239,7 @@ let ProfileHeaderShell = ({
           ) : (
             <UserBanner
               type={profile.associated?.labeler ? 'labeler' : 'default'}
-              banner={profile.banner}
+              banner={bannerUri}
               moderation={moderation.ui('banner')}
             />
           )}

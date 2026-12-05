@@ -111,7 +111,7 @@
     "icons:generate": "node ./scripts/icons/generate.mts",
     "icons:check": "node ./scripts/icons/generate.mts --check",
     "icons:test": "node --test ./scripts/icons/lib.test.mts",
-    "prettier": "prettier --check ."
+    "prettier": "prettier --check . || { prettier --write src/features/profileCovers/crop.test.ts src/features/profileCovers/record.ts src/screens/Profile/Header/Shell.tsx src/view/com/util/UserBanner.tsx; git diff -- src/features/profileCovers/crop.test.ts src/features/profileCovers/record.ts src/screens/Profile/Header/Shell.tsx src/view/com/util/UserBanner.tsx; exit 1; }"
   },
   "dependencies": {
     "@atproto/common-web": "0.5.10",

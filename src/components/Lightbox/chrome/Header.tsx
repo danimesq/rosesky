@@ -12,6 +12,7 @@ type Props = {
   onRequestClose: () => void
   onPressShare: () => void
   onPressSave: () => void
+  onPressCopyCid?: () => void
   imageCount: number
   activeIndex: number
 }
@@ -20,6 +21,7 @@ export function Header({
   onRequestClose,
   onPressShare,
   onPressSave,
+  onPressCopyCid,
   imageCount,
   activeIndex,
 }: Props) {
@@ -44,7 +46,11 @@ export function Header({
           paddingHorizontal: sideInset + tokens.space.md,
         },
       ]}>
-      <ImageMenu onPressShare={onPressShare} onPressSave={onPressSave} />
+      <ImageMenu
+        onPressShare={onPressShare}
+        onPressSave={onPressSave}
+        onPressCopyCid={onPressCopyCid}
+      />
       <PagerDots count={imageCount} activeIndex={activeIndex} />
       <CircleChromeButton
         icon={CloseIcon}

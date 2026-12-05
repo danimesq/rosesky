@@ -1,5 +1,4 @@
 import {useEffect} from 'react'
-import {type StyleProp, type TextStyle} from 'react-native'
 import Animated, {
   cancelAnimation,
   Easing,
@@ -13,7 +12,6 @@ import Animated, {
 
 import {sanitizeHandle} from '#/lib/strings/handles'
 import {useA11y} from '#/state/a11y'
-import {Text} from '#/components/Typography'
 import {getEnsNameFromAtprotoHandle} from './identity'
 
 const RAINBOW_COLORS = [
@@ -56,14 +54,10 @@ export function RainbowHandle({
   handle,
   prefix = '@',
   forceLeftToRight = true,
-  numberOfLines = 1,
-  style,
 }: {
   handle: string
   prefix?: string
   forceLeftToRight?: boolean
-  numberOfLines?: number
-  style?: StyleProp<TextStyle>
 }) {
   const {reduceMotionEnabled} = useA11y()
   const progress = useSharedValue(0)
@@ -91,21 +85,19 @@ export function RainbowHandle({
     return () => cancelAnimation(progress)
   }, [isEnsAlias, progress, reduceMotionEnabled])
 
+  if (!isEnsAlias) return value
+
   return (
-    <Text emoji numberOfLines={numberOfLines} style={style}>
-      {isEnsAlias ? (
-        characters.map((character, index) => (
-          <RainbowLetter
-            key={index}
-            character={character}
-            index={index}
-            count={characters.length}
-            progress={progress}
-          />
-        ))
-      ) : (
-        value
-      )}
-    </Text>
+    <>
+      {characters.map((character, index) => (
+        <RainbowLetter
+          key={index}
+          character={character}
+          index={index}
+          count={characters.length}
+          progress={progress}
+        />
+      ))}
+    </>
   )
 }

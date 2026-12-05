@@ -69,3 +69,29 @@ the profile header.
 The Mobile crop produced by the profile-cover editor is also 9:16. Desktop
 continues using the standard Bluesky banner field, and the TV rendition
 remains 16:9.
+
+## Remaining before merge
+
+The feature implementation is present in this PR, but this is **not yet merge-ready**. The following work remains and is intentionally recorded rather than hidden behind a green-looking summary.
+
+### Code checks
+
+- [ ] Fix the new Oxlint errors in `src/screens/Profile/Header/Handle.tsx`: use the required Lingui `msg` form for the translated label and sort the imports.
+- [ ] Sort the imports in `src/screens/Profile/Header/Shell.tsx`.
+- [ ] Remove unnecessary `async` declarations from five tests in `src/features/web3/identity.test.ts` (Oxlint's `typescript(require-await)`).
+- [ ] Rerun Prettier, Oxlint, all test shards, and the Web bundle checks after those lint fixes. The exact Prettier output from the CI formatter has now been applied to the four files it flagged, and the temporary formatter script in `package.json` has been reverted to the repository's normal `prettier --check .`.
+
+### CI configuration
+
+- [ ] Provide the repository's `EXPO_TOKEN` secret to enable the PR OTA publish job. That job currently fails before publishing because the secret is absent; it is not a failure of the profile identity code.
+- [ ] Configure the Claude review workflow's required Anthropic credential (API key, OAuth, or the workflow's supported federation). Its check currently fails before review because authentication is unavailable.
+
+### Manual smoke test
+
+- [ ] Verify the mobile profile background is portrait, profile details sit over it, and it scrolls away with the header on a real device.
+- [ ] Verify username and DID copy, ENS root-first lookup and subdomain fallback, and Ethereum-address copy with live resolver responses.
+- [ ] Verify **Copy CID** for avatar and banner in the lightbox on web and native; confirm generic images without an ATProto blob CID do not show the action.
+
+### Latest observed CI result
+
+At the last completed run, the four test shards and Web bundle/browser-support check passed; iOS, Android, and Web typechecks, Lexicon verification, Go build/tests, lockfile, asset notices, and icon generation passed. The lint aggregate remained red because of the specific Oxlint errors above. The PR OTA step was blocked by the missing `EXPO_TOKEN`, and Claude review was blocked by missing Anthropic authentication. Re-run CI after the code fixes and repository secrets are available.

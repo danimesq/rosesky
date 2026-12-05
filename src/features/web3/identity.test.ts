@@ -1,0 +1,50 @@
+jest.unmock('multiformats/cid')
+
+import {
+  extractAtprotoBlobCid,
+  getEnsNameFromAtprotoHandle,
+} from './identity'
+
+const VALID_CID =
+  'bafkr4ifpcne3t5pzugtkaqcn5i3nzskjtpfslsnnyejlpte2spfoihzsmi'
+
+describe('getEnsNameFromAtprotoHandle', () => {
+  it('maps an .eth.xyz handle to its ENS name', () => {
+    expect(getEnsNameFromAtprotoHandle('alice.eth.xyz')).toBe('alice.eth')
+  })
+
+  it('matches the suffix without case sensitivity', () => {
+    expect(getEnsNameFromAtprotoHandle('Alice.ETH.XYZ')).toBe('Alice.ETH')
+  })
+
+  it('does not treat ordinary handles as ENS aliases', () => {
+    expect(getEnsNameFromAtprotoHandle('alice.xyz')).toBeUndefined()
+    expect(getEnsNameFromAtprotoHandle('alice.eth')).toBeUndefined()
+  })
+})
+
+describe('extractAtprotoBlobCid', () => {
+  it('extracts and validates the CID from an ATProto CDN path', () => {
+    expect(
+      extractAtprotoBlobCid(
+        `https://cdn.bsky.app/img/avatar/plain/did:plc:example/${VALID_CID}@jpeg`,
+      ),
+    ).toBe(VALID_CID)
+  })
+
+  it('extracts the CID from a PDS getBlob query parameter', () => {
+    expect(
+      extractAtprotoBlobCid(
+        `https://pds.example/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Aexample&cid=${VALID_CID}`,
+      ),
+    ).toBe(VALID_CID)
+  })
+
+  it('rejects missing or malformed image URLs', () => {
+    expect(extractAtprotoBlobCid(undefined)).toBeUndefined()
+    expect(extractAtprotoBlobCid('not a URL')).toBeUndefined()
+    expect(
+      extractAtprotoBlobCid('https://cdn.bsky.app/img/avatar/invalid@jpeg'),
+    ).toBeUndefined()
+  })
+})

@@ -128,6 +128,13 @@ C. Lint and formatting
      after manually rearranging imports. Use the repository's configured
      autofix/editor integration, then inspect the diff; do not assume visual
      ordering is sufficient.
+   - The configured `simple-import-sort` also sorts named specifiers inside
+     each import. It compares imported symbol names first (case-insensitive),
+     then local aliases, and only uses the type/value marker as a tie-breaker.
+     Do not group every `type` specifier before every value specifier. For
+     example, the correct order for `{type ComposerImage, compressImage,
+     createComposerImage, type ImageMeta}` keeps `ImageMeta` after the `create`
+     symbols, even though it is a type-only import.
    - `.oxlintrc.json` defines ordered internal import buckets; this is not a
      single alphabetical sort. The configured order is `#/lib`, `#/state`,
      `#/logger`, `#/platform`, `#/locale`, then `#/view`, `#/screens`, `#/alf`,

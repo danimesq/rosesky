@@ -59,14 +59,21 @@ export function RainbowHandle({
   prefix?: string
   forceLeftToRight?: boolean
 }) {
+  const value = sanitizeHandle(handle, prefix, forceLeftToRight)
+
+  // Keep the animation hooks and shared value out of the common handle path.
+  if (!getEnsNameFromAtprotoHandle(handle)) return value
+
+  return <RainbowAnimatedHandle value={value} />
+}
+
+function RainbowAnimatedHandle({value}: {value: string}) {
   const {reduceMotionEnabled} = useA11y()
   const progress = useSharedValue(0)
-  const isEnsAlias = !!getEnsNameFromAtprotoHandle(handle)
-  const value = sanitizeHandle(handle, prefix, forceLeftToRight)
   const characters = Array.from(value)
 
   useEffect(() => {
-    if (!isEnsAlias || reduceMotionEnabled) {
+    if (reduceMotionEnabled) {
       progress.set(0)
       return
     }
@@ -83,9 +90,7 @@ export function RainbowHandle({
     )
 
     return () => cancelAnimation(progress)
-  }, [isEnsAlias, progress, reduceMotionEnabled])
-
-  if (!isEnsAlias) return value
+  }, [progress, reduceMotionEnabled])
 
   return (
     <>

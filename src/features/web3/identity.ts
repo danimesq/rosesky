@@ -4,12 +4,33 @@ import {CID} from 'multiformats/cid'
 const ENS_XYZ_SUFFIX = '.eth.xyz'
 const ENS_DATA_API = 'https://api.ensdata.net'
 
-/** Map an ATProto handle like "alice.eth.xyz" to the ENS name "alice.eth". */
+/**
+ * Map an ATProto handle like "en.alice.eth.xyz" to its full ENS name
+ * ("en.alice.eth").
+ */
 export function getEnsNameFromAtprotoHandle(
   handle: string,
 ): string | undefined {
   if (!handle.toLowerCase().endsWith(ENS_XYZ_SUFFIX)) return undefined
   return handle.slice(0, -'.xyz'.length).normalize('NFC')
+}
+
+/**
+ * Get the registrable ENS name from an ATProto alias. For example,
+ * "en.alice.eth.xyz" prioritizes "alice.eth", not "en.alice.eth".
+ */
+export function getEnsRootNameFromAtprotoHandle(
+  handle: string,
+): string | undefined {
+  const ensName = getEnsNameFromAtprotoHandle(handle)
+  if (!ensName) return undefined
+
+  const labels = ensName.split('.')
+  if (labels.length < 2 || labels.at(-1)?.toLowerCase() !== 'eth') {
+    return undefined
+  }
+
+  return labels.slice(-2).join('.')
 }
 
 /**
@@ -61,6 +82,9 @@ export async function fetchEnsEthereumAddress(
     },
   )
 
+  if (response.status === 404) {
+    return null
+  }
   if (!response.ok) {
     throw new Error(`ENS lookup failed with HTTP ${response.status}`)
   }
@@ -72,16 +96,38 @@ export async function fetchEnsEthereumAddress(
 }
 
 /**
+ * Resolve the ENS root domain first. Only when it has no valid address do we
+ * try the full subdomain represented by the ATProto handle.
+ */
+export async function resolveEnsEthereumAddressForHandle(
+  handle: string,
+  signal?: AbortSignal,
+): Promise<string | null> {
+  const rootName = getEnsRootNameFromAtprotoHandle(handle)
+  if (!rootName) return null
+
+  const rootAddress = await fetchEnsEthereumAddress(rootName, signal)
+  if (rootAddress) return rootAddress
+
+  const fullName = getEnsNameFromAtprotoHandle(handle)
+  if (!fullName || fullName === rootName) return null
+
+  return fetchEnsEthereumAddress(fullName, signal)
+}
+
+/**
  * ENSData documents a 72-hour cache. Avoid retrying rate-limited or unavailable
  * lookups automatically; callers can still copy the handle and DID.
  */
 export function useEnsEthereumAddressForHandle(handle: string) {
-  const ensName = getEnsNameFromAtprotoHandle(handle)
+  const rootName = getEnsRootNameFromAtprotoHandle(handle)
+  const fullName = getEnsNameFromAtprotoHandle(handle)
 
   return useQuery({
-    queryKey: ['web3', 'ens-address', ensName],
-    enabled: !!ensName,
-    queryFn: ({signal}) => fetchEnsEthereumAddress(ensName!, signal),
+    queryKey: ['web3', 'ens-address', rootName, fullName],
+    enabled: !!rootName,
+    queryFn: ({signal}) =>
+      resolveEnsEthereumAddressForHandle(handle, signal),
     staleTime: 72 * 60 * 60 * 1000,
     gcTime: 72 * 60 * 60 * 1000,
     retry: false,

@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {Pressable, ScrollView, StyleSheet, View} from 'react-native'
+import * as Clipboard from 'expo-clipboard'
 import {Image} from 'expo-image'
 import {Trans, useLingui} from '@lingui/react/macro'
 import * as FocusGuards from '@radix-ui/react-focus-guards'
@@ -23,6 +24,7 @@ import {
   ChevronRight_Stroke2_Corner0_Rounded as ChevronRightIcon,
 } from '#/components/icons/Chevron'
 import {DotGrid3x1_Stroke2_Corner0_Rounded as EllipsisIcon} from '#/components/icons/DotGrid'
+import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
 import {Download_Stroke2_Corner0_Rounded as DownloadIcon} from '#/components/icons/Download'
 import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/Times'
 import {CircleChromeButton} from '#/components/Lightbox/chrome/CircleChromeButton'
@@ -176,6 +178,7 @@ function LightboxGallery({
   ]
 
   const img = imgs[index]
+  const cid = img.cid
 
   return (
     <View style={[a.absolute, a.inset_0]}>
@@ -314,6 +317,21 @@ function LightboxGallery({
               </Menu.ItemText>
               <Menu.ItemIcon icon={ShareIcon} position="right" />
             </Menu.Item>
+            {cid && (
+              <Menu.Item
+                label={l`Copy CID`}
+                onPress={() => {
+                  void Clipboard.setStringAsync(cid).then(
+                    () => Toast.show(l`CID copied to clipboard`),
+                    () => Toast.show(l`Failed to copy CID`, {type: 'error'}),
+                  )
+                }}>
+                <Menu.ItemText>
+                  <Trans>Copy CID</Trans>
+                </Menu.ItemText>
+                <Menu.ItemIcon icon={ClipboardIcon} position="right" />
+              </Menu.Item>
+            )}
             <Menu.Item
               label={l`Download image`}
               onPress={() => {

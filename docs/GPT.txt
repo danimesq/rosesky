@@ -83,6 +83,10 @@ B. ATProto DID, BlobRef, and LexMap typing
      `@atproto/syntax` as a runtime guard. It rejects malformed values and
      narrows the result to `DidString`. Do not cast arbitrary strings to
      `AtIdentifierString`: that union also includes handles.
+   - The `com.atproto.identity.resolveDid` Lexicon declares `didDoc` as
+     `unknown`. Narrow the document with object/array guards and validate the
+     `AtprotoPersonalDataServer` service fields before reading
+     `serviceEndpoint`; do not treat a type assertion as runtime validation.
    - BlobRef is a versioned/union-shaped type in the SDK. Do not assume that
      every BlobRef has a .ref property. The implementation attempted both
      .cid and .ref assumptions at different points and still failed CI.

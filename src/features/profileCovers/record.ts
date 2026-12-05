@@ -17,6 +17,22 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function isPdsService(
+  value: unknown,
+): value is {
+  id: string
+  type: 'AtprotoPersonalDataServer'
+  serviceEndpoint: string
+} {
+  return (
+    isRecord(value) &&
+    typeof value.id === 'string' &&
+    (value.id === '#atproto_pds' || value.id.endsWith('#atproto_pds')) &&
+    value.type === 'AtprotoPersonalDataServer' &&
+    typeof value.serviceEndpoint === 'string'
+  )
+}
+
 function isBlobRef(value: unknown): value is l.BlobRef {
   if (!isRecord(value) || typeof value.mimeType !== 'string') return false
   if ('ref' in value) {
@@ -96,19 +112,10 @@ export function useProfileCoverQuery(did: string) {
         com.atproto.identity.resolveDid,
         {did},
       )
-      const document = didDoc as {
-        service?: Array<{
-          id?: string
-          type?: string
-          serviceEndpoint?: string
-        }>
+      if (!isRecord(didDoc) || !Array.isArray(didDoc.service)) {
+        return undefined
       }
-      const pds = document.service?.find(
-        service =>
-          service.type === 'AtprotoPersonalDataServer' &&
-          (service.id === '#atproto_pds' ||
-            service.id?.endsWith('#atproto_pds')),
-      )?.serviceEndpoint
+      const pds = didDoc.service.find(isPdsService)?.serviceEndpoint
       if (!pds) return undefined
 
       const client = createServiceClient(pds)

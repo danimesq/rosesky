@@ -100,10 +100,9 @@ export function ProfileHeaderHandle({
           </Text>
         ) : (
           <View style={[a.flex_row, a.align_center, a.flex_shrink, a.gap_2xs]}>
-            <RainbowHandle
-              handle={profile.handle}
-              prefix="@"
-              forceLeftToRight={IS_NATIVE}
+            <Text
+              emoji
+              numberOfLines={1}
               style={[
                 a.flex_shrink,
                 a.text_md,
@@ -114,8 +113,13 @@ export function ProfileHeaderHandle({
                   direction: 'ltr',
                   unicodeBidi: 'isolate',
                 }),
-              ]}
-            />
+              ]}>
+              <RainbowHandle
+                handle={profile.handle}
+                prefix="@"
+                forceLeftToRight={IS_NATIVE}
+              />
+            </Text>
             <Menu.Root>
               <Menu.Trigger label={_(msg`Copy profile identifiers`)}>
                 {({props}) => (

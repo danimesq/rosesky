@@ -1,9 +1,11 @@
 import {useCallback} from 'react'
+import * as Clipboard from 'expo-clipboard'
 
 import {shareImageModal} from '#/lib/media/manip'
 import {useSaveImageToMediaLibrary} from '#/lib/media/save-image'
 import ImageView from '#/components/Lightbox/pager/ImagePager'
 import {useLightbox, useLightboxControls} from '#/components/Lightbox/state'
+import * as Toast from '#/components/Toast'
 
 export function Lightbox() {
   const {activeLightbox} = useLightbox()
@@ -21,6 +23,12 @@ export function Lightbox() {
       onRequestClose={onClose}
       onPressSave={uri => void saveImageToAlbum(uri)}
       onPressShare={uri => void shareImageModal({uri})}
+      onPressCopyCid={cid => {
+        void Clipboard.setStringAsync(cid).then(
+          () => Toast.show('CID copied to clipboard'),
+          () => Toast.show('Failed to copy CID', {type: 'error'}),
+        )
+      }}
     />
   )
 }

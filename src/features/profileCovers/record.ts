@@ -53,7 +53,9 @@ function isPositiveInteger(value: unknown): value is number {
   )
 }
 
-/** Validate untrusted PDS data before using its blob references in rendering. */
+/**
+ * Validate untrusted PDS data before using its blob references in rendering.
+ */
 function isProfileCoverRecord(value: unknown): value is ProfileCoverRecord {
   if (!isRecord(value)) return false
   return (

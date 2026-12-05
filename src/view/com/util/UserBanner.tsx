@@ -18,9 +18,9 @@ import {isCancelledError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
 import {
   type ComposerImage,
-  type ImageMeta,
   compressImage,
   createComposerImage,
+  type ImageMeta,
 } from '#/state/gallery'
 import {EditImageDialog} from '#/view/com/composer/photos/EditImageDialog'
 import {EventStopper} from '#/view/com/util/EventStopper'

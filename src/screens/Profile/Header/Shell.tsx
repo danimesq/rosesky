@@ -350,7 +350,7 @@ let ProfileHeaderShell = ({
             />
           )}
           {!gtMobile && <StatusBarShadow />}
-          {/* Preserve the banner's original slot while content overlays it. */}
+          {/* Keep the banner slot while content overlays it. */}
           <View style={{height: PROFILE_BANNER_HEIGHT}} />
           {children}
           {profileAlerts}

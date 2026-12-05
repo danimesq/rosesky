@@ -39,9 +39,9 @@ Use one custom record at the fixed key `self`:
 at://<DID>/app.rosesky.actor.profilecover/self
 ```
 
-The custom record references the **original, pre-crop image** as an ATProto
-blob, stores an additional IPFS-compatible CIDv1 using BLAKE3, and stores
-normalized crop rectangles for Mobile and TV.
+The custom record stores the original image's BLAKE3 CIDv1 and source dimensions,
+plus the Desktop banner CID and the uploaded Mobile/TV rendition blob references.
+The original image itself is never uploaded or persisted in the PDS record.
 
 The proposed local Lexicon is
 `lexicons/app/rosesky/actor/profilecover.json`. Its NSID authority is
@@ -53,24 +53,21 @@ and publishes the Lexicon.
 The PDS-issued blob CID and the requested BLAKE3 CID serve different
 purposes:
 
-- `source.ref.$link` is the authoritative ATProto blob reference. It is
-  returned by `com.atproto.repo.uploadBlob` and must be used in the record's
-  `blob` field.
-- `sourceCidV1Blake3` is a deterministic content identifier computed from
-  the exact original file bytes. It uses CIDv1, the `raw` multicodec
-  (0x55), the BLAKE3 multihash (0x1e), and base32 multibase encoding.
+`sourceCidV1Blake3` is a deterministic content identifier computed from the
+exact original file bytes. It uses CIDv1, the `raw` multicodec (0x55), the
+BLAKE3 multihash (0x1e), and base32 multibase encoding.
 
-Do **not** substitute the BLAKE3 CID for the PDS blob reference. ATProto PDS
-blob validation and lifecycle management use the PDS-issued blob reference.
+The original image is not an ATProto blob and is not retrievable from this
+CID alone. The CID is stored as a fingerprint only. The Desktop, Mobile, and
+TV renditions are separate PDS blobs; their PDS-issued blob references remain
+the authoritative ATProto references.
 
 A CID is a content identifier, not a promise that the content is available
-from the public IPFS network. The original remains hosted as a blob in the
-user's PDS. If public IPFS retrieval is desired later, a separate pinning or
-publishing flow is required.
+from the public IPFS network. No original-image PDS upload or public IPFS
+pinning is performed by this feature.
 
-The BLAKE3 CID must be computed over the exact bytes uploaded as the original
-blob, after any intentional metadata stripping or normalization. It must not
-be computed over a preview, crop, or re-encoded derivative.
+Compute the BLAKE3 CID over the exact original bytes selected for processing,
+not over a preview, crop, or re-encoded derivative.
 
 The BLAKE3 multihash code (0x1e) is currently marked draft in the Multicodec
 registry. Keep the algorithm and codec explicit in the field contract, add
@@ -102,13 +99,14 @@ Desktop image field.
    unsupported or dangerous formats.
 2. Keep the sanitized original bytes unchanged for the rest of this flow.
 3. Compute `sourceCidV1Blake3` from those exact bytes.
-4. Upload the original bytes with `com.atproto.repo.uploadBlob`.
-5. Generate the Desktop rendition, encode it as JPEG or PNG, and enforce the
+4. Generate the Desktop rendition, encode it as JPEG or PNG, and enforce the
    standard 1 MB banner limit.
-6. Upload the Desktop rendition and update `app.bsky.actor.profile/self`
-   using the normal profile update path.
-7. Write `app.rosesky.actor.profilecover/self` with the original ATProto blob
-   reference, BLAKE3 CID, original dimensions, and Mobile/TV crop windows.
+5. Upload only the Desktop, Mobile, and TV renditions. Do not upload the
+   original source image.
+6. Update `app.bsky.actor.profile/self` with the Desktop rendition using the
+   normal profile update path.
+7. Write `app.rosesky.actor.profilecover/self` with the original's BLAKE3 CID,
+   source dimensions, Desktop banner CID, and Mobile/TV blob references.
 
 The profile and extension writes are separate repository operations, not an
 atomic multi-record transaction. The client must handle partial failure and
@@ -124,7 +122,7 @@ treat the saved crops as stale and fall back safely.
 3. Verify that `desktopBannerCid` matches the current profile banner CID.
 4. If the record is absent, unsupported, invalid, or stale, use the standard
    banner for every viewport.
-5. If valid, fetch the original blob and apply the Mobile or TV crop window.
+5. If valid, fetch the Mobile or TV rendition blob and display it directly.
 
 Other ATProto clients can ignore the custom record and continue to display
 the standard profile banner.
@@ -147,7 +145,7 @@ target the user's own PDS.
 - [ ] Add BLAKE3 hashing and CIDv1 encoding with test vectors.
 - [ ] Build the single-source, three-viewport crop editor.
 - [ ] Keep Desktop mapped to the existing standard banner field.
-- [ ] Upload and retain the original image as a PDS blob.
+- [ ] Hash the original locally; do not upload or persist it.
 - [ ] Persist Mobile and TV crop windows and the Desktop banner CID.
 - [ ] Read extension records from the account's PDS.
 - [ ] Handle partial writes, stale crops, missing blobs, and unknown versions.
@@ -163,10 +161,10 @@ The current branch now contains:
 - Official BLAKE3 empty-input and `abc` digest/CID test vectors.
 - Normalized crop validation and conversion to source-image pixel coordinates,
   with unit tests.
-- A PDS read/write hook for the signed-in account. It uploads the original
-  source blob and Desktop rendition, updates the standard profile banner,
-  then writes the custom record with `validate: false` for the unknown custom
-  Lexicon case and record-swap protection.
+- A PDS read/write hook for the signed-in account. It hashes the original
+  locally, uploads only Desktop/Mobile/TV renditions, updates the standard
+  profile banner, then writes the custom record with `validate: false` for
+  the unknown custom Lexicon case and record-swap protection.
 - The custom Lexicon registered in the repository's `lexicons.json`.
 
 Still outstanding before this can be considered a complete feature:

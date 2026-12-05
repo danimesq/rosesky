@@ -31,12 +31,8 @@ import {
   Camera_Filled_Stroke2_Corner0_Rounded as CameraFilledIcon,
   Camera_Stroke2_Corner0_Rounded as CameraIcon,
 } from '#/components/icons/Camera'
-import {
-  StreamingLive_Stroke2_Corner0_Rounded as LibraryIcon,
-} from '#/components/icons/StreamingLive'
-import {
-  Trash_Stroke2_Corner0_Rounded as TrashIcon,
-} from '#/components/icons/Trash'
+import {StreamingLive_Stroke2_Corner0_Rounded as LibraryIcon} from '#/components/icons/StreamingLive'
+import {Trash_Stroke2_Corner0_Rounded as TrashIcon} from '#/components/icons/Trash'
 import * as Menu from '#/components/Menu'
 import {IS_ANDROID, IS_NATIVE} from '#/env'
 
@@ -95,9 +91,7 @@ export function UserBanner({
         )
       }
       const [desktop, mobile, tv] = await Promise.all(
-        crops.map(crop =>
-          compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB),
-        ),
+        crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
       )
       onSelectNewBanner?.(desktop, original.source, {mobile, tv})
     } catch (e) {
@@ -130,9 +124,7 @@ export function UserBanner({
             )
           }
           const [desktop, mobile, tv] = await Promise.all(
-            crops.map(crop =>
-              compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB),
-            ),
+            crops.map(crop => compressIfNeeded(crop, IMAGE_SIZE_CONFIG_2K_1MB)),
           )
           onSelectNewBanner(desktop, original.source, {mobile, tv})
         }

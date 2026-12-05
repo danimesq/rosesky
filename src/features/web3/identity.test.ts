@@ -20,7 +20,7 @@ describe('getEnsNameFromAtprotoHandle', () => {
     expect(getEnsNameFromAtprotoHandle('Alice.ETH.XYZ')).toBe('Alice.ETH')
   })
 
-  it('derives the root ENS domain rather than prioritizing a subdomain', () => {
+  it('derives the root ENS domain from subdomains', () => {
     expect(
       getEnsNameFromAtprotoHandle('en.perlarosa.eth.xyz'),
     ).toBe('en.perlarosa.eth')

@@ -94,15 +94,16 @@ export function VideoPostCard({
           <UserAvatar type="user" size={20} avatar={post.author.avatar} />
           <MediaInsetBorder />
         </View>
-        <RainbowHandle
-          handle={post.author.handle}
+        <Text
           style={[
             a.flex_1,
             a.text_sm,
             a.leading_tight,
             t.atoms.text_contrast_medium,
           ]}
-        />
+          numberOfLines={1}>
+          <RainbowHandle handle={post.author.handle} />
+        </Text>
       </View>
     </View>
   )

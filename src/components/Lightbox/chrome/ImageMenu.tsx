@@ -21,6 +21,7 @@ import {ArrowShareRight_Stroke2_Corner2_Rounded as ShareIcon} from '#/components
 import {type Props as IconProps} from '#/components/icons/common'
 import {DotGrid3x1_Stroke2_Corner0_Rounded as DotsIcon} from '#/components/icons/DotGrid'
 import {Download_Stroke2_Corner0_Rounded as DownloadIcon} from '#/components/icons/Download'
+import {Clipboard_Stroke2_Corner2_Rounded as ClipboardIcon} from '#/components/icons/Clipboard'
 import {Text} from '#/components/Typography'
 import {IS_IOS, IS_IPAD} from '#/env'
 import {CircleChromeButton} from './CircleChromeButton'
@@ -28,6 +29,7 @@ import {CircleChromeButton} from './CircleChromeButton'
 type Props = {
   onPressShare: () => void
   onPressSave: () => void
+  onPressCopyCid?: () => void
 }
 
 type Anchor = {x: number; y: number; width: number; height: number}
@@ -40,7 +42,11 @@ const ITEM_TEXT = '#f9fafb'
 const SPRING_IN = {damping: 18, mass: 0.6, stiffness: 240}
 const TIMING_OUT = {duration: 150}
 
-export function ImageMenu({onPressShare, onPressSave}: Props) {
+export function ImageMenu({
+  onPressShare,
+  onPressSave,
+  onPressCopyCid,
+}: Props) {
   const {t: l} = useLingui()
   const triggerRef = useRef<React.ComponentRef<typeof View>>(null)
   const [isMounted, setIsMounted] = useState(false)
@@ -137,6 +143,13 @@ export function ImageMenu({onPressShare, onPressSave}: Props) {
               label={l`Share image`}
               onPress={() => runAction(onPressShare)}
             />
+            {onPressCopyCid && (
+              <MenuItem
+                icon={ClipboardIcon}
+                label={l`Copy CID`}
+                onPress={() => runAction(onPressCopyCid)}
+              />
+            )}
             <MenuItem
               icon={DownloadIcon}
               label={l`Save image`}

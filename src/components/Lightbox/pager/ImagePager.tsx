@@ -131,11 +131,13 @@ export default function ImageViewRoot({
   onRequestClose,
   onPressSave,
   onPressShare,
+  onPressCopyCid,
 }: {
   lightbox: Lightbox | null
   onRequestClose: () => void
   onPressSave: (uri: string) => void
   onPressShare: (uri: string) => void
+  onPressCopyCid?: (cid: string) => void
 }) {
   'use no memo'
   const ref = useAnimatedRef<View>()
@@ -256,6 +258,7 @@ export default function ImageViewRoot({
             onRequestClose={onRequestClose}
             onPressSave={onPressSave}
             onPressShare={onPressShare}
+            onPressCopyCid={onPressCopyCid}
             safeAreaRef={ref}
             openProgress={openProgress}
             thumbRects={thumbRects}
@@ -274,6 +277,7 @@ function ImageView({
   onRequestClose,
   onPressSave,
   onPressShare,
+  onPressCopyCid,
   safeAreaRef,
   openProgress,
   thumbRects,
@@ -285,6 +289,7 @@ function ImageView({
   onRequestClose: () => void
   onPressSave: (uri: string) => void
   onPressShare: (uri: string) => void
+  onPressCopyCid?: (cid: string) => void
   safeAreaRef: AnimatedRef<View>
   openProgress: SharedValue<number>
   thumbRects: SharedValue<Record<number, MeasuredDimensions | null>>
@@ -392,6 +397,7 @@ function ImageView({
   })
 
   const activeThumbRef = images[imageIndex]?.thumbRef
+  const activeImageCid = images[imageIndex]?.cid
 
   /**
    * Stores where the active image's thumbnail is now, for the close animation
@@ -535,6 +541,11 @@ function ImageView({
             onRequestClose={handleRequestClose}
             onPressShare={() => onPressShare(images[imageIndex].uri)}
             onPressSave={() => onPressSave(images[imageIndex].uri)}
+            onPressCopyCid={
+              activeImageCid
+                ? () => onPressCopyCid?.(activeImageCid)
+                : undefined
+            }
             imageCount={images.length}
             activeIndex={imageIndex}
           />

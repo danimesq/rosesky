@@ -1,5 +1,6 @@
 import {memo, useCallback, useEffect} from 'react'
 import {Pressable, useWindowDimensions, View} from 'react-native'
+import {Image} from 'expo-image'
 import Animated, {
   type AnimatedRef,
   useAnimatedRef,
@@ -36,6 +37,7 @@ import {
   getProfileCoverBlobUrl,
   useProfileCoverQuery,
 } from '#/features/profileCovers/record'
+import {extractAtprotoBlobCid} from '#/features/web3/identity'
 import {type app} from '#/lexicons'
 import {GrowableAvatar} from './GrowableAvatar'
 import {GrowableBanner} from './GrowableBanner'
@@ -63,7 +65,7 @@ let ProfileHeaderShell = ({
   const isMe = currentAccount?.did === profile.did
   const {width} = useWindowDimensions()
   const {data: coverData} = useProfileCoverQuery(profile.did)
-  const bannerCid = profile.banner?.split('/').pop()?.split('@')[0]
+  const bannerCid = extractAtprotoBlobCid(profile.banner)
   const hasCurrentCover =
     !!coverData && bannerCid === coverData.record.desktopBannerCid
   const responsiveBanner =
@@ -112,6 +114,7 @@ let ProfileHeaderShell = ({
           {
             uri,
             thumbUri: uri,
+            cid: extractAtprotoBlobCid(uri),
             thumbRect: null,
             thumbRef,
             dimensions:
@@ -175,153 +178,221 @@ let ProfileHeaderShell = ({
     }
   }, [bannerUri, moderation, _openLightbox, bannerRef])
 
+  const backButton = !hideBackButton && (
+    <Button
+      testID="profileHeaderBackBtn"
+      onPress={onPressBack}
+      hitSlop={BACK_HITSLOP}
+      label={l`Back`}
+      style={[
+        a.absolute,
+        a.pointer,
+        {
+          top: platform({
+            web: 10,
+            default: topInset,
+          }),
+          left: platform({
+            web: 18,
+            default: 12,
+          }),
+        },
+      ]}>
+      {({hovered}) => (
+        <View
+          style={[
+            a.align_center,
+            a.justify_center,
+            a.rounded_full,
+            {
+              width: 31,
+              height: 31,
+              backgroundColor: utils.alpha('#000', 0.5),
+            },
+            hovered && {
+              backgroundColor: utils.alpha('#000', 0.75),
+            },
+          ]}>
+          <ArrowLeftIcon size="lg" fill="white" />
+        </View>
+      )}
+    </Button>
+  )
+
+  const profileAlerts = !isPlaceholderProfile ? (
+    isMe ? (
+      <LabelsOnMe
+        labels={profile.labels}
+        style={[
+          a.px_lg,
+          a.pt_xs,
+          a.pb_sm,
+          IS_IOS ? a.pointer_events_auto : {pointerEvents: 'box-none'},
+        ]}
+      />
+    ) : (
+      <ProfileHeaderAlerts
+        moderation={moderation}
+        profile={profile}
+        style={[
+          a.px_lg,
+          a.pt_xs,
+          a.pb_sm,
+          IS_IOS ? a.pointer_events_auto : {pointerEvents: 'box-none'},
+        ]}
+      />
+    )
+  ) : null
+
+  const avatar = (
+    <GrowableAvatar style={[a.absolute, {top: 104, left: 10}]}>
+      <Pressable
+        testID="profileHeaderAviButton"
+        onPress={onPressAvi}
+        accessibilityRole="image"
+        accessibilityLabel={l`View ${profile.handle}'s avatar`}
+        accessibilityHint="">
+        <View
+          style={[
+            t.atoms.bg,
+            a.rounded_full,
+            {
+              width: 94,
+              height: 94,
+              borderWidth: live.isActive ? 3 : 2,
+              borderColor: live.isActive
+                ? t.palette.negative_500
+                : t.atoms.bg.backgroundColor,
+            },
+            profile.associated?.labeler && a.rounded_md,
+          ]}>
+          <Animated.View ref={aviRef} collapsable={false}>
+            <UserAvatar
+              type={profile.associated?.labeler ? 'labeler' : 'user'}
+              size={live.isActive ? 88 : 90}
+              avatar={profile.avatar}
+              moderation={moderation.ui('avatar')}
+              noBorder
+            />
+            {live.isActive && <LiveIndicator size="large" />}
+          </Animated.View>
+        </View>
+      </Pressable>
+    </GrowableAvatar>
+  )
+
+  const liveDialog = live.isActive ? (
+    isMe ? (
+      <EditLiveDialog
+        control={liveStatusControl}
+        status={live}
+        embed={live.embed}
+      />
+    ) : (
+      <LiveStatusDialog
+        control={liveStatusControl}
+        status={live}
+        embed={live.embed}
+        profile={profile}
+      />
+    )
+  ) : null
+
+  const isMobile = width < 600
+  const portraitBackgroundHeight = width * (16 / 9)
+
   return (
     <View style={t.atoms.bg} pointerEvents={IS_IOS ? 'auto' : 'box-none'}>
-      <View
-        pointerEvents={IS_IOS ? 'auto' : 'box-none'}
-        style={[a.relative, {height: PROFILE_BANNER_HEIGHT}]}>
-        {!gtMobile && <StatusBarShadow />}
-        <GrowableBanner
-          testID={bannerUri ? 'userBannerImage' : 'userBannerFallback'}
-          label={
-            bannerUri ? l`View profile banner` : l`Profile banner placeholder`
-          }
-          onPress={isPlaceholderProfile ? undefined : onPressBanner}
-          bannerRef={bannerRef}
-          backButton={
-            !hideBackButton && (
-              <Button
-                testID="profileHeaderBackBtn"
-                onPress={onPressBack}
-                hitSlop={BACK_HITSLOP}
-                label={l`Back`}
-                style={[
-                  a.absolute,
-                  a.pointer,
-                  {
-                    top: platform({
-                      web: 10,
-                      default: topInset,
-                    }),
-                    left: platform({
-                      web: 18,
-                      default: 12,
-                    }),
-                  },
-                ]}>
-                {({hovered}) => (
-                  <View
-                    style={[
-                      a.align_center,
-                      a.justify_center,
-                      a.rounded_full,
-                      {
-                        width: 31,
-                        height: 31,
-                        backgroundColor: utils.alpha('#000', 0.5),
-                      },
-                      hovered && {
-                        backgroundColor: utils.alpha('#000', 0.75),
-                      },
-                    ]}>
-                    <ArrowLeftIcon size="lg" fill="white" />
-                  </View>
-                )}
-              </Button>
-            )
-          }>
-          {isPlaceholderProfile ? (
-            <LoadingPlaceholder
-              width="100%"
-              height="100%"
-              style={{borderRadius: 0}}
-            />
+      {isMobile ? (
+        <View
+          style={[
+            a.relative,
+            {
+              minHeight: portraitBackgroundHeight,
+            },
+          ]}>
+          {!isPlaceholderProfile && bannerUri ? (
+            <Pressable
+              testID="userBannerImage"
+              accessibilityRole="image"
+              accessibilityLabel={l`View ${profile.handle}'s banner`}
+              accessibilityHint=""
+              onPress={isPlaceholderProfile ? undefined : onPressBanner}
+              style={[
+                a.absolute,
+                a.top_0,
+                a.left_0,
+                a.right_0,
+                {height: portraitBackgroundHeight},
+              ]}>
+              <Image
+                source={{uri: bannerUri}}
+                style={[a.w_full, a.h_full]}
+                contentFit="cover"
+                blurRadius={moderation.ui('banner').blur ? 100 : 0}
+                accessibilityIgnoresInvertColors
+              />
+            </Pressable>
           ) : (
-            <UserBanner
-              type={profile.associated?.labeler ? 'labeler' : 'default'}
-              banner={bannerUri}
-              moderation={moderation.ui('banner')}
+            <View
+              testID="userBannerFallback"
+              pointerEvents="none"
+              style={[
+                a.absolute,
+                a.top_0,
+                a.left_0,
+                a.right_0,
+                t.atoms.bg_contrast_25,
+                {height: portraitBackgroundHeight},
+              ]}
             />
           )}
-        </GrowableBanner>
-      </View>
-
-      {children}
-
-      {!isPlaceholderProfile &&
-        (isMe ? (
-          <LabelsOnMe
-            labels={profile.labels}
-            style={[
-              a.px_lg,
-              a.pt_xs,
-              a.pb_sm,
-              IS_IOS ? a.pointer_events_auto : {pointerEvents: 'box-none'},
-            ]}
-          />
-        ) : (
-          <ProfileHeaderAlerts
-            moderation={moderation}
-            profile={profile}
-            style={[
-              a.px_lg,
-              a.pt_xs,
-              a.pb_sm,
-              IS_IOS ? a.pointer_events_auto : {pointerEvents: 'box-none'},
-            ]}
-          />
-        ))}
-
-      <GrowableAvatar style={[a.absolute, {top: 104, left: 10}]}>
-        <Pressable
-          testID="profileHeaderAviButton"
-          onPress={onPressAvi}
-          accessibilityRole="image"
-          accessibilityLabel={l`View ${profile.handle}'s avatar`}
-          accessibilityHint="">
+          {!gtMobile && <StatusBarShadow />}
+          {/* Keep the banner slot while content overlays it. */}
+          <View style={{height: PROFILE_BANNER_HEIGHT}} />
+          {children}
+          {profileAlerts}
+          {avatar}
+          {backButton}
+          {liveDialog}
+        </View>
+      ) : (
+        <>
           <View
-            style={[
-              t.atoms.bg,
-              a.rounded_full,
-              {
-                width: 94,
-                height: 94,
-                borderWidth: live.isActive ? 3 : 2,
-                borderColor: live.isActive
-                  ? t.palette.negative_500
-                  : t.atoms.bg.backgroundColor,
-              },
-              profile.associated?.labeler && a.rounded_md,
-            ]}>
-            <Animated.View ref={aviRef} collapsable={false}>
-              <UserAvatar
-                type={profile.associated?.labeler ? 'labeler' : 'user'}
-                size={live.isActive ? 88 : 90}
-                avatar={profile.avatar}
-                moderation={moderation.ui('avatar')}
-                noBorder
-              />
-              {live.isActive && <LiveIndicator size="large" />}
-            </Animated.View>
+            pointerEvents={IS_IOS ? 'auto' : 'box-none'}
+            style={[a.relative, {height: PROFILE_BANNER_HEIGHT}]}>
+            {!gtMobile && <StatusBarShadow />}
+            <GrowableBanner
+              testID={bannerUri ? 'userBannerImage' : 'userBannerFallback'}
+              label={
+                bannerUri
+                  ? l`View profile banner`
+                  : l`Profile banner placeholder`
+              }
+              onPress={isPlaceholderProfile ? undefined : onPressBanner}
+              bannerRef={bannerRef}
+              backButton={backButton}>
+              {isPlaceholderProfile ? (
+                <LoadingPlaceholder
+                  width="100%"
+                  height="100%"
+                  style={{borderRadius: 0}}
+                />
+              ) : (
+                <UserBanner
+                  type={profile.associated?.labeler ? 'labeler' : 'default'}
+                  banner={bannerUri}
+                  moderation={moderation.ui('banner')}
+                />
+              )}
+            </GrowableBanner>
           </View>
-        </Pressable>
-      </GrowableAvatar>
-
-      {live.isActive &&
-        (isMe ? (
-          <EditLiveDialog
-            control={liveStatusControl}
-            status={live}
-            embed={live.embed}
-          />
-        ) : (
-          <LiveStatusDialog
-            control={liveStatusControl}
-            status={live}
-            embed={live.embed}
-            profile={profile}
-          />
-        ))}
+          {children}
+          {profileAlerts}
+          {avatar}
+          {liveDialog}
+        </>
+      )}
     </View>
   )
 }

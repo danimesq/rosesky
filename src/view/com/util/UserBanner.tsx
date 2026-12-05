@@ -38,7 +38,7 @@ import {IS_ANDROID, IS_NATIVE} from '#/env'
 
 const CROP_MODES = [
   {key: 'desktop', aspectRatio: 3 / 1},
-  {key: 'mobile', aspectRatio: 2 / 1},
+  {key: 'mobile', aspectRatio: 9 / 16},
   {key: 'tv', aspectRatio: 16 / 9},
 ] as const
 

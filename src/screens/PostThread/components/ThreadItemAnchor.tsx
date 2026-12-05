@@ -60,6 +60,7 @@ import {WhoCanReply} from '#/components/WhoCanReply'
 import {Features, useAnalytics} from '#/analytics'
 import {useFeedItemFeedback} from '#/features/feedFeedback'
 import {useActorStatus} from '#/features/liveNow'
+import {RainbowHandle} from '#/features/web3/RainbowHandle'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
@@ -345,7 +346,7 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
                       t.atoms.text_contrast_medium,
                     ]}
                     numberOfLines={1}>
-                    {sanitizeHandle(post.author.handle, '@')}
+                    <RainbowHandle handle={post.author.handle} />
                   </Text>
                 </ProfileHoverCard>
               </View>

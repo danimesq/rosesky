@@ -862,11 +862,11 @@ msgstr "{likeCount, plural, one {# like} other {# likes}}"
 msgid "{MAX_ALT_TEXT, plural, other {Alt text must be less than # characters.}}"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:488
+#: src/screens/Profile/Header/EditProfileDialog.tsx:520
 msgid "{MAX_DESCRIPTION, plural, other {Bio is too long. The maximum number of characters is #.}}"
 msgstr "{MAX_DESCRIPTION, plural, other {Bio is too long. The maximum number of characters is #.}}"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:437
+#: src/screens/Profile/Header/EditProfileDialog.tsx:469
 msgid "{MAX_DISPLAY_NAME, plural, other {Name is too long. The maximum number of characters is #.}}"
 msgstr "{MAX_DISPLAY_NAME, plural, other {Name is too long. The maximum number of characters is #.}}"
 
@@ -1021,7 +1021,7 @@ msgstr "{photoCount, plural, one {{photoCountText} photo} other {{photoCountText
 #. Accessibility label for the number of photos in a gallery.
 #. Number of photos in a gallery, read out by screen readers.
 #. Number of photos in a gallery.
-#: src/components/atmosphere/PhotoCard/index.tsx:59
+#: src/components/atmosphere/PhotoCard/index.tsx:62
 #: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:98
 #: src/screens/Atmosphere/activity/components/CardStats.tsx:44
 msgid "{photoCount, plural, one {# photo} other {# photos}}"
@@ -1100,7 +1100,7 @@ msgid "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
 msgstr "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
 
 #. When and on which app the activity happened, e.g. "6h ago on pckt". {timeElapsed} is already translated. The app name includes its icon. You can reorder the time and app name, e.g. "<0>{appName}</0>で{timeElapsed}".
-#: src/screens/Atmosphere/activity/components/ActivityHeader.tsx:72
+#: src/screens/Atmosphere/activity/components/ActivityHeader.tsx:68
 msgid "{timeElapsed} on <0>{appName}</0>"
 msgstr "{timeElapsed} on <0>{appName}</0>"
 
@@ -1864,8 +1864,8 @@ msgstr ""
 msgid "Add people with a link"
 msgstr "Add people with a link"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:510
-#: src/screens/Profile/Header/EditProfileDialog.tsx:551
+#: src/screens/Profile/Header/EditProfileDialog.tsx:542
+#: src/screens/Profile/Header/EditProfileDialog.tsx:583
 #: src/screens/Profile/Header/PronounsDialog.tsx:102
 #: src/screens/Profile/Header/PronounsDialog.tsx:125
 msgid "Add pronouns"
@@ -2075,7 +2075,7 @@ msgstr ""
 msgid "Allow access to your direct messages"
 msgstr ""
 
-#: src/features/postImage/PostImageScreen.tsx:273
+#: src/features/postImage/PostImageScreen.tsx:282
 msgid "Allow access to your photos to save the image"
 msgstr "Allow access to your photos to save the image"
 
@@ -2582,7 +2582,7 @@ msgid "Are you sure you want to delete this Starter Pack?"
 msgstr "Are you sure you want to delete this Starter Pack?"
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:100
-#: src/screens/Profile/Header/EditProfileDialog.tsx:100
+#: src/screens/Profile/Header/EditProfileDialog.tsx:104
 msgid "Are you sure you want to discard your changes?"
 msgstr ""
 
@@ -2755,7 +2755,7 @@ msgstr "Awaiting review"
 #: src/screens/Messages/components/InviteLinkDialog.tsx:274
 #: src/screens/Messages/components/InviteLinkDialog.tsx:302
 #: src/screens/Messages/Inbox.tsx:233
-#: src/screens/Profile/Header/Shell.tsx:180
+#: src/screens/Profile/Header/Shell.tsx:197
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:267
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:276
 #: src/screens/Signup/BackNextButtons.tsx:42
@@ -2769,7 +2769,7 @@ msgstr ""
 msgid "Back to Chats"
 msgstr ""
 
-#: src/features/postImage/PostImageScreen.tsx:444
+#: src/features/postImage/PostImageScreen.tsx:474
 msgid "Background"
 msgstr "Background"
 
@@ -2897,8 +2897,8 @@ msgctxt "native"
 msgid "Beta features may be unstable. Some changes may require restarting the app. Some beta features may not work properly with ad blockers or VPNs enabled."
 msgstr "Beta features may be unstable. Some changes may require restarting the app. Some beta features may not work properly with ad blockers or VPNs enabled."
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:468
-#: src/screens/Profile/Header/EditProfileDialog.tsx:475
+#: src/screens/Profile/Header/EditProfileDialog.tsx:500
+#: src/screens/Profile/Header/EditProfileDialog.tsx:507
 msgid "Bio"
 msgstr "Bio"
 
@@ -2986,8 +2986,8 @@ msgstr ""
 msgid "Block user and/or leave this conversation"
 msgstr "Block user and/or leave this conversation"
 
-#: src/components/Post/Embed/index.tsx:266
-#: src/features/postImage/components/StoryImage.tsx:1170
+#: src/components/Post/Embed/index.tsx:281
+#: src/features/postImage/components/StoryImage.tsx:1193
 msgid "Blocked"
 msgstr ""
 
@@ -3337,8 +3337,8 @@ msgstr "Camera access needed"
 #: src/screens/Messages/ConversationSettings/prompts.tsx:148
 #: src/screens/Messages/ConversationSettings/prompts.tsx:172
 #: src/screens/ModerationInbox/Notice.tsx:423
-#: src/screens/Profile/Header/EditProfileDialog.tsx:325
-#: src/screens/Profile/Header/EditProfileDialog.tsx:333
+#: src/screens/Profile/Header/EditProfileDialog.tsx:357
+#: src/screens/Profile/Header/EditProfileDialog.tsx:365
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:202
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:209
 #: src/screens/Search/components/SearchHistory.tsx:151
@@ -3355,8 +3355,8 @@ msgstr "Camera access needed"
 #: src/screens/Takendown.tsx:106
 #: src/view/com/composer/Composer.tsx:1897
 #: src/view/com/composer/Composer.tsx:1908
-#: src/view/com/composer/photos/EditImageDialog.web.tsx:44
-#: src/view/com/composer/photos/EditImageDialog.web.tsx:53
+#: src/view/com/composer/photos/EditImageDialog.web.tsx:45
+#: src/view/com/composer/photos/EditImageDialog.web.tsx:54
 #: src/view/shell/desktop/LeftNav.tsx:267
 msgid "Cancel"
 msgstr ""
@@ -4570,7 +4570,7 @@ msgstr "Couldn’t load more posts. Try again"
 msgid "Couldn’t load the post to quote"
 msgstr "Couldn’t load the post to quote"
 
-#: src/features/postImage/PostImageScreen.tsx:96
+#: src/features/postImage/PostImageScreen.tsx:94
 msgid "Couldn’t load this post."
 msgstr "Couldn’t load this post."
 
@@ -4578,15 +4578,15 @@ msgstr "Couldn’t load this post."
 msgid "Couldn’t open {label}"
 msgstr "Couldn’t open {label}"
 
-#: src/features/postImage/PostImageScreen.tsx:250
+#: src/features/postImage/PostImageScreen.tsx:259
 msgid "Couldn’t open Instagram"
 msgstr "Couldn’t open Instagram"
 
-#: src/features/postImage/PostImageScreen.tsx:288
+#: src/features/postImage/PostImageScreen.tsx:297
 msgid "Couldn’t save the image"
 msgstr "Couldn’t save the image"
 
-#: src/features/postImage/PostImageScreen.tsx:263
+#: src/features/postImage/PostImageScreen.tsx:272
 msgid "Couldn’t share the image"
 msgstr "Couldn’t share the image"
 
@@ -4838,8 +4838,8 @@ msgstr "Dawn"
 #. Story background option: a daytime blue sky
 #. Story background option: a daytime blue sky
 #: src/features/inviteFriends/components/ThemePicker.tsx:30
-#: src/features/postImage/PostImageScreen.tsx:451
-#: src/features/postImage/PostImageScreen.tsx:457
+#: src/features/postImage/PostImageScreen.tsx:481
+#: src/features/postImage/PostImageScreen.tsx:487
 msgid "Day"
 msgstr "Day"
 
@@ -4963,8 +4963,8 @@ msgstr ""
 msgid "Delete this post?"
 msgstr ""
 
-#: src/components/Post/Embed/index.tsx:259
-#: src/features/postImage/components/StoryImage.tsx:1168
+#: src/components/Post/Embed/index.tsx:274
+#: src/features/postImage/components/StoryImage.tsx:1191
 msgid "Deleted"
 msgstr ""
 
@@ -5010,6 +5010,10 @@ msgstr "Description: “{description}”"
 #: src/view/com/composer/photos/ImageAltTextDialog.tsx:113
 msgid "Descriptive alt text"
 msgstr ""
+
+#: src/view/com/util/UserBanner.tsx:271
+msgid "Desktop cover"
+msgstr "Desktop cover"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:714
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:724
@@ -5115,7 +5119,7 @@ msgid "Disabled"
 msgstr ""
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:102
-#: src/screens/Profile/Header/EditProfileDialog.tsx:102
+#: src/screens/Profile/Header/EditProfileDialog.tsx:106
 #: src/view/com/composer/Composer.tsx:1571
 #: src/view/com/composer/Composer.tsx:1616
 #: src/view/com/composer/Composer.tsx:1826
@@ -5125,7 +5129,7 @@ msgid "Discard"
 msgstr ""
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:99
-#: src/screens/Profile/Header/EditProfileDialog.tsx:99
+#: src/screens/Profile/Header/EditProfileDialog.tsx:103
 msgid "Discard changes?"
 msgstr ""
 
@@ -5367,7 +5371,7 @@ msgstr "Dusk"
 msgid "e.g. alice"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:425
+#: src/screens/Profile/Header/EditProfileDialog.tsx:457
 msgid "e.g. Alice Lastname"
 msgstr ""
 
@@ -5434,7 +5438,7 @@ msgid "Edit {0}"
 msgstr "Edit {0}"
 
 #: src/view/com/util/UserAvatar.tsx:465
-#: src/view/com/util/UserBanner.tsx:132
+#: src/view/com/util/UserBanner.tsx:182
 msgid "Edit avatar"
 msgstr ""
 
@@ -5447,8 +5451,8 @@ msgstr ""
 msgid "Edit group name"
 msgstr "Edit group name"
 
-#: src/view/com/composer/photos/EditImageDialog.web.tsx:86
-#: src/view/com/composer/photos/EditImageDialog.web.tsx:90
+#: src/view/com/composer/photos/EditImageDialog.web.tsx:87
+#: src/view/com/composer/photos/EditImageDialog.web.tsx:91
 #: src/view/com/composer/photos/Gallery.tsx:220
 msgid "Edit image"
 msgstr ""
@@ -5518,8 +5522,8 @@ msgstr ""
 msgid "Edit post interaction settings"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:372
-#: src/screens/Profile/Header/EditProfileDialog.tsx:379
+#: src/screens/Profile/Header/EditProfileDialog.tsx:404
+#: src/screens/Profile/Header/EditProfileDialog.tsx:411
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:323
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:351
 msgid "Edit profile"
@@ -5535,7 +5539,7 @@ msgstr ""
 msgid "Edit pronouns"
 msgstr "Edit pronouns"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:509
+#: src/screens/Profile/Header/EditProfileDialog.tsx:541
 msgid "Edit pronouns: {pronouns}"
 msgstr "Edit pronouns: {pronouns}"
 
@@ -7096,7 +7100,7 @@ msgstr ""
 
 #: src/components/MediaPreview.tsx:188
 #: src/components/Post/Embed/VideoEmbed/GifPresentationControls.tsx:93
-#: src/features/postImage/components/StoryImage.tsx:881
+#: src/features/postImage/components/StoryImage.tsx:904
 msgid "GIF"
 msgstr ""
 
@@ -7117,7 +7121,7 @@ msgstr ""
 #: src/components/Layout/Header/index.tsx:146
 #: src/components/moderation/ScreenHider.tsx:158
 #: src/components/moderation/ScreenHider.tsx:169
-#: src/features/postImage/PostImageScreen.tsx:297
+#: src/features/postImage/PostImageScreen.tsx:306
 #: src/screens/Login/components/AuthLayout/Header/index.tsx:113
 #: src/screens/Login/components/ConfirmHostingProviderDialog.tsx:160
 #: src/screens/Login/components/ConfirmHostingProviderDialog.tsx:163
@@ -7793,7 +7797,7 @@ msgstr "Image options"
 msgid "Image saved"
 msgstr ""
 
-#: src/features/postImage/PostImageScreen.tsx:285
+#: src/features/postImage/PostImageScreen.tsx:294
 msgid "Image saved to your photos"
 msgstr "Image saved to your photos"
 
@@ -7940,12 +7944,12 @@ msgstr "Increment counter"
 msgid "Input new password"
 msgstr ""
 
-#: src/features/postImage/PostImageScreen.tsx:236
+#: src/features/postImage/PostImageScreen.tsx:245
 msgid "Instagram isn’t installed"
 msgstr "Instagram isn’t installed"
 
 #. Title of the screen that shares a post to Instagram Stories
-#: src/features/postImage/PostImageScreen.tsx:311
+#: src/features/postImage/PostImageScreen.tsx:320
 msgid "Instagram Story"
 msgstr "Instagram Story"
 
@@ -8292,7 +8296,7 @@ msgstr ""
 #: src/components/verification/VerificationsDialog.tsx:169
 #: src/components/verification/VerifierDialog.tsx:137
 #: src/screens/Moderation/VerificationSettings.tsx:50
-#: src/screens/Profile/Header/EditProfileDialog.tsx:454
+#: src/screens/Profile/Header/EditProfileDialog.tsx:486
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:215
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:279
 msgctxt "english-only-resource"
@@ -9189,6 +9193,10 @@ msgstr ""
 msgid "Mixed content and sizes"
 msgstr "Mixed content and sizes"
 
+#: src/view/com/util/UserBanner.tsx:273
+msgid "Mobile cover"
+msgstr "Mobile cover"
+
 #: src/Navigation.tsx:226
 msgid "Mod inbox settings"
 msgstr "Mod inbox settings"
@@ -9466,8 +9474,8 @@ msgid "My Starter Pack"
 msgstr "My Starter Pack"
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:426
-#: src/screens/Profile/Header/EditProfileDialog.tsx:418
-#: src/screens/Profile/Header/EditProfileDialog.tsx:424
+#: src/screens/Profile/Header/EditProfileDialog.tsx:450
+#: src/screens/Profile/Header/EditProfileDialog.tsx:456
 msgid "Name"
 msgstr ""
 
@@ -9720,8 +9728,8 @@ msgstr ""
 #. Story background option: a starry night sky
 #. Story background option: a starry night sky
 #: src/features/inviteFriends/components/ThemePicker.tsx:33
-#: src/features/postImage/PostImageScreen.tsx:464
-#: src/features/postImage/PostImageScreen.tsx:470
+#: src/features/postImage/PostImageScreen.tsx:494
+#: src/features/postImage/PostImageScreen.tsx:500
 msgid "Night"
 msgstr "Night"
 
@@ -10199,7 +10207,7 @@ msgstr "on {appName}"
 #. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
 #. The app a publication is on, e.g. "on Leaflet". The app name includes its icon.
 #. placeholder {0}: provider.name
-#: src/components/atmosphere/PhotoCard/index.tsx:182
+#: src/components/atmosphere/PhotoCard/index.tsx:186
 #: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:103
 #: src/components/atmosphere/StandardSite/PublicationCard.tsx:228
 #: src/components/atmosphere/StandardSite/PublicationCardListItem.tsx:107
@@ -10429,7 +10437,7 @@ msgstr ""
 #. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
 #. Accessibility label for a link to a photo gallery. {title} is its name, written by its author.
 #. placeholder {0}: view.title
-#: src/components/atmosphere/PhotoCard/index.tsx:77
+#: src/components/atmosphere/PhotoCard/index.tsx:81
 #: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:54
 msgid "Open gallery: {0}"
 msgstr "Open gallery: {0}"
@@ -10498,7 +10506,7 @@ msgstr ""
 msgid "Open pack"
 msgstr ""
 
-#: src/components/atmosphere/PhotoCard/index.tsx:82
+#: src/components/atmosphere/PhotoCard/index.tsx:86
 #: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:59
 msgid "Open photo gallery"
 msgstr "Open photo gallery"
@@ -11584,7 +11592,7 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: src/screens/Profile/Header/Shell.tsx:170
+#: src/screens/Profile/Header/Shell.tsx:187
 msgid "Profile banner placeholder"
 msgstr "Profile banner placeholder"
 
@@ -11597,7 +11605,7 @@ msgstr "Profile link copied"
 msgid "Profile not found"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:284
+#: src/screens/Profile/Header/EditProfileDialog.tsx:313
 msgctxt "toast"
 msgid "Profile updated"
 msgstr ""
@@ -11606,7 +11614,7 @@ msgstr ""
 msgid "Promoting or selling prohibited items or services"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:498
+#: src/screens/Profile/Header/EditProfileDialog.tsx:530
 #: src/screens/Profile/Header/PronounsDialog.tsx:140
 #: src/screens/Profile/Header/PronounsDialog.tsx:170
 msgid "Pronouns"
@@ -11994,8 +12002,8 @@ msgstr ""
 msgid "Remove Avatar"
 msgstr ""
 
-#: src/view/com/util/UserBanner.tsx:200
-#: src/view/com/util/UserBanner.tsx:203
+#: src/view/com/util/UserBanner.tsx:250
+#: src/view/com/util/UserBanner.tsx:253
 msgid "Remove Banner"
 msgstr ""
 
@@ -12155,12 +12163,12 @@ msgstr "Remove your recommendation"
 msgid "Remove your verification for this account?"
 msgstr ""
 
-#: src/components/Post/Embed/index.tsx:294
-#: src/features/postImage/components/StoryImage.tsx:1172
+#: src/components/Post/Embed/index.tsx:309
+#: src/features/postImage/components/StoryImage.tsx:1195
 msgid "Removed by author"
 msgstr ""
 
-#: src/components/Post/Embed/index.tsx:292
+#: src/components/Post/Embed/index.tsx:307
 msgid "Removed by you"
 msgstr ""
 
@@ -12835,15 +12843,15 @@ msgstr "Sad GIFs"
 #: src/features/liveNow/components/EditLiveDialog.tsx:199
 #: src/features/liveNow/components/EditLiveDialog.tsx:206
 #: src/screens/Messages/ConversationSettings/prompts.tsx:74
-#: src/screens/Profile/Header/EditProfileDialog.tsx:343
-#: src/screens/Profile/Header/EditProfileDialog.tsx:354
+#: src/screens/Profile/Header/EditProfileDialog.tsx:375
+#: src/screens/Profile/Header/EditProfileDialog.tsx:386
 #: src/screens/SavedFeeds.tsx:130
 #: src/screens/SavedFeeds.tsx:328
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:269
 #: src/view/com/composer/GifAltText.tsx:219
 #: src/view/com/composer/GifAltText.tsx:228
-#: src/view/com/composer/photos/EditImageDialog.web.tsx:63
-#: src/view/com/composer/photos/EditImageDialog.web.tsx:76
+#: src/view/com/composer/photos/EditImageDialog.web.tsx:64
+#: src/view/com/composer/photos/EditImageDialog.web.tsx:77
 #: src/view/com/composer/photos/ImageAltTextDialog.tsx:153
 #: src/view/com/composer/photos/ImageAltTextDialog.tsx:163
 msgid "Save"
@@ -12902,7 +12910,7 @@ msgstr ""
 msgid "Save QR code"
 msgstr ""
 
-#: src/features/postImage/PostImageScreen.tsx:323
+#: src/features/postImage/PostImageScreen.tsx:332
 msgid "Save the image to your photos"
 msgstr "Save the image to your photos"
 
@@ -13588,7 +13596,7 @@ msgstr ""
 #: src/components/Post/Embed/ImageContextMenu.tsx:74
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:159
 #: src/components/StarterPack/QrCodeDialog.tsx:192
-#: src/features/postImage/PostImageScreen.tsx:500
+#: src/features/postImage/PostImageScreen.tsx:530
 #: src/screens/Hashtag.tsx:132
 #: src/screens/Messages/components/InviteLinkDialog.tsx:413
 #: src/screens/Messages/components/InviteLinkDialog.tsx:424
@@ -13606,7 +13614,7 @@ msgid "Share anyway"
 msgstr ""
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:130
-#: src/features/postImage/PostImageScreen.tsx:316
+#: src/features/postImage/PostImageScreen.tsx:325
 #: src/Navigation.tsx:330
 msgid "Share as image"
 msgstr "Share as image"
@@ -13665,7 +13673,7 @@ msgstr "Share Profile"
 msgid "Share QR code"
 msgstr ""
 
-#: src/features/postImage/PostImageScreen.tsx:493
+#: src/features/postImage/PostImageScreen.tsx:523
 msgid "Share the image"
 msgstr "Share the image"
 
@@ -13690,7 +13698,7 @@ msgstr "Share this Starter Pack and help people join your community on Bluesky."
 msgid "Share to {label}"
 msgstr "Share to {label}"
 
-#: src/features/postImage/PostImageScreen.tsx:487
+#: src/features/postImage/PostImageScreen.tsx:517
 msgid "Share to Instagram"
 msgstr "Share to Instagram"
 
@@ -13698,7 +13706,7 @@ msgstr "Share to Instagram"
 msgid "Share to Instagram Story"
 msgstr "Share to Instagram Story"
 
-#: src/features/postImage/PostImageScreen.tsx:480
+#: src/features/postImage/PostImageScreen.tsx:510
 msgid "Share to your Instagram Story"
 msgstr "Share to your Instagram Story"
 
@@ -14782,7 +14790,7 @@ msgstr ""
 msgid "Tech"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:476
+#: src/screens/Profile/Header/EditProfileDialog.tsx:508
 msgid "Tell us a bit about yourself"
 msgstr ""
 
@@ -15533,7 +15541,7 @@ msgstr ""
 msgid "This person is blocking you"
 msgstr "This person is blocking you"
 
-#: src/features/postImage/PostImageScreen.tsx:345
+#: src/features/postImage/PostImageScreen.tsx:354
 msgid "This post can’t be shared as an image."
 msgstr "This post can’t be shared as an image."
 
@@ -15921,6 +15929,10 @@ msgstr "Try it"
 #: src/lib/interests.ts:74
 msgid "TV"
 msgstr ""
+
+#: src/view/com/util/UserBanner.tsx:274
+msgid "TV cover"
+msgstr "TV cover"
 
 #: src/features/inviteFriends/components/ThemePicker.tsx:32
 msgid "Twilight"
@@ -16364,20 +16376,20 @@ msgstr ""
 
 #: src/view/com/util/UserAvatar.tsx:495
 #: src/view/com/util/UserAvatar.tsx:498
-#: src/view/com/util/UserBanner.tsx:171
-#: src/view/com/util/UserBanner.tsx:174
+#: src/view/com/util/UserBanner.tsx:221
+#: src/view/com/util/UserBanner.tsx:224
 msgid "Upload from Camera"
 msgstr ""
 
 #: src/view/com/util/UserAvatar.tsx:512
-#: src/view/com/util/UserBanner.tsx:188
+#: src/view/com/util/UserBanner.tsx:238
 msgid "Upload from Files"
 msgstr ""
 
 #: src/view/com/util/UserAvatar.tsx:506
 #: src/view/com/util/UserAvatar.tsx:510
-#: src/view/com/util/UserBanner.tsx:182
-#: src/view/com/util/UserBanner.tsx:186
+#: src/view/com/util/UserBanner.tsx:232
+#: src/view/com/util/UserBanner.tsx:236
 msgid "Upload from Library"
 msgstr ""
 
@@ -16731,7 +16743,7 @@ msgid "View {0}"
 msgstr "View {0}"
 
 #. placeholder {0}: profile.handle
-#: src/screens/Profile/Header/Shell.tsx:263
+#: src/screens/Profile/Header/Shell.tsx:280
 msgid "View {0}'s avatar"
 msgstr ""
 
@@ -16910,11 +16922,11 @@ msgstr ""
 msgid "View profile"
 msgstr ""
 
-#: src/screens/Profile/Header/Shell.tsx:169
+#: src/screens/Profile/Header/Shell.tsx:187
 msgid "View profile banner"
 msgstr "View profile banner"
 
-#: src/components/atmosphere/PhotoCard/index.tsx:328
+#: src/components/atmosphere/PhotoCard/index.tsx:332
 #: src/components/atmosphere/PhotoCard/PhotoCardListItem.tsx:93
 #: src/components/atmosphere/StandardSite/Document.tsx:313
 #: src/components/atmosphere/StandardSite/DocumentListItem.tsx:140
@@ -17641,7 +17653,7 @@ msgstr ""
 msgid "You are verified"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:449
+#: src/screens/Profile/Header/EditProfileDialog.tsx:481
 msgid "You are verified. You will lose your verification status if you change your display name. <0>Learn more.</0>"
 msgstr ""
 

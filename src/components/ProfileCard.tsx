@@ -43,6 +43,7 @@ import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
 import {type Metrics} from '#/analytics'
 import {useActorStatus} from '#/features/liveNow'
+import {RainbowHandle} from '#/features/web3/RainbowHandle'
 import type * as bsky from '#/types/bsky'
 
 export function Default({
@@ -247,7 +248,6 @@ function InlineNameAndHandle({
     profile.displayName || sanitizeHandle(profile.handle),
     moderation.ui('displayName'),
   )
-  const handle = sanitizeHandle(profile.handle, '@')
   return (
     <View style={[a.flex_row, a.align_end, a.flex_shrink]}>
       <Text
@@ -275,7 +275,10 @@ function InlineNameAndHandle({
           {flexShrink: 10},
         ]}
         numberOfLines={1}>
-        {NON_BREAKING_SPACE + handle}
+        <RainbowHandle
+          handle={profile.handle}
+          prefix={NON_BREAKING_SPACE + '@'}
+        />
       </Text>
     </View>
   )
@@ -325,14 +328,12 @@ export function Handle({
   textStyle?: StyleProp<TextStyle>
 }) {
   const t = useTheme()
-  const handle = sanitizeHandle(profile.handle, '@')
-
   return (
     <Text
       emoji
       style={[a.leading_snug, t.atoms.text_contrast_medium, textStyle]}
       numberOfLines={1}>
-      {handle}
+      <RainbowHandle handle={profile.handle} />
     </Text>
   )
 }

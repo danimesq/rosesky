@@ -109,6 +109,7 @@ import {
   useFeedItemFeedback,
 } from '#/features/feedFeedback'
 import {usePostFeedQuery as useFollowingV2PostFeedQuery} from '#/features/followingV2/home/queries/postFeed'
+import {RainbowHandle} from '#/features/web3/RainbowHandle'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {Scrubber, VIDEO_PLAYER_BOTTOM_INSET} from './components/Scrubber'
@@ -1027,7 +1028,7 @@ function Overlay({
                     <Text
                       style={[a.text_sm, t.atoms.text_contrast_high]}
                       numberOfLines={1}>
-                      {handle}
+                      <RainbowHandle handle={post.author.handle} />
                     </Text>
                   </View>
                 </Link>

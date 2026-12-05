@@ -12,7 +12,7 @@ viewports from that source:
 - **Desktop:** the existing `app.bsky.actor.profile.banner` field remains
   the default and compatibility representation. No custom `desktop` field
   is introduced.
-- **Mobile:** Rosesky applies a saved crop window to the original image.
+- **Mobile:** Rosesky applies a portrait 9:16 crop window to the original image.
 - **TV:** Rosesky applies a second saved crop window to the same original.
 
 The editor must retain the original image before any crop or resize. Changing
@@ -87,8 +87,9 @@ the pixel rectangle from the original dimensions and normalized values.
 Aspect ratios belong to the editor's viewport presets, not to the stored
 source image.
 
-The first implementation stores Mobile and TV crops only. Desktop is already
-represented by the standard Bluesky banner. If a future design needs
+The first implementation stores Mobile (9:16 portrait) and TV (16:9 landscape)
+crops only. Desktop is already represented by the standard Bluesky banner.
+If a future design needs
 user-adjustable Desktop crop metadata, it must remain subordinate to the
 actual `app.bsky.actor.profile.banner` blob and must not create a second
 Desktop image field.

@@ -4,18 +4,14 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Plural, Trans} from '@lingui/react/macro'
 
-import {useAnalytics} from '#/analytics'
 import {atoms as a, useTheme} from '#/alf'
+import {useAnalytics} from '#/analytics'
 import {Admonition} from '#/components/Admonition'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import * as TextField from '#/components/forms/TextField'
-import {
-  Pencil_Stroke2_Corner2_Rounded as PencilIcon,
-} from '#/components/icons/Pencil'
-import {
-  PlusSmall_Stroke2_Corner0_Rounded as PlusIcon,
-} from '#/components/icons/Plus'
+import {Pencil_Stroke2_Corner2_Rounded as PencilIcon} from '#/components/icons/Pencil'
+import {PlusSmall_Stroke2_Corner0_Rounded as PlusIcon} from '#/components/icons/Plus'
 import {InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'

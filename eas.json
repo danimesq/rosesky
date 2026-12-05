@@ -54,7 +54,9 @@
       "ios": {
         "resourceClass": "large",
         "autoIncrement": true,
-        "buildArtifactPaths": ["ios/build/*"]
+        "buildArtifactPaths": [
+          "ios/build/*"
+        ]
       },
       "android": {
         "autoIncrement": true
@@ -68,7 +70,9 @@
       "extends": "base",
       "ios": {
         "autoIncrement": true,
-        "buildArtifactPaths": ["ios/build/*"]
+        "buildArtifactPaths": [
+          "ios/build/*"
+        ]
       },
       "android": {
         "autoIncrement": true
@@ -82,7 +86,9 @@
       "extends": "base",
       "ios": {
         "autoIncrement": true,
-        "buildArtifactPaths": ["ios/build/*"]
+        "buildArtifactPaths": [
+          "ios/build/*"
+        ]
       },
       "android": {
         "autoIncrement": true
@@ -90,6 +96,18 @@
       "channel": "testflight",
       "env": {
         "EXPO_PUBLIC_ENV": "testflight"
+      }
+    },
+    "release-apk": {
+      "extends": "base",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk",
+        "autoIncrement": true
+      },
+      "env": {
+        "EXPO_PUBLIC_ENV": "production",
+        "EXPO_UPDATES_ENABLED": "false"
       }
     }
   },

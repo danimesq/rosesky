@@ -1,14 +1,15 @@
-# Bluesky Social App
+# 🌈 Rosesky
 
 > AI-assisted contributors: read the [GPT contributor guardrails](./docs/GPT.txt) before planning or implementing changes. This file records repository-specific integration, typing, testing, and CI pitfalls that must be checked against the current code.
 
-Welcome friends! This is the codebase for the Bluesky Social app.
+Rosesky is an independent AT Protocol client based on the Bluesky Social App codebase. It is not affiliated with or endorsed by Bluesky Social PBC.
 
-Get the app itself:
+Get Rosesky:
 
-- **Web: [bsky.app](https://bsky.app)**
-- **iOS: [App Store](https://apps.apple.com/us/app/bluesky-social/id6444370199)**
-- **Android: [Play Store](https://play.google.com/store/apps/details?id=xyz.blueskyweb.app)**
+- **Web: [Rosesky on GitHub Pages](https://danimesq.github.io/rosesky/)**
+- **Android: [GitHub Releases](https://github.com/danimesq/rosesky/releases/latest)**
+
+See [release and deployment setup](./docs/releases.md) before publishing.
 
 ## Development Resources
 

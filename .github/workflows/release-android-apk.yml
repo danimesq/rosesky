@@ -1,0 +1,198 @@
+name: Release Android APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag to build, e.g. v1.140.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ inputs.tag || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-apk:
+    name: Build signed Android APK
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.metadata.outputs.tag }}
+    env:
+      EXPO_PROJECT_ID: ${{ vars.EXPO_PROJECT_ID }}
+      EXPO_PUBLIC_ENV: production
+      EXPO_UPDATES_ENABLED: 'false'
+    steps:
+      - name: Checkout release source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref }}
+          fetch-depth: 0
+
+      - name: Validate release metadata and credentials
+        id: metadata
+        env:
+          RELEASE_TAG_INPUT: ${{ inputs.tag }}
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          ROSESKY_ASSETS_CLEARED: ${{ vars.ROSESKY_ASSETS_CLEARED }}
+        run: |
+          set -euo pipefail
+
+          RELEASE_TAG="${RELEASE_TAG_INPUT:-$GITHUB_REF_NAME}"
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release tags must use vMAJOR.MINOR.PATCH (for example v1.140.0)."
+            exit 1
+          fi
+
+          VERSION="$(node -p "require('./package.json').version")"
+          if [[ "$RELEASE_TAG" != "v$VERSION" ]]; then
+            echo "::error::Tag $RELEASE_TAG does not match package.json version $VERSION."
+            exit 1
+          fi
+
+          TAG_SHA="$(git rev-parse "${RELEASE_TAG}^{commit}")"
+          HEAD_SHA="$(git rev-parse HEAD)"
+          if [[ "$TAG_SHA" != "$HEAD_SHA" ]]; then
+            echo "::error::The release tag must point to the exact commit checked out by this run."
+            exit 1
+          fi
+
+          if [[ "$ROSESKY_ASSETS_CLEARED" != "true" ]]; then
+            echo "::error::Public release blocked. Replace or license inherited assets listed in ASSETS.md, then set ROSESKY_ASSETS_CLEARED=true."
+            exit 1
+          fi
+
+          if [[ -z "${EXPO_TOKEN:-}" ]]; then
+            echo "::error::Add EXPO_TOKEN as a GitHub Actions secret for the Rosesky Expo account."
+            exit 1
+          fi
+
+          if [[ ! "${EXPO_PROJECT_ID:-}" =~ ^[[:xdigit:]]{8}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{4}-[[:xdigit:]]{12}$ ]]; then
+            echo "::error::Add the Rosesky EAS project UUID as the EXPO_PROJECT_ID repository variable."
+            exit 1
+          fi
+
+          echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
+          echo "Preparing APK for $RELEASE_TAG ($HEAD_SHA)"
+
+      - name: Set up Expo and install dependencies
+        uses: ./.github/actions/setup-expo-project
+        with:
+          expo-token: ${{ secrets.EXPO_TOKEN }}
+          eas-version: '25.3.0'
+
+      - name: Verify resolved Expo identity
+        run: |
+          set -euo pipefail
+          pnpm exec expo config --json > "$RUNNER_TEMP/rosesky-expo-config.json"
+          node - "$RUNNER_TEMP/rosesky-expo-config.json" <<'NODE'
+          const fs = require('node:fs')
+          const config = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
+          const errors = []
+          if (config.name !== 'Rosesky') errors.push(`name is ${config.name}`)
+          if (config.android?.package !== 'app.rosesky') {
+            errors.push(`Android package is ${config.android?.package}`)
+          }
+          if (config.extra?.eas?.projectId !== process.env.EXPO_PROJECT_ID) {
+            errors.push('EAS project ID does not match EXPO_PROJECT_ID')
+          }
+          if (errors.length) {
+            console.error('Expo identity validation failed:', errors.join('; '))
+            process.exit(1)
+          }
+          console.log('Expo identity verified: Rosesky / app.rosesky')
+          NODE
+
+      - name: Build Android APK with EAS
+        env:
+          RELEASE_TAG: ${{ steps.metadata.outputs.tag }}
+        run: |
+          set -euo pipefail
+
+          eas build \
+            --platform android \
+            --profile release-apk \
+            --message "Rosesky release $RELEASE_TAG" \
+            --non-interactive \
+            --wait \
+            --json > "$RUNNER_TEMP/rosesky-eas-build.json"
+
+          BUILD_ID="$(node - "$RUNNER_TEMP/rosesky-eas-build.json" <<'NODE'
+          const fs = require('node:fs')
+          const payload = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
+          const builds = Array.isArray(payload)
+            ? payload
+            : Array.isArray(payload.builds)
+              ? payload.builds
+              : [payload]
+          const build = [...builds].reverse().find(item => typeof item?.id === 'string')
+          if (!build) {
+            throw new Error('EAS build response did not contain a build ID')
+          }
+          process.stdout.write(build.id)
+          NODE
+          )"
+
+          echo "EAS build completed: $BUILD_ID"
+          eas build:download \
+            --build-id "$BUILD_ID" \
+            --non-interactive \
+            --json > "$RUNNER_TEMP/rosesky-eas-download.json"
+
+          APK_PATH="$(node -e '
+            const fs = require("node:fs")
+            const result = JSON.parse(fs.readFileSync(process.argv[1], "utf8"))
+            if (typeof result.path !== "string") {
+              throw new Error("EAS download response did not contain an APK path")
+            }
+            process.stdout.write(result.path)
+          ' "$RUNNER_TEMP/rosesky-eas-download.json")"
+
+          test -s "$APK_PATH"
+          mkdir -p release-assets
+          cp "$APK_PATH" "release-assets/Rosesky-$RELEASE_TAG.apk"
+          echo "Prepared release-assets/Rosesky-$RELEASE_TAG.apk"
+
+      - name: Upload APK for release publishing
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rosesky-apk-${{ steps.metadata.outputs.tag }}
+          path: release-assets/Rosesky-${{ steps.metadata.outputs.tag }}.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download APK artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rosesky-apk-${{ needs.build-apk.outputs.tag }}
+          path: release-assets
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build-apk.outputs.tag }}
+        run: |
+          set -euo pipefail
+          APK_PATH="release-assets/Rosesky-$RELEASE_TAG.apk"
+          test -s "$APK_PATH"
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$APK_PATH#Rosesky Android APK" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$APK_PATH#Rosesky Android APK" \
+              --title "Rosesky $RELEASE_TAG" \
+              --generate-notes
+          fi

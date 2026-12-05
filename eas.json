@@ -91,6 +91,18 @@
       "env": {
         "EXPO_PUBLIC_ENV": "testflight"
       }
+    },
+    "release-apk": {
+      "extends": "base",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk",
+        "autoIncrement": true
+      },
+      "env": {
+        "EXPO_PUBLIC_ENV": "production",
+        "EXPO_UPDATES_ENABLED": "false"
+      }
     }
   },
   "submit": {

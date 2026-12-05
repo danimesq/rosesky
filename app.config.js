@@ -42,8 +42,14 @@ module.exports = function (_config) {
    * profile's env, so profiles opt out of OTA updates with their own flag. A
    * dev client with updates on rejects unsigned manifests from a local Metro.
    */
+  // Do not inherit Bluesky's OTA endpoint or code-signing certificate.
+  // Rosesky updates stay disabled until a project-owned endpoint is configured.
+  const UPDATES_URL = process.env.EXPO_UPDATES_URL
   const UPDATES_ENABLED =
-    (IS_TESTFLIGHT || IS_PRODUCTION) && !process.env.DISABLE_UPDATES
+    process.env.EXPO_UPDATES_ENABLED === 'true' &&
+    Boolean(UPDATES_URL) &&
+    (IS_TESTFLIGHT || IS_PRODUCTION) &&
+    !process.env.DISABLE_UPDATES
 
   const USE_SENTRY = Boolean(process.env.SENTRY_AUTH_TOKEN)
 
@@ -63,10 +69,9 @@ module.exports = function (_config) {
   return {
     expo: {
       version: VERSION,
-      name: 'Bluesky',
-      slug: 'bluesky',
-      scheme: 'bluesky',
-      owner: 'blueskysocial',
+      name: 'Rosesky',
+      slug: 'rosesky',
+      scheme: 'rosesky',
       runtimeVersion: {
         policy: 'appVersion',
       },
@@ -103,7 +108,7 @@ module.exports = function (_config) {
             'Used to save images to your library.',
           NSPhotoLibraryUsageDescription:
             'Used for profile pictures, posts, and other kinds of content',
-          CFBundleSpokenName: 'Blue Sky',
+          CFBundleSpokenName: 'Rosesky',
           CFBundleLocalizations: [
             'en',
             'an',
@@ -216,48 +221,20 @@ module.exports = function (_config) {
           monochromeImage: './assets/icon-android-monochrome.png',
           backgroundColor: '#006AFF',
         },
-        googleServicesFile: './google-services.json',
-        package: 'xyz.blueskyweb.app',
+        // Firebase is optional for the first APK; without this file, FCM push
+        // notifications are not configured for Rosesky.
+        googleServicesFile: process.env.GOOGLE_SERVICES_FILE || undefined,
+        package: 'app.rosesky',
         blockedPermissions: ['android.permission.ACCESS_FINE_LOCATION'],
-        intentFilters: [
-          {
-            action: 'VIEW',
-            autoVerify: true,
-            data: [
-              {
-                scheme: 'https',
-                host: 'bsky.app',
-              },
-              ...(IS_DEV
-                ? [
-                    {
-                      scheme: 'http',
-                      host: 'localhost:19006',
-                    },
-                  ]
-                : []),
-            ],
-            category: ['BROWSABLE', 'DEFAULT'],
-          },
-        ],
       },
       web: {
         bundler: 'metro',
         favicon: './assets/favicon.png',
       },
       updates: {
-        url: 'https://updates.bsky.app/manifest',
+        url: UPDATES_URL,
         enabled: UPDATES_ENABLED,
         fallbackToCacheTimeout: 30000,
-        codeSigningCertificate: UPDATES_ENABLED
-          ? './code-signing/certificate.pem'
-          : undefined,
-        codeSigningMetadata: UPDATES_ENABLED
-          ? {
-              keyid: 'main',
-              alg: 'rsa-v1_5-sha256',
-            }
-          : undefined,
         checkAutomatically: 'NEVER',
       },
       plugins: [
@@ -642,11 +619,11 @@ module.exports = function (_config) {
               },
             },
           },
-          projectId: '55bd077a-d905-4184-9c7f-94789ba0f302',
+          projectId: process.env.EXPO_PROJECT_ID || undefined,
         },
       },
       experiments: {
-        baseUrl: '/static',
+        baseUrl: process.env.ROSESKY_WEB_BASE_URL || '/static',
         buildCacheProvider: 'eas',
       },
     },

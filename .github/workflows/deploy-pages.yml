@@ -1,0 +1,90 @@
+name: Deploy Rosesky Web
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build GitHub Pages site
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - name: Verify public asset clearance
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          ROSESKY_ASSETS_CLEARED: ${{ vars.ROSESKY_ASSETS_CLEARED }}
+        run: |
+          if [[ "$ROSESKY_ASSETS_CLEARED" != "true" ]]; then
+            echo "::error::Public deployment is blocked. Replace or license the inherited assets listed in ASSETS.md, then set the ROSESKY_ASSETS_CLEARED repository variable to true."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Compile translations
+        run: pnpm intl:build
+
+      - name: Build Rosesky for GitHub Pages
+        env:
+          EXPO_PUBLIC_ENV: production
+          ROSESKY_WEB_BASE_URL: /rosesky
+          NODE_OPTIONS: --max-old-space-size=8192
+          EXPO_PUBLIC_BUNDLE_IDENTIFIER: ${{ github.sha }}
+        run: pnpm build-web
+
+      - name: Prepare static site and SPA fallback
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy GitHub Pages
+    if: ${{ github.event_name != 'pull_request' }}
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

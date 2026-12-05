@@ -350,7 +350,7 @@ let ProfileHeaderShell = ({
             />
           )}
           {!gtMobile && <StatusBarShadow />}
-          {/* Preserve the banner's original vertical slot while content overlays it. */}
+          {/* Preserve the banner's original slot while content overlays it. */}
           <View style={{height: PROFILE_BANNER_HEIGHT}} />
           {children}
           {profileAlerts}
@@ -367,7 +367,9 @@ let ProfileHeaderShell = ({
             <GrowableBanner
               testID={bannerUri ? 'userBannerImage' : 'userBannerFallback'}
               label={
-                bannerUri ? l`View profile banner` : l`Profile banner placeholder`
+                bannerUri
+                  ? l`View profile banner`
+                  : l`Profile banner placeholder`
               }
               onPress={isPlaceholderProfile ? undefined : onPressBanner}
               bannerRef={bannerRef}

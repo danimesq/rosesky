@@ -140,7 +140,7 @@ C. Lint and formatting
      check still reported four files, including UserBanner.tsx, after several
      manual formatting edits.
    - `prettier.config.ts` sets `bracketSpacing: false`; inline objects must
-     not have spaces immediately inside braces (for example, `{key:value}`).
+     not have spaces immediately inside braces (for example, `{key: value}`).
      A new crop test violated this despite looking conventionally formatted.
    - Prettier failures and Oxlint import-sort failures are separate. Run the
      configured autofix, inspect its diff, then run Prettier and inspect every

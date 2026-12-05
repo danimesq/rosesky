@@ -116,7 +116,7 @@ export async function resolveEnsEthereumAddressForHandle(
 }
 
 /**
- * ENSData documents a 72-hour cache. Avoid retrying rate-limited or unavailable
+ * ENSData documents a 72-hour cache. Avoid retries on rate limits or outages.
  * lookups automatically; callers can still copy the handle and DID.
  */
 export function useEnsEthereumAddressForHandle(handle: string) {

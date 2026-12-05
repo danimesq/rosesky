@@ -75,7 +75,7 @@ describe('fetchEnsEthereumAddress', () => {
     const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
     jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: true,
-      json: async () => ({address}),
+      json: () => Promise.resolve({address}),
     } as Response)
 
     await expect(fetchEnsEthereumAddress('vitalik.eth')).resolves.toBe(address)
@@ -90,7 +90,7 @@ describe('fetchEnsEthereumAddress', () => {
   it('does not return malformed or missing addresses', async () => {
     jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: true,
-      json: async () => ({address: 'not-an-address'}),
+      json: () => Promise.resolve({address: 'not-an-address'}),
     } as Response)
 
     await expect(fetchEnsEthereumAddress('empty.eth')).resolves.toBeNull()
@@ -102,16 +102,59 @@ describe('resolveEnsEthereumAddressForHandle', () => {
     jest.restoreAllMocks()
   })
 
-  it('looks up the root domain before the subdomain', async () => {
+  it('looks up the full subdomain before the root domain', async () => {
     const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
     const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
       ok: true,
       status: 200,
-      json: async () => ({address}),
+      json: () => Promise.resolve({address}),
     } as Response)
 
     await expect(
       resolveEnsEthereumAddressForHandle('en.perlarosa.eth.xyz'),
+    ).resolves.toBe(address)
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(fetchSpy).toHaveBeenCalledWith(
+      'https://ensdata.net/en.perlarosa.eth',
+      expect.any(Object),
+    )
+  })
+
+  it('falls back to the root domain when the subdomain has no address', async () => {
+    const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve({address: null}),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve({address}),
+      } as Response)
+
+    await expect(
+      resolveEnsEthereumAddressForHandle('en.perlarosa.eth.xyz'),
+    ).resolves.toBe(address)
+
+    expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual([
+      'https://ensdata.net/en.perlarosa.eth',
+      'https://ensdata.net/perlarosa.eth',
+    ])
+  })
+  it('does not look up the same name twice for a root-only handle', async () => {
+    const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
+    const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: () => Promise.resolve({address}),
+    } as Response)
+
+    await expect(
+      resolveEnsEthereumAddressForHandle('perlarosa.eth.xyz'),
     ).resolves.toBe(address)
 
     expect(fetchSpy).toHaveBeenCalledTimes(1)
@@ -121,28 +164,4 @@ describe('resolveEnsEthereumAddressForHandle', () => {
     )
   })
 
-  it('falls back to the subdomain when the root has no address', async () => {
-    const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
-    const fetchSpy = jest
-      .spyOn(global, 'fetch')
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        json: async () => ({address: null}),
-      } as Response)
-      .mockResolvedValueOnce({
-        ok: true,
-        status: 200,
-        json: async () => ({address}),
-      } as Response)
-
-    await expect(
-      resolveEnsEthereumAddressForHandle('en.perlarosa.eth.xyz'),
-    ).resolves.toBe(address)
-
-    expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual([
-      'https://ensdata.net/perlarosa.eth',
-      'https://ensdata.net/en.perlarosa.eth',
-    ])
-  })
 })

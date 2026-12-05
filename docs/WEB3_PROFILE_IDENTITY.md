@@ -10,12 +10,12 @@ account's exact ATProto handle and DID. When the handle is an ENS-style
 same menu also offers that address.
 
 The full ENS name is derived by removing only the trailing `.xyz` from a
-handle ending in `.eth.xyz`. Lookup prioritizes the root domain over any
-subdomain. For example, `en.perlarosa.eth.xyz` first resolves
-`perlarosa.eth`; only if that root has no valid address does it try
-`en.perlarosa.eth`. Handles without a subdomain, such as
-`perlarosa.eth.xyz`, resolve directly as `perlarosa.eth`. The app never
-infers an address from the handle text itself.
+handle ending in `.eth.xyz`. Lookup prioritizes the full ENS name represented
+by the handle, then falls back to the registrable root domain. For example,
+`en.perlarosa.eth.xyz` first resolves `en.perlarosa.eth`; only if that name
+has no valid address does it try `perlarosa.eth`. Handles without a
+subdomain, such as `perlarosa.eth.xyz`, resolve directly as
+`perlarosa.eth`. The app never infers an address from the handle text itself.
 
 ## ENS address lookup
 
@@ -28,9 +28,9 @@ It requires no API key. Rosesky validates the returned address as a
 malformed, or unavailable results do not block copying the username or DID.
 
 The API is a third-party service, not an ENS protocol endpoint. Rosesky
-queries the root ENS domain first, then tries the full subdomain only if the
-root has no valid address. A missing-name (404) response counts as not found;
-other HTTP/network errors do not trigger a subdomain fallback. ENSData
+queries the full ENS name first, then tries the root domain only if the full
+name has no valid address. A missing-name (404) response counts as not found;
+other HTTP/network errors do not trigger a root-domain fallback. ENSData
 documents a 72-hour cache and rate limiting, so Rosesky uses a 72-hour query
 cache and does not automatically retry failed lookups. The lookup is
 read-only; the app does not connect a wallet, sign messages, or submit
@@ -89,7 +89,7 @@ The feature implementation is present in this PR, but this is **not yet merge-re
 ### Manual smoke test
 
 - [ ] Verify the mobile profile background is portrait, profile details sit over it, and it scrolls away with the header on a real device.
-- [ ] Verify username and DID copy, ENS root-first lookup and subdomain fallback, and Ethereum-address copy with live resolver responses.
+- [ ] Verify username and DID copy, ENS subdomain-first lookup and root-domain fallback, and Ethereum-address copy with live resolver responses.
 - [ ] Verify **Copy CID** for avatar and banner in the lightbox on web and native; confirm generic images without an ATProto blob CID do not show the action.
 
 ### Latest observed CI result

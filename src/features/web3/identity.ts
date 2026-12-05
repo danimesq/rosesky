@@ -16,8 +16,9 @@ export function getEnsNameFromAtprotoHandle(
 }
 
 /**
- * Get the registrable ENS name from an ATProto alias. For example,
- * "en.alice.eth.xyz" prioritizes "alice.eth", not "en.alice.eth".
+ * Get the registrable ENS name for fallback from an ATProto alias. For
+ * example, "en.alice.eth.xyz" falls back to "alice.eth" after checking
+ * "en.alice.eth".
  */
 export function getEnsRootNameFromAtprotoHandle(
   handle: string,
@@ -95,23 +96,23 @@ export async function fetchEnsEthereumAddress(
 }
 
 /**
- * Resolve the ENS root domain first. Only when it has no valid address do we
- * try the full subdomain represented by the ATProto handle.
+ * Resolve the full ENS name represented by the ATProto handle first. If a
+ * subdomain has no valid address, fall back to its registrable root domain.
  */
 export async function resolveEnsEthereumAddressForHandle(
   handle: string,
   signal?: AbortSignal,
 ): Promise<string | null> {
-  const rootName = getEnsRootNameFromAtprotoHandle(handle)
-  if (!rootName) return null
-
-  const rootAddress = await fetchEnsEthereumAddress(rootName, signal)
-  if (rootAddress) return rootAddress
-
   const fullName = getEnsNameFromAtprotoHandle(handle)
-  if (!fullName || fullName === rootName) return null
+  if (!fullName) return null
 
-  return fetchEnsEthereumAddress(fullName, signal)
+  const fullAddress = await fetchEnsEthereumAddress(fullName, signal)
+  if (fullAddress) return fullAddress
+
+  const rootName = getEnsRootNameFromAtprotoHandle(handle)
+  if (!rootName || rootName === fullName) return null
+
+  return fetchEnsEthereumAddress(rootName, signal)
 }
 
 /**

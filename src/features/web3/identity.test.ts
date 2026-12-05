@@ -2,6 +2,7 @@ jest.unmock('multiformats/cid')
 
 import {
   extractAtprotoBlobCid,
+  fetchEnsEthereumAddress,
   getEnsNameFromAtprotoHandle,
 } from './identity'
 
@@ -46,5 +47,36 @@ describe('extractAtprotoBlobCid', () => {
     expect(
       extractAtprotoBlobCid('https://cdn.bsky.app/img/avatar/invalid@jpeg'),
     ).toBeUndefined()
+  })
+})
+
+describe('fetchEnsEthereumAddress', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  it('returns a valid Ethereum address from ENSData', async () => {
+    const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
+    jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({address}),
+    } as Response)
+
+    await expect(fetchEnsEthereumAddress('vitalik.eth')).resolves.toBe(address)
+    expect(global.fetch).toHaveBeenCalledWith(
+      'https://api.ensdata.net/vitalik.eth',
+      expect.objectContaining({
+        headers: {Accept: 'application/json'},
+      }),
+    )
+  })
+
+  it('does not return malformed or missing addresses', async () => {
+    jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      json: async () => ({address: 'not-an-address'}),
+    } as Response)
+
+    await expect(fetchEnsEthereumAddress('empty.eth')).resolves.toBeNull()
   })
 })

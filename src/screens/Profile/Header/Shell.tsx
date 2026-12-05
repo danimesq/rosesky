@@ -14,7 +14,9 @@ import {atoms as a, platform, useBreakpoints, useTheme} from '#/alf'
 import {useAnalytics} from '#/analytics'
 import {Button} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
-import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon} from '#/components/icons/Arrow'
+import {
+  ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon,
+} from '#/components/icons/Arrow'
 import {useLightboxControls} from '#/components/Lightbox/state'
 import {LabelsOnMe} from '#/components/moderation/LabelsOnMe'
 import {ProfileHeaderAlerts} from '#/components/moderation/ProfileHeaderAlerts'

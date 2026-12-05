@@ -135,9 +135,10 @@ C. Lint and formatting
      `#/env`, `#/features`, and `#/lexicons`), and finally relative imports.
      Respect these group boundaries when adding imports to existing files.
    - The repository's `pnpm lint` uses `oxlint --quiet`, which hides useful
-     file/line diagnostics. For changed files, run `pnpm exec oxlint <files>`
-     without `--quiet`; apply `pnpm exec oxlint --fix <files>`, inspect the
-     resulting diff, then rerun the normal `pnpm lint` command.
+     file/line diagnostics. For changed files, run `pnpm exec oxlint --format=agent <files>`
+     or `pnpm exec oxlint --format=json <files>` to get paths and line numbers;
+     apply `pnpm exec oxlint --fix <files>`, inspect the resulting diff, then
+     rerun the normal `pnpm lint` command.
    - Oxlint also reported an unnecessary type assertion and new violations
      not covered by the suppressions file. Fix the underlying code and update
      suppressions only when a violation is genuinely intentional and follows

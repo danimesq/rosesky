@@ -124,6 +124,10 @@ C. Lint and formatting
      after manually rearranging imports. Use the repository's configured
      autofix/editor integration, then inspect the diff; do not assume visual
      ordering is sufficient.
+   - The repository's `pnpm lint` uses `oxlint --quiet`, which hides useful
+     file/line diagnostics. For changed files, run `pnpm exec oxlint <files>`
+     without `--quiet`; apply `pnpm exec oxlint --fix <files>`, inspect the
+     resulting diff, then rerun the normal `pnpm lint` command.
    - Oxlint also reported an unnecessary type assertion and new violations
      not covered by the suppressions file. Fix the underlying code and update
      suppressions only when a violation is genuinely intentional and follows

@@ -20,13 +20,21 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isBlobRef(value: unknown): value is l.BlobRef {
   if (!isRecord(value) || typeof value.mimeType !== 'string') return false
   if ('ref' in value) {
-    return value.ref !== null && typeof value.ref === 'object' && typeof value.size === 'number'
+    return (
+      value.ref !== null &&
+      typeof value.ref === 'object' &&
+      typeof value.size === 'number'
+    )
   }
   return typeof value.cid === 'string' && value.cid.length > 0
 }
 
 function isPositiveInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+  return (
+    typeof value === 'number' &&
+    Number.isSafeInteger(value) &&
+    value > 0
+  )
 }
 
 /** Validate untrusted PDS data before using its blob references in rendering. */
@@ -106,7 +114,7 @@ export function useProfileCoverQuery(did: string) {
       const client = createServiceClient(pds)
       const result = await client
         .call(com.atproto.repo.getRecord, {
-          repo: did as AtIdentifierString,
+          repo: did,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })

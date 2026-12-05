@@ -54,9 +54,7 @@
       "ios": {
         "resourceClass": "large",
         "autoIncrement": true,
-        "buildArtifactPaths": [
-          "ios/build/*"
-        ]
+        "buildArtifactPaths": ["ios/build/*"]
       },
       "android": {
         "autoIncrement": true
@@ -70,9 +68,7 @@
       "extends": "base",
       "ios": {
         "autoIncrement": true,
-        "buildArtifactPaths": [
-          "ios/build/*"
-        ]
+        "buildArtifactPaths": ["ios/build/*"]
       },
       "android": {
         "autoIncrement": true
@@ -86,9 +82,7 @@
       "extends": "base",
       "ios": {
         "autoIncrement": true,
-        "buildArtifactPaths": [
-          "ios/build/*"
-        ]
+        "buildArtifactPaths": ["ios/build/*"]
       },
       "android": {
         "autoIncrement": true

@@ -8,8 +8,7 @@ import {
   resolveEnsEthereumAddressForHandle,
 } from './identity'
 
-const VALID_CID =
-  'bafkr4ifpcne3t5pzugtkaqcn5i3nzskjtpfslsnnyejlpte2spfoihzsmi'
+const VALID_CID = 'bafkr4ifpcne3t5pzugtkaqcn5i3nzskjtpfslsnnyejlpte2spfoihzsmi'
 
 describe('getEnsNameFromAtprotoHandle', () => {
   it('maps an .eth.xyz handle to its ENS name', () => {
@@ -21,12 +20,12 @@ describe('getEnsNameFromAtprotoHandle', () => {
   })
 
   it('derives the root ENS domain from subdomains', () => {
-    expect(
-      getEnsNameFromAtprotoHandle('en.perlarosa.eth.xyz'),
-    ).toBe('en.perlarosa.eth')
-    expect(
-      getEnsRootNameFromAtprotoHandle('en.perlarosa.eth.xyz'),
-    ).toBe('perlarosa.eth')
+    expect(getEnsNameFromAtprotoHandle('en.perlarosa.eth.xyz')).toBe(
+      'en.perlarosa.eth',
+    )
+    expect(getEnsRootNameFromAtprotoHandle('en.perlarosa.eth.xyz')).toBe(
+      'perlarosa.eth',
+    )
   })
 
   it('uses the ENS name as root when no subdomain is present', () => {
@@ -52,9 +51,7 @@ describe('extractAtprotoBlobCid', () => {
   })
 
   it('extracts the CID from a PDS getBlob query parameter', () => {
-    const pdsUrl = new URL(
-      'https://pds.example/xrpc/com.atproto.sync.getBlob',
-    )
+    const pdsUrl = new URL('https://pds.example/xrpc/com.atproto.sync.getBlob')
     pdsUrl.searchParams.set('did', 'did:plc:example')
     pdsUrl.searchParams.set('cid', VALID_CID)
     expect(extractAtprotoBlobCid(pdsUrl.toString())).toBe(VALID_CID)

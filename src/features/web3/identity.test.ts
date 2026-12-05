@@ -29,7 +29,7 @@ describe('getEnsNameFromAtprotoHandle', () => {
     ).toBe('perlarosa.eth')
   })
 
-  it('uses the ENS name itself as the root when no subdomain is present', () => {
+  it('uses the ENS name as root when no subdomain is present', () => {
     expect(getEnsRootNameFromAtprotoHandle('perlarosa.eth.xyz')).toBe(
       'perlarosa.eth',
     )
@@ -43,19 +43,21 @@ describe('getEnsNameFromAtprotoHandle', () => {
 
 describe('extractAtprotoBlobCid', () => {
   it('extracts and validates the CID from an ATProto CDN path', () => {
-    expect(
-      extractAtprotoBlobCid(
-        `https://cdn.bsky.app/img/avatar/plain/did:plc:example/${VALID_CID}@jpeg`,
-      ),
-    ).toBe(VALID_CID)
+    const cdnUrl = [
+      'https://cdn.bsky.app/img/avatar/plain/did:plc:example/',
+      VALID_CID,
+      '@jpeg',
+    ].join('')
+    expect(extractAtprotoBlobCid(cdnUrl)).toBe(VALID_CID)
   })
 
   it('extracts the CID from a PDS getBlob query parameter', () => {
-    expect(
-      extractAtprotoBlobCid(
-        `https://pds.example/xrpc/com.atproto.sync.getBlob?did=did%3Aplc%3Aexample&cid=${VALID_CID}`,
-      ),
-    ).toBe(VALID_CID)
+    const pdsUrl = new URL(
+      'https://pds.example/xrpc/com.atproto.sync.getBlob',
+    )
+    pdsUrl.searchParams.set('did', 'did:plc:example')
+    pdsUrl.searchParams.set('cid', VALID_CID)
+    expect(extractAtprotoBlobCid(pdsUrl.toString())).toBe(VALID_CID)
   })
 
   it('rejects missing or malformed image URLs', () => {
@@ -122,7 +124,7 @@ describe('resolveEnsEthereumAddressForHandle', () => {
     )
   })
 
-  it('falls back to the full subdomain only when the root has no address', async () => {
+  it('falls back to the subdomain when the root has no address', async () => {
     const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
     const fetchSpy = jest
       .spyOn(global, 'fetch')

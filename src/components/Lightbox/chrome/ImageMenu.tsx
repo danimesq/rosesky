@@ -42,11 +42,7 @@ const ITEM_TEXT = '#f9fafb'
 const SPRING_IN = {damping: 18, mass: 0.6, stiffness: 240}
 const TIMING_OUT = {duration: 150}
 
-export function ImageMenu({
-  onPressShare,
-  onPressSave,
-  onPressCopyCid,
-}: Props) {
+export function ImageMenu({onPressShare, onPressSave, onPressCopyCid}: Props) {
   const {t: l} = useLingui()
   const triggerRef = useRef<React.ComponentRef<typeof View>>(null)
   const [isMounted, setIsMounted] = useState(false)

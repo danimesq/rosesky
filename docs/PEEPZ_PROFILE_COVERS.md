@@ -88,7 +88,8 @@ Aspect ratios belong to the editor's viewport presets, not to the stored
 source image.
 
 The first implementation stores Mobile (9:16 portrait) and TV (16:9 landscape)
-crops only. Desktop is already represented by the standard Bluesky banner. If a future design needs
+crops only. Desktop is already represented by the standard Bluesky banner.
+If a future design needs
 user-adjustable Desktop crop metadata, it must remain subordinate to the
 actual `app.bsky.actor.profile.banner` blob and must not create a second
 Desktop image field.

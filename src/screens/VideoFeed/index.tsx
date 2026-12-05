@@ -1024,11 +1024,10 @@ function Overlay({
                         post.author.displayName || post.author.handle,
                       )}
                     </Text>
-                    <Text
+                    <RainbowHandle
+                      handle={post.author.handle}
                       style={[a.text_sm, t.atoms.text_contrast_high]}
-                      numberOfLines={1}>
-                      {handle}
-                    </Text>
+                    />
                   </View>
                 </Link>
                 {/* show button based on non-reactive version, so it doesn't hide on press */}

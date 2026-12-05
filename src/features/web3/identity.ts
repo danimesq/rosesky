@@ -124,7 +124,7 @@ export function useEnsEthereumAddressForHandle(handle: string) {
   const fullName = getEnsNameFromAtprotoHandle(handle)
 
   return useQuery({
-    queryKey: ['web3', 'ens-address', rootName, fullName],
+    queryKey: ['web3', 'ens-address', handle, rootName, fullName],
     enabled: !!rootName,
     queryFn: ({signal}) =>
       resolveEnsEthereumAddressForHandle(handle, signal),

@@ -397,6 +397,7 @@ function ImageView({
   })
 
   const activeThumbRef = images[imageIndex]?.thumbRef
+  const activeImageCid = images[imageIndex]?.cid
 
   /**
    * Stores where the active image's thumbnail is now, for the close animation
@@ -541,8 +542,8 @@ function ImageView({
             onPressShare={() => onPressShare(images[imageIndex].uri)}
             onPressSave={() => onPressSave(images[imageIndex].uri)}
             onPressCopyCid={
-              images[imageIndex].cid
-                ? () => onPressCopyCid?.(images[imageIndex].cid!)
+              activeImageCid
+                ? () => onPressCopyCid?.(activeImageCid)
                 : undefined
             }
             imageCount={images.length}

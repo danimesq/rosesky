@@ -1,5 +1,7 @@
 # Bluesky Social App
 
+> AI-assisted contributors: read the [GPT contributor guardrails](./docs/GPT.txt) before planning or implementing changes. This file records repository-specific integration, typing, testing, and CI pitfalls that must be checked against the current code.
+
 Welcome friends! This is the codebase for the Bluesky Social app.
 
 Get the app itself:

@@ -83,6 +83,7 @@ export function useEnsEthereumAddressForHandle(handle: string) {
     enabled: !!ensName,
     queryFn: ({signal}) => fetchEnsEthereumAddress(ensName!, signal),
     staleTime: 72 * 60 * 60 * 1000,
+    gcTime: 72 * 60 * 60 * 1000,
     retry: false,
   })
 }

@@ -3,12 +3,12 @@ import {isValidDid} from '@atproto/syntax'
 import {upsertProfile} from '@bsky/sdk'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 
-import {com} from '#/lexicons'
 import {uploadBlob} from '#/lib/api'
 import {createServiceClient} from '#/lib/lexClient'
 import {isRecordNotFoundError} from '#/lib/xrpc-error'
 import {type ImageMeta} from '#/state/gallery'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
+import {com} from '#/lexicons'
 import {createSourceCidV1Blake3} from './cid'
 
 export const PROFILE_COVER_COLLECTION = 'app.rosesky.actor.profilecover'

@@ -9,9 +9,13 @@ account's exact ATProto handle and DID. When the handle is an ENS-style
 `.eth.xyz` alias and a public resolver returns a valid Ethereum address, the
 same menu also offers that address.
 
-The ENS name is derived by removing only the trailing `.xyz` from a handle
-ending in `.eth.xyz`. For example, `alice.eth.xyz` resolves as
-`alice.eth`. The app never infers an address from the handle text itself.
+The full ENS name is derived by removing only the trailing `.xyz` from a
+handle ending in `.eth.xyz`. Lookup prioritizes the root domain over any
+subdomain. For example, `en.perlarosa.eth.xyz` first resolves
+`perlarosa.eth`; only if that root has no valid address does it try
+`en.perlarosa.eth`. Handles without a subdomain, such as
+`perlarosa.eth.xyz`, resolve directly as `perlarosa.eth`. The app never
+infers an address from the handle text itself.
 
 ## ENS address lookup
 
@@ -23,9 +27,12 @@ It requires no API key. Rosesky validates the returned address as a
 40-hex-character Ethereum address before exposing the copy action. Missing,
 malformed, or unavailable results do not block copying the username or DID.
 
-The API is a third-party service, not an ENS protocol endpoint. ENSData
+The API is a third-party service, not an ENS protocol endpoint. Rosesky
+queries the root ENS domain first, then tries the full subdomain only if the
+root has no valid address. A missing-name (404) response counts as not found;
+other HTTP/network errors do not trigger a subdomain fallback. ENSData
 documents a 72-hour cache and rate limiting, so Rosesky uses a 72-hour query
-stale time and does not automatically retry failed lookups. The lookup is
+cache and does not automatically retry failed lookups. The lookup is
 read-only; the app does not connect a wallet, sign messages, or submit
 transactions.
 

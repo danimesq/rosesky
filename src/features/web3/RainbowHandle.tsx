@@ -3,9 +3,9 @@ import Animated, {
   cancelAnimation,
   Easing,
   interpolateColor,
+  type SharedValue,
   useAnimatedStyle,
   useSharedValue,
-  type SharedValue,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated'

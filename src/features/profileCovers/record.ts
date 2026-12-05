@@ -1,5 +1,5 @@
 import {type l} from '@atproto/lex'
-import {type AtIdentifierString} from '@atproto/syntax'
+import {isValidDid} from '@atproto/syntax'
 import {upsertProfile} from '@bsky/sdk'
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query'
 
@@ -12,6 +12,45 @@ import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {createSourceCidV1Blake3} from './cid'
 
 export const PROFILE_COVER_COLLECTION = 'app.rosesky.actor.profilecover'
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function isBlobRef(value: unknown): value is l.BlobRef {
+  if (!isRecord(value) || typeof value.mimeType !== 'string') return false
+  if ('ref' in value) {
+    return value.ref !== null && typeof value.ref === 'object' && typeof value.size === 'number'
+  }
+  return typeof value.cid === 'string' && value.cid.length > 0
+}
+
+function isPositiveInteger(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+}
+
+/** Validate untrusted PDS data before using its blob references in rendering. */
+function isProfileCoverRecord(value: unknown): value is ProfileCoverRecord {
+  if (!isRecord(value)) return false
+  return (
+    value.$type === PROFILE_COVER_COLLECTION &&
+    value.version === 1 &&
+    isBlobRef(value.source) &&
+    typeof value.sourceCidV1Blake3 === 'string' &&
+    value.sourceCidV1Blake3.length > 0 &&
+    isPositiveInteger(value.sourceWidth) &&
+    isPositiveInteger(value.sourceHeight) &&
+    typeof value.desktopBannerCid === 'string' &&
+    value.desktopBannerCid.length > 0 &&
+    isBlobRef(value.mobileBanner) &&
+    isBlobRef(value.tvBanner)
+  )
+}
+
+/** Support both current typed blobs and legacy ATProto blob references. */
+function getBlobCid(blob: l.BlobRef): string {
+  return 'ref' in blob ? String(blob.ref) : blob.cid
+}
 
 export interface ProfileCoverRecord {
   $type: typeof PROFILE_COVER_COLLECTION
@@ -43,6 +82,8 @@ export function useProfileCoverQuery(did: string) {
     queryKey: ['profile-cover', did],
     enabled: !!did,
     queryFn: async () => {
+      if (!isValidDid(did)) return undefined
+
       const {didDoc} = await appviewClient.call(
         com.atproto.identity.resolveDid,
         {did},
@@ -73,9 +114,9 @@ export function useProfileCoverQuery(did: string) {
           if (isRecordNotFoundError(error)) return undefined
           throw error
         })
-      if (!result) return undefined
+      if (!result || !isProfileCoverRecord(result.value)) return undefined
       return {
-        record: result.value as unknown as ProfileCoverRecord,
+        record: result.value,
         pdsUrl: pds,
       }
     },
@@ -103,6 +144,8 @@ export function useSaveProfileCoverMutation() {
       tv,
     }: SaveProfileCoverParams) => {
       if (!currentAccount) throw new Error('Not logged in')
+      const accountDid = currentAccount.did
+      if (!isValidDid(accountDid)) throw new Error('Invalid account DID')
       if (!source.width || !source.height) {
         throw new Error('Original image dimensions are missing')
       }
@@ -127,7 +170,7 @@ export function useSaveProfileCoverMutation() {
         banner: desktopUpload.blob,
       }))
 
-      const desktopBannerCid = String(desktopUpload.blob.ref)
+      const desktopBannerCid = getBlobCid(desktopUpload.blob)
 
       const record: ProfileCoverRecord = {
         $type: PROFILE_COVER_COLLECTION,
@@ -143,7 +186,7 @@ export function useSaveProfileCoverMutation() {
 
       const existing = await pdsClient
         .call(com.atproto.repo.getRecord, {
-          repo: currentAccount.did,
+          repo: accountDid,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
@@ -152,11 +195,23 @@ export function useSaveProfileCoverMutation() {
           throw error
         })
 
+      const lexRecord: l.LexMap = {
+        $type: record.$type,
+        version: record.version,
+        source: record.source,
+        sourceCidV1Blake3: record.sourceCidV1Blake3,
+        sourceWidth: record.sourceWidth,
+        sourceHeight: record.sourceHeight,
+        desktopBannerCid: record.desktopBannerCid,
+        mobileBanner: record.mobileBanner,
+        tvBanner: record.tvBanner,
+      }
+
       await pdsClient.call(com.atproto.repo.putRecord, {
-        repo: currentAccount.did as AtIdentifierString,
+        repo: accountDid,
         collection: PROFILE_COVER_COLLECTION,
         rkey: 'self',
-        record,
+        record: lexRecord,
         validate: false,
         swapRecord: existing?.cid || null,
       })
@@ -181,9 +236,11 @@ export function useDeleteProfileCoverMutation() {
   return useMutation({
     mutationFn: async () => {
       if (!currentAccount) throw new Error('Not logged in')
+      const accountDid = currentAccount.did
+      if (!isValidDid(accountDid)) throw new Error('Invalid account DID')
       const existing = await pdsClient
         .call(com.atproto.repo.getRecord, {
-          repo: currentAccount.did,
+          repo: accountDid,
           collection: PROFILE_COVER_COLLECTION,
           rkey: 'self',
         })
@@ -193,7 +250,7 @@ export function useDeleteProfileCoverMutation() {
         })
       if (!existing) return
       await pdsClient.call(com.atproto.repo.deleteRecord, {
-        repo: currentAccount.did,
+        repo: accountDid,
         collection: PROFILE_COVER_COLLECTION,
         rkey: 'self',
       })
@@ -214,7 +271,7 @@ export function getProfileCoverBlobUrl(
 ): string {
   const url = new URL('/xrpc/com.atproto.sync.getBlob', pdsUrl)
   url.searchParams.set('did', did)
-  url.searchParams.set('cid', String(blob.ref))
+  url.searchParams.set('cid', getBlobCid(blob))
   return url.toString()
 }
 
@@ -235,7 +292,11 @@ async function readImageBytes(path: string): Promise<Uint8Array> {
     const xhr = new XMLHttpRequest()
     xhr.onload = () => {
       if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
-        resolve(new Uint8Array(xhr.response as ArrayBuffer))
+        if (!(xhr.response instanceof ArrayBuffer)) {
+          reject(new Error('Failed to read original profile-cover image'))
+          return
+        }
+        resolve(new Uint8Array(xhr.response))
       } else {
         reject(
           new Error(

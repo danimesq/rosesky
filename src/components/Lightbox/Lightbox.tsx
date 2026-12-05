@@ -1,5 +1,6 @@
 import {useCallback} from 'react'
 import * as Clipboard from 'expo-clipboard'
+import {useLingui} from '@lingui/react/macro'
 
 import {shareImageModal} from '#/lib/media/manip'
 import {useSaveImageToMediaLibrary} from '#/lib/media/save-image'
@@ -16,6 +17,7 @@ export function Lightbox() {
   }, [closeLightbox])
 
   const saveImageToAlbum = useSaveImageToMediaLibrary()
+  const {t: l} = useLingui()
 
   return (
     <ImageView
@@ -25,8 +27,8 @@ export function Lightbox() {
       onPressShare={uri => void shareImageModal({uri})}
       onPressCopyCid={cid => {
         void Clipboard.setStringAsync(cid).then(
-          () => Toast.show('CID copied to clipboard'),
-          () => Toast.show('Failed to copy CID', {type: 'error'}),
+          () => Toast.show(l`CID copied to clipboard`),
+          () => Toast.show(l`Failed to copy CID`, {type: 'error'}),
         )
       }}
     />

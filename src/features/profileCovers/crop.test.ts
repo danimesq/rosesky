@@ -15,11 +15,7 @@ describe('normalized profile-cover crops', () => {
 
   it('converts basis points to source pixels', () => {
     expect(
-      cropToPixels(
-        {x: 1000, y: 2000, width: 5000, height: 6000},
-        2000,
-        1000,
-      ),
+      cropToPixels({x: 1000, y: 2000, width: 5000, height: 6000}, 2000, 1000),
     ).toEqual({originX: 200, originY: 200, width: 1000, height: 600})
   })
 })

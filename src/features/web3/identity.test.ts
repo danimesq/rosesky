@@ -81,7 +81,7 @@ describe('fetchEnsEthereumAddress', () => {
 
     await expect(fetchEnsEthereumAddress('vitalik.eth')).resolves.toBe(address)
     expect(global.fetch).toHaveBeenCalledWith(
-      'https://api.ensdata.net/vitalik.eth',
+      'https://ensdata.net/vitalik.eth',
       expect.objectContaining({
         headers: {Accept: 'application/json'},
       }),
@@ -117,7 +117,7 @@ describe('resolveEnsEthereumAddressForHandle', () => {
 
     expect(fetchSpy).toHaveBeenCalledTimes(1)
     expect(fetchSpy).toHaveBeenCalledWith(
-      'https://api.ensdata.net/perlarosa.eth',
+      'https://ensdata.net/perlarosa.eth',
       expect.any(Object),
     )
   })
@@ -142,8 +142,8 @@ describe('resolveEnsEthereumAddressForHandle', () => {
     ).resolves.toBe(address)
 
     expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual([
-      'https://api.ensdata.net/perlarosa.eth',
-      'https://api.ensdata.net/en.perlarosa.eth',
+      'https://ensdata.net/perlarosa.eth',
+      'https://ensdata.net/en.perlarosa.eth',
     ])
   })
 })

@@ -128,7 +128,10 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
                 a.leading_tight,
                 {flexShrink: 10},
               ]}>
-              <RainbowHandle handle={handle} prefix={NON_BREAKING_SPACE + '@'} />
+              <RainbowHandle
+                handle={handle}
+                prefix={NON_BREAKING_SPACE + '@'}
+              />
             </MaybeLinkText>
           </View>
         </ProfileHoverCard>

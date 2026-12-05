@@ -24,6 +24,8 @@ export type Position = {
 
 export type ImageSource = {
   uri: string
+  /** ATProto blob CID, when the image is backed by a profile blob. */
+  cid?: string
   dimensions: Dimensions | null
   thumbUri: string
   thumbDimensions: Dimensions | null

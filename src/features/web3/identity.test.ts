@@ -4,6 +4,8 @@ import {
   extractAtprotoBlobCid,
   fetchEnsEthereumAddress,
   getEnsNameFromAtprotoHandle,
+  getEnsRootNameFromAtprotoHandle,
+  resolveEnsEthereumAddressForHandle,
 } from './identity'
 
 const VALID_CID =
@@ -16,6 +18,21 @@ describe('getEnsNameFromAtprotoHandle', () => {
 
   it('matches the suffix without case sensitivity', () => {
     expect(getEnsNameFromAtprotoHandle('Alice.ETH.XYZ')).toBe('Alice.ETH')
+  })
+
+  it('derives the root ENS domain rather than prioritizing a subdomain', () => {
+    expect(
+      getEnsNameFromAtprotoHandle('en.perlarosa.eth.xyz'),
+    ).toBe('en.perlarosa.eth')
+    expect(
+      getEnsRootNameFromAtprotoHandle('en.perlarosa.eth.xyz'),
+    ).toBe('perlarosa.eth')
+  })
+
+  it('uses the ENS name itself as the root when no subdomain is present', () => {
+    expect(getEnsRootNameFromAtprotoHandle('perlarosa.eth.xyz')).toBe(
+      'perlarosa.eth',
+    )
   })
 
   it('does not treat ordinary handles as ENS aliases', () => {
@@ -78,5 +95,55 @@ describe('fetchEnsEthereumAddress', () => {
     } as Response)
 
     await expect(fetchEnsEthereumAddress('empty.eth')).resolves.toBeNull()
+  })
+})
+
+describe('resolveEnsEthereumAddressForHandle', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
+  it('looks up the root domain before the subdomain', async () => {
+    const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
+    const fetchSpy = jest.spyOn(global, 'fetch').mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({address}),
+    } as Response)
+
+    await expect(
+      resolveEnsEthereumAddressForHandle('en.perlarosa.eth.xyz'),
+    ).resolves.toBe(address)
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1)
+    expect(fetchSpy).toHaveBeenCalledWith(
+      'https://api.ensdata.net/perlarosa.eth',
+      expect.any(Object),
+    )
+  })
+
+  it('falls back to the full subdomain only when the root has no address', async () => {
+    const address = '0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045'
+    const fetchSpy = jest
+      .spyOn(global, 'fetch')
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({address: null}),
+      } as Response)
+      .mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => ({address}),
+      } as Response)
+
+    await expect(
+      resolveEnsEthereumAddressForHandle('en.perlarosa.eth.xyz'),
+    ).resolves.toBe(address)
+
+    expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual([
+      'https://api.ensdata.net/perlarosa.eth',
+      'https://api.ensdata.net/en.perlarosa.eth',
+    ])
   })
 })

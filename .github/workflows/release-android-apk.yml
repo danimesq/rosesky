@@ -82,7 +82,7 @@ jobs:
           echo "Preparing APK for $RELEASE_TAG ($HEAD_SHA)"
 
       - name: Set up Expo and install dependencies
-        uses: ./.github/actions/setup-expo-project
+        uses: $/.github/actions/setup-expo-project
         with:
           expo-token: ${{ secrets.EXPO_TOKEN }}
           eas-version: '25.3.0'

@@ -275,7 +275,10 @@ function InlineNameAndHandle({
           {flexShrink: 10},
         ]}
         numberOfLines={1}>
-        <RainbowHandle handle={profile.handle} prefix={NON_BREAKING_SPACE + '@'} />
+        <RainbowHandle
+          handle={profile.handle}
+          prefix={NON_BREAKING_SPACE + '@'}
+        />
       </Text>
     </View>
   )

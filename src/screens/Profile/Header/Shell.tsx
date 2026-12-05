@@ -281,24 +281,22 @@ let ProfileHeaderShell = ({
     </GrowableAvatar>
   )
 
-  const liveDialog = live.isActive
-    ? isMe
-      ? (
-          <EditLiveDialog
-            control={liveStatusControl}
-            status={live}
-            embed={live.embed}
-          />
-        )
-      : (
-          <LiveStatusDialog
-            control={liveStatusControl}
-            status={live}
-            embed={live.embed}
-            profile={profile}
-          />
-        )
-    : null
+  const liveDialog = live.isActive ? (
+    isMe ? (
+      <EditLiveDialog
+        control={liveStatusControl}
+        status={live}
+        embed={live.embed}
+      />
+    ) : (
+      <LiveStatusDialog
+        control={liveStatusControl}
+        status={live}
+        embed={live.embed}
+        profile={profile}
+      />
+    )
+  ) : null
 
   const isMobile = width < 600
   const portraitBackgroundHeight = width * (16 / 9)

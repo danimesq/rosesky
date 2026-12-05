@@ -44,10 +44,19 @@ export function ProfileHeaderHandle({
     isError: ensLookupFailed,
   } = useEnsEthereumAddressForHandle(profile.handle)
 
-  const copyValue = async (value: string, label: string) => {
+  const copyValue = async (
+    value: string,
+    label: 'username' | 'DID' | 'Ethereum address',
+  ) => {
     try {
       await Clipboard.setStringAsync(value)
-      Toast.show(_(msg`${label} copied to clipboard`))
+      const successMessage =
+        label === 'username'
+          ? msg`Username copied to clipboard`
+          : label === 'DID'
+            ? msg`DID copied to clipboard`
+            : msg`Ethereum address copied to clipboard`
+      Toast.show(_(successMessage))
     } catch {
       Toast.show(_(msg`Failed to copy to clipboard`), {type: 'error'})
     }
@@ -127,7 +136,7 @@ export function ProfileHeaderHandle({
                   <Menu.Item
                     label={_(msg`Copy username`)}
                     onPress={() => {
-                      void copyValue(profile.handle, 'Username')
+                      void copyValue(profile.handle, 'username')
                     }}>
                     <Menu.ItemText>
                       <Trans>Copy username</Trans>

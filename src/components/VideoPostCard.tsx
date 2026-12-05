@@ -20,6 +20,7 @@ import {Link} from '#/components/Link'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import * as Hider from '#/components/moderation/Hider'
 import {Text} from '#/components/Typography'
+import {RainbowHandle} from '#/features/web3/RainbowHandle'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 
@@ -93,16 +94,15 @@ export function VideoPostCard({
           <UserAvatar type="user" size={20} avatar={post.author.avatar} />
           <MediaInsetBorder />
         </View>
-        <Text
+        <RainbowHandle
+          handle={post.author.handle}
           style={[
             a.flex_1,
             a.text_sm,
             a.leading_tight,
             t.atoms.text_contrast_medium,
           ]}
-          numberOfLines={1}>
-          {sanitizeHandle(post.author.handle, '@')}
-        </Text>
+        />
       </View>
     </View>
   )

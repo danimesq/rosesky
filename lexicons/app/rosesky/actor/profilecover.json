@@ -5,12 +5,11 @@
     "main": {
       "type": "record",
       "key": "literal:self",
-      "description": "Rosesky responsive profile-cover source and non-Desktop crop settings. Desktop remains app.bsky.actor.profile.banner.",
+      "description": "Rosesky profile-cover source fingerprint and non-Desktop rendition references. Desktop remains app.bsky.actor.profile.banner.",
       "record": {
         "type": "object",
         "required": [
           "version",
-          "source",
           "sourceCidV1Blake3",
           "sourceWidth",
           "sourceHeight",
@@ -24,23 +23,10 @@
             "minimum": 1,
             "maximum": 1
           },
-          "source": {
-            "type": "blob",
-            "accept": [
-              "image/jpeg",
-              "image/png",
-              "image/webp",
-              "image/heic",
-              "image/heif",
-              "image/gif"
-            ],
-            "maxSize": 10000000,
-            "description": "Sanitized original image before any crop or resize."
-          },
           "sourceCidV1Blake3": {
             "type": "string",
             "maxLength": 128,
-            "description": "CIDv1 raw/BLAKE3/base32 computed over the exact original source bytes. This is not the ATProto blob reference."
+            "description": "CIDv1 raw/BLAKE3/base32 computed over the exact original source bytes, which are not uploaded or stored as a PDS blob."
           },
           "sourceWidth": {
             "type": "integer",
@@ -65,7 +51,7 @@
               "image/webp"
             ],
             "maxSize": 1000000,
-            "description": "Mobile crop rendition; the original source is preserved separately."
+            "description": "Mobile crop rendition generated from the original source."
           },
           "tvBanner": {
             "type": "blob",
@@ -75,7 +61,7 @@
               "image/webp"
             ],
             "maxSize": 1000000,
-            "description": "TV crop rendition; the original source is preserved separately."
+            "description": "TV crop rendition generated from the original source."
           }
         }
       }

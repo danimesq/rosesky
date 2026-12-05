@@ -339,14 +339,15 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
                       />
                     </View>
                   </View>
-                  <RainbowHandle
-                    handle={post.author.handle}
+                  <Text
                     style={[
                       a.text_md,
                       a.leading_snug,
                       t.atoms.text_contrast_medium,
                     ]}
-                  />
+                    numberOfLines={1}>
+                    <RainbowHandle handle={post.author.handle} />
+                  </Text>
                 </ProfileHoverCard>
               </View>
             </Link>

@@ -326,10 +326,12 @@ export function Handle({
 }) {
   const t = useTheme()
   return (
-    <RainbowHandle
-      handle={profile.handle}
+    <Text
+      emoji
       style={[a.leading_snug, t.atoms.text_contrast_medium, textStyle]}
-    />
+      numberOfLines={1}>
+      <RainbowHandle handle={profile.handle} />
+    </Text>
   )
 }
 

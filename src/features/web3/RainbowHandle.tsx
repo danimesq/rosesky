@@ -6,10 +6,12 @@ import Animated, {
   interpolateColor,
   useAnimatedStyle,
   useSharedValue,
+  type SharedValue,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated'
 
+import {sanitizeHandle} from '#/lib/strings/handles'
 import {useA11y} from '#/state/a11y'
 import {Text} from '#/components/Typography'
 import {getEnsNameFromAtprotoHandle} from './identity'
@@ -37,7 +39,7 @@ function RainbowLetter({
   character: string
   index: number
   count: number
-  progress: ReturnType<typeof useSharedValue<number>>
+  progress: SharedValue<number>
 }) {
   const animatedStyle = useAnimatedStyle(() => {
     const phase = (progress.get() + index / Math.max(count, 1)) % 1
@@ -66,7 +68,8 @@ export function RainbowHandle({
   const {reduceMotionEnabled} = useA11y()
   const progress = useSharedValue(0)
   const isEnsAlias = !!getEnsNameFromAtprotoHandle(handle)
-  const displayValue = `${prefix}${handle.toLocaleLowerCase()}`
+  const value = sanitizeHandle(handle, prefix, forceLeftToRight)
+  const characters = Array.from(value)
 
   useEffect(() => {
     if (!isEnsAlias || reduceMotionEnabled) {
@@ -88,21 +91,15 @@ export function RainbowHandle({
     return () => cancelAnimation(progress)
   }, [isEnsAlias, progress, reduceMotionEnabled])
 
-  // sanitizeHandle is used by the parent component for invalid-handle handling.
-  // forceLeftToRight is kept as an explicit prop for a stable call-site contract.
-  const value = forceLeftToRight
-    ? displayValue
-    : displayValue
-
   return (
     <Text emoji numberOfLines={numberOfLines} style={style}>
       {isEnsAlias ? (
-        Array.from(value).map((character, index) => (
+        characters.map((character, index) => (
           <RainbowLetter
             key={index}
             character={character}
             index={index}
-            count={Array.from(value).length}
+            count={characters.length}
             progress={progress}
           />
         ))

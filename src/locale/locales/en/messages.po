@@ -1284,21 +1284,21 @@ msgstr ""
 #. Quote count display, the <0> tags enclose the number of quotes in bold (will never be 0)
 #. placeholder {0}: formatPostStatCount(post.quoteCount)
 #. placeholder {1}: post.quoteCount
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:452
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:453
 msgid "<0>{0}</0> {1, plural, one {quote} other {quotes}}"
 msgstr ""
 
 #. Repost count display, the <0> tags enclose the number of reposts in bold (will never be 0)
 #. placeholder {0}: formatPostStatCount(post.repostCount)
 #. placeholder {1}: post.repostCount
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:431
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:432
 msgid "<0>{0}</0> {1, plural, one {repost} other {reposts}}"
 msgstr ""
 
 #. Save count display, the <0> tags enclose the number of saves in bold (will never be 0)
 #. placeholder {0}: formatPostStatCount(post.bookmarkCount)
 #. placeholder {1}: post.bookmarkCount
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:471
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:472
 msgid "<0>{0}</0> {1, plural, one {save} other {saves}}"
 msgstr ""
 
@@ -1352,7 +1352,7 @@ msgid "<0>You</0> and<1> </1><2>{0} </2>are included in your Starter Pack"
 msgstr "<0>You</0> and<1> </1><2>{0} </2>are included in your Starter Pack"
 
 #: src/lib/strings/handles.ts:38
-#: src/screens/Profile/Header/Handle.tsx:70
+#: src/screens/Profile/Header/Handle.tsx:99
 msgid "⚠Invalid Handle"
 msgstr ""
 
@@ -2300,8 +2300,8 @@ msgstr "An issue occurred starting the group chat, please try again."
 
 #: src/components/hooks/useFollowMethods.ts:39
 #: src/components/hooks/useFollowMethods.ts:56
-#: src/components/ProfileCard.tsx:510
-#: src/components/ProfileCard.tsx:535
+#: src/components/ProfileCard.tsx:511
+#: src/components/ProfileCard.tsx:536
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:218
 msgid "An issue occurred, please try again."
 msgstr ""
@@ -2537,12 +2537,12 @@ msgid "Apps"
 msgstr "Apps"
 
 #. placeholder {0}: niceDate(i18n, createdAt, 'medium')
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:659
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:660
 msgid "Archived from {0}"
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:630
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:668
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:631
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:669
 msgid "Archived post"
 msgstr ""
 
@@ -2755,7 +2755,7 @@ msgstr "Awaiting review"
 #: src/screens/Messages/components/InviteLinkDialog.tsx:274
 #: src/screens/Messages/components/InviteLinkDialog.tsx:302
 #: src/screens/Messages/Inbox.tsx:233
-#: src/screens/Profile/Header/Shell.tsx:197
+#: src/screens/Profile/Header/Shell.tsx:186
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:267
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:276
 #: src/screens/Signup/BackNextButtons.tsx:42
@@ -3039,7 +3039,7 @@ msgstr "bloomscrolling booksky"
 msgid "Bluesky"
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:684
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:685
 msgid "Bluesky cannot confirm the authenticity of the claimed date."
 msgstr ""
 
@@ -3752,6 +3752,11 @@ msgstr ""
 msgid "Choose your username"
 msgstr ""
 
+#: src/components/Lightbox/Lightbox.tsx:30
+#: src/components/Lightbox/Lightbox.web.tsx:325
+msgid "CID copied to clipboard"
+msgstr "CID copied to clipboard"
+
 #: src/screens/Search/components/AdvancedSearchDialog/AutocompleteInput/index.native.tsx:73
 #: src/screens/Search/components/AdvancedSearchDialog/AutocompleteInput/index.tsx:110
 #: src/screens/Search/components/AdvancedSearchDialog/ClearableInput.tsx:50
@@ -3946,19 +3951,19 @@ msgstr ""
 msgid "Close drawer menu"
 msgstr ""
 
-#: src/components/Lightbox/chrome/Header.tsx:51
+#: src/components/Lightbox/chrome/Header.tsx:57
 msgid "Close image"
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:75
-#: src/components/Lightbox/Lightbox.web.tsx:340
+#: src/components/Lightbox/Lightbox.web.tsx:77
+#: src/components/Lightbox/Lightbox.web.tsx:358
 msgid "Close image viewer"
 msgstr ""
 
 #: src/components/ContextMenu/Backdrop.ios.tsx:53
 #: src/components/ContextMenu/Backdrop.ios.tsx:79
 #: src/components/ContextMenu/Backdrop.tsx:45
-#: src/components/Lightbox/chrome/ImageMenu.tsx:128
+#: src/components/Lightbox/chrome/ImageMenu.tsx:130
 msgid "Close menu"
 msgstr ""
 
@@ -4345,16 +4350,29 @@ msgstr ""
 msgid "Copy author DID"
 msgstr ""
 
+#: src/components/Lightbox/chrome/ImageMenu.tsx:145
+#: src/components/Lightbox/Lightbox.web.tsx:322
+#: src/components/Lightbox/Lightbox.web.tsx:330
+msgid "Copy CID"
+msgstr "Copy CID"
+
 #: src/components/dialogs/Embed.tsx:187
 #: src/components/dialogs/Embed.tsx:203
 msgid "Copy code"
 msgstr ""
 
+#: src/screens/Profile/Header/Handle.tsx:151
+#: src/screens/Profile/Header/Handle.tsx:156
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:504
 #: src/view/com/profile/ProfileMenu.tsx:565
 #: src/view/com/profile/ProfileMenu.tsx:568
 msgid "Copy DID"
 msgstr ""
+
+#: src/screens/Profile/Header/Handle.tsx:162
+#: src/screens/Profile/Header/Handle.tsx:171
+msgid "Copy Ethereum address"
+msgstr "Copy Ethereum address"
 
 #: src/components/atmosphere/AtmosphereCardMenu.tsx:198
 msgid "Copy gallery AT URI"
@@ -4421,6 +4439,11 @@ msgstr ""
 msgid "Copy post text"
 msgstr ""
 
+#: src/screens/Profile/Header/Handle.tsx:124
+#: src/screens/Profile/Header/Handle.tsx:132
+msgid "Copy profile identifiers"
+msgstr "Copy profile identifiers"
+
 #: src/components/atmosphere/AtmosphereCardMenu.tsx:196
 msgid "Copy publication AT URI"
 msgstr "Copy publication AT URI"
@@ -4432,6 +4455,11 @@ msgstr ""
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:457
 msgid "Copy TXT record value"
 msgstr ""
+
+#: src/screens/Profile/Header/Handle.tsx:141
+#: src/screens/Profile/Header/Handle.tsx:146
+msgid "Copy username"
+msgstr "Copy username"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:41
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:108
@@ -5055,6 +5083,10 @@ msgstr ""
 msgid "Dialog: Set search filters"
 msgstr "Dialog: Set search filters"
 
+#: src/screens/Profile/Header/Handle.tsx:57
+msgid "DID copied to clipboard"
+msgstr "DID copied to clipboard"
+
 #: src/screens/Settings/AppearanceSettings.tsx:108
 msgid "Dim"
 msgstr ""
@@ -5301,7 +5333,7 @@ msgstr ""
 msgid "Double tap to close the dialog"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1293
+#: src/screens/VideoFeed/index.tsx:1294
 msgid "Double tap to like"
 msgstr ""
 
@@ -5322,8 +5354,8 @@ msgctxt "button"
 msgid "Download chat data"
 msgstr "Download chat data"
 
-#: src/components/Lightbox/Lightbox.web.tsx:318
-#: src/components/Lightbox/Lightbox.web.tsx:330
+#: src/components/Lightbox/Lightbox.web.tsx:336
+#: src/components/Lightbox/Lightbox.web.tsx:348
 msgid "Download image"
 msgstr "Download image"
 
@@ -5725,6 +5757,10 @@ msgstr ""
 msgid "ENDED"
 msgstr "ENDED"
 
+#: src/screens/Profile/Header/Handle.tsx:175
+msgid "ENS lookup unavailable"
+msgstr "ENS lookup unavailable"
+
 #: src/view/com/composer/videos/SubtitleDialog.tsx:182
 msgid "Ensure you have selected a language for each caption file."
 msgstr "Ensure you have selected a language for each caption file."
@@ -5840,6 +5876,10 @@ msgstr ""
 msgid "Error: {error}"
 msgstr ""
 
+#: src/screens/Profile/Header/Handle.tsx:58
+msgid "Ethereum address copied to clipboard"
+msgstr "Ethereum address copied to clipboard"
+
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:17
 msgid "Events"
 msgstr "Events"
@@ -5899,7 +5939,7 @@ msgid "Exit fullscreen"
 msgstr ""
 
 #: src/components/Lightbox/chrome/Footer.tsx:75
-#: src/components/Lightbox/Lightbox.web.tsx:251
+#: src/components/Lightbox/Lightbox.web.tsx:254
 msgid "Expand alt text"
 msgstr ""
 
@@ -5920,7 +5960,7 @@ msgstr ""
 msgid "Expands list of users"
 msgstr "Expands list of users"
 
-#: src/screens/VideoFeed/index.tsx:1178
+#: src/screens/VideoFeed/index.tsx:1179
 msgid "Expands or collapses post text"
 msgstr ""
 
@@ -6044,11 +6084,20 @@ msgstr "Failed to add to Starter Pack"
 msgid "Failed to change handle. Please try again."
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:308
+#: src/components/Lightbox/Lightbox.tsx:31
+#: src/components/Lightbox/Lightbox.web.tsx:326
+msgid "Failed to copy CID"
+msgstr "Failed to copy CID"
+
+#: src/components/Lightbox/Lightbox.web.tsx:311
 #: src/features/inviteFriends/InviteFriendsDialogInner.tsx:126
 #: src/screens/Search/Shell.tsx:537
 msgid "Failed to copy link"
 msgstr "Failed to copy link"
+
+#: src/screens/Profile/Header/Handle.tsx:61
+msgid "Failed to copy to clipboard"
+msgstr "Failed to copy to clipboard"
 
 #: src/screens/Settings/components/AddAppPasswordDialog.tsx:174
 msgid "Failed to create app password. Please try again."
@@ -6267,7 +6316,7 @@ msgstr ""
 msgid "Failed to save draft"
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:325
+#: src/components/Lightbox/Lightbox.web.tsx:343
 msgid "Failed to save image"
 msgstr "Failed to save image"
 
@@ -6656,14 +6705,14 @@ msgstr "Focused {focusCount} times"
 
 #. User is not following this account, click to follow
 #. User is not following this account, click to follow
-#: src/components/ProfileCard.tsx:551
+#: src/components/ProfileCard.tsx:552
 #: src/components/ProfileHoverCard/index.web.tsx:529
 #: src/components/ProfileHoverCard/index.web.tsx:540
 #: src/screens/Messages/ConversationSettings/Member.tsx:170
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:233
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:170
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:430
-#: src/screens/VideoFeed/index.tsx:1062
+#: src/screens/VideoFeed/index.tsx:1063
 msgid "Follow"
 msgstr ""
 
@@ -6677,7 +6726,7 @@ msgstr ""
 msgid "Follow {displayName}"
 msgstr "Follow {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1041
+#: src/screens/VideoFeed/index.tsx:1042
 msgid "Follow {handle}"
 msgstr ""
 
@@ -6716,7 +6765,7 @@ msgstr ""
 
 #. User is not following this account, click to follow back
 #. User is not following this account, click to follow back
-#: src/components/ProfileCard.tsx:547
+#: src/components/ProfileCard.tsx:548
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:229
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:168
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:428
@@ -6777,13 +6826,13 @@ msgstr ""
 
 #. User is following this account, click to unfollow
 #. User is following this account, click to unfollow
-#: src/components/ProfileCard.tsx:542
+#: src/components/ProfileCard.tsx:543
 #: src/components/ProfileHoverCard/index.web.tsx:528
 #: src/components/ProfileHoverCard/index.web.tsx:539
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:224
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:426
-#: src/screens/VideoFeed/index.tsx:1060
+#: src/screens/VideoFeed/index.tsx:1061
 msgid "Following"
 msgstr ""
 
@@ -6796,7 +6845,7 @@ msgstr ""
 
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
-#: src/components/ProfileCard.tsx:496
+#: src/components/ProfileCard.tsx:497
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:265
 msgid "Following {0}"
 msgstr ""
@@ -6805,7 +6854,7 @@ msgstr ""
 msgid "Following {displayName}"
 msgstr "Following {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1040
+#: src/screens/VideoFeed/index.tsx:1041
 msgid "Following {handle}"
 msgstr ""
 
@@ -6830,7 +6879,7 @@ msgid "Follows"
 msgstr "Follows"
 
 #: src/components/Pills.tsx:215
-#: src/screens/Profile/Header/Handle.tsx:39
+#: src/screens/Profile/Header/Handle.tsx:72
 msgid "Follows you"
 msgstr ""
 
@@ -7128,8 +7177,8 @@ msgstr ""
 #: src/screens/ProfileList/components/ErrorScreen.tsx:38
 #: src/screens/ProfileList/components/ErrorScreen.tsx:44
 #: src/screens/VideoFeed/components/Header.tsx:166
-#: src/screens/VideoFeed/index.tsx:1356
-#: src/screens/VideoFeed/index.tsx:1360
+#: src/screens/VideoFeed/index.tsx:1357
+#: src/screens/VideoFeed/index.tsx:1361
 #: src/view/com/auth/LoggedOut.tsx:127
 #: src/view/com/profile/ProfileFollowers.tsx:225
 #: src/view/com/profile/ProfileFollowers.tsx:226
@@ -7455,12 +7504,12 @@ msgstr ""
 msgid "Hi there!"
 msgstr ""
 
-#: src/components/VideoPostCard.tsx:168
-#: src/components/VideoPostCard.tsx:451
+#: src/components/VideoPostCard.tsx:169
+#: src/components/VideoPostCard.tsx:452
 msgid "Hidden"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:853
+#: src/screens/VideoFeed/index.tsx:854
 msgid "Hidden by your moderation settings."
 msgstr ""
 
@@ -7675,7 +7724,7 @@ msgstr ""
 msgid "I'm on Bluesky as {0} - come find me! https://bsky.app/download"
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:252
+#: src/components/Lightbox/Lightbox.web.tsx:255
 msgid "If alt text is long, toggles alt text expanded state"
 msgstr ""
 
@@ -7748,7 +7797,7 @@ msgstr "Image {0}"
 #. placeholder {1}: images.length
 #. placeholder {1}: imgs.length
 #: src/components/images/Gallery/index.tsx:213
-#: src/components/Lightbox/Lightbox.web.tsx:267
+#: src/components/Lightbox/Lightbox.web.tsx:270
 msgid "Image {0} of {1}"
 msgstr ""
 
@@ -7785,13 +7834,13 @@ msgstr "Image is hidden due to your moderation settings."
 msgid "Image is unavailable."
 msgstr "Image is unavailable."
 
-#: src/components/Lightbox/chrome/ImageMenu.tsx:105
-#: src/components/Lightbox/Lightbox.web.tsx:271
-#: src/components/Lightbox/Lightbox.web.tsx:279
+#: src/components/Lightbox/chrome/ImageMenu.tsx:107
+#: src/components/Lightbox/Lightbox.web.tsx:274
+#: src/components/Lightbox/Lightbox.web.tsx:282
 msgid "Image options"
 msgstr "Image options"
 
-#: src/components/Lightbox/Lightbox.web.tsx:322
+#: src/components/Lightbox/Lightbox.web.tsx:340
 #: src/lib/media/save-image.ios.ts:32
 #: src/lib/media/save-image.ts:34
 msgid "Image saved"
@@ -7801,7 +7850,7 @@ msgstr ""
 msgid "Image saved to your photos"
 msgstr "Image saved to your photos"
 
-#: src/components/Lightbox/Lightbox.web.tsx:84
+#: src/components/Lightbox/Lightbox.web.tsx:86
 msgid "Image viewer"
 msgstr ""
 
@@ -8574,7 +8623,7 @@ msgstr "Link copied"
 msgid "Link copied – paste it in {label}"
 msgstr "Link copied – paste it in {label}"
 
-#: src/components/Lightbox/Lightbox.web.tsx:306
+#: src/components/Lightbox/Lightbox.web.tsx:309
 msgid "Link copied to clipboard"
 msgstr "Link copied to clipboard"
 
@@ -8903,6 +8952,10 @@ msgstr ""
 #: src/components/RichTextTag.tsx:55
 msgid "Long press to open tag menu for {0}"
 msgstr ""
+
+#: src/screens/Profile/Header/Handle.tsx:173
+msgid "Looking up ENS address…"
+msgstr "Looking up ENS address…"
 
 #: src/screens/Feeds/NoSavedFeedsOfAnyType.tsx:44
 msgid "Looks like you haven't saved any feeds! Use our recommendations or browse more below."
@@ -9721,7 +9774,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: src/components/Lightbox/Lightbox.web.tsx:224
+#: src/components/Lightbox/Lightbox.web.tsx:227
 msgid "Next image"
 msgstr ""
 
@@ -9789,6 +9842,10 @@ msgstr ""
 msgid "No drafts yet"
 msgstr ""
 
+#: src/screens/Profile/Header/Handle.tsx:176
+msgid "No Ethereum address found"
+msgstr "No Ethereum address found"
+
 #: src/features/liveNow/components/EditLiveDialog.tsx:136
 msgid "No expiry set"
 msgstr ""
@@ -9837,7 +9894,7 @@ msgstr ""
 
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
-#: src/components/ProfileCard.tsx:524
+#: src/components/ProfileCard.tsx:525
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:294
 msgid "No longer following {0}"
 msgstr ""
@@ -10180,7 +10237,7 @@ msgstr ""
 #: src/components/dms/InitiateChatFlow.tsx:870
 #: src/components/dms/MessageItem.tsx:758
 #: src/screens/Login/PasswordUpdatedForm.tsx:35
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:690
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:691
 msgid "Okay"
 msgstr ""
 
@@ -11360,10 +11417,10 @@ msgstr ""
 msgid "Post failed to upload. Please check your Internet connection and try again."
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:135
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:136
 #: src/screens/PostThread/components/ThreadItemPost.tsx:121
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:112
-#: src/screens/VideoFeed/index.tsx:593
+#: src/screens/VideoFeed/index.tsx:594
 msgid "Post has been deleted"
 msgstr ""
 
@@ -11519,7 +11576,7 @@ msgstr "Previous appeal denied"
 msgid "Previous appeal resolved"
 msgstr "Previous appeal resolved"
 
-#: src/components/Lightbox/Lightbox.web.tsx:203
+#: src/components/Lightbox/Lightbox.web.tsx:206
 msgid "Previous image"
 msgstr ""
 
@@ -11592,7 +11649,7 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: src/screens/Profile/Header/Shell.tsx:187
+#: src/screens/Profile/Header/Shell.tsx:370
 msgid "Profile banner placeholder"
 msgstr "Profile banner placeholder"
 
@@ -11728,7 +11785,7 @@ msgstr ""
 msgid "Quotes"
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:448
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:449
 msgid "Quotes of this post"
 msgstr ""
 
@@ -11781,11 +11838,11 @@ msgstr "Read about how to use advanced search filters"
 msgid "Read blog post"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1179
+#: src/screens/VideoFeed/index.tsx:1180
 msgid "Read less"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1179
+#: src/screens/VideoFeed/index.tsx:1180
 msgid "Read more"
 msgstr ""
 
@@ -12574,7 +12631,7 @@ msgstr ""
 msgid "Reposts Hidden"
 msgstr "Reposts Hidden"
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:427
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:428
 msgid "Reposts of this post"
 msgstr ""
 
@@ -12794,7 +12851,7 @@ msgstr ""
 
 #: src/screens/ProfileList/components/ErrorScreen.tsx:39
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:577
-#: src/screens/VideoFeed/index.tsx:1357
+#: src/screens/VideoFeed/index.tsx:1358
 #: src/view/screens/NotFound.tsx:55
 msgid "Returns to previous page"
 msgstr ""
@@ -12894,7 +12951,7 @@ msgstr ""
 msgid "Save draft?"
 msgstr ""
 
-#: src/components/Lightbox/chrome/ImageMenu.tsx:142
+#: src/components/Lightbox/chrome/ImageMenu.tsx:151
 #: src/components/MediaPreview.tsx:237
 #: src/components/Post/Embed/ImageContextMenu.tsx:70
 #: src/components/StarterPack/ShareDialog.tsx:145
@@ -13631,9 +13688,9 @@ msgstr ""
 msgid "Share feedback"
 msgstr "Share feedback"
 
-#: src/components/Lightbox/chrome/ImageMenu.tsx:137
-#: src/components/Lightbox/Lightbox.web.tsx:287
-#: src/components/Lightbox/Lightbox.web.tsx:313
+#: src/components/Lightbox/chrome/ImageMenu.tsx:139
+#: src/components/Lightbox/Lightbox.web.tsx:290
+#: src/components/Lightbox/Lightbox.web.tsx:316
 msgid "Share image"
 msgstr "Share image"
 
@@ -13775,8 +13832,8 @@ msgstr ""
 #: src/features/liveNow/components/LiveStatusDialog.tsx:315
 #: src/features/liveNow/components/LiveStatusDialog.tsx:319
 #: src/screens/List/ListHiddenScreen.tsx:193
-#: src/screens/VideoFeed/index.tsx:856
-#: src/screens/VideoFeed/index.tsx:862
+#: src/screens/VideoFeed/index.tsx:857
+#: src/screens/VideoFeed/index.tsx:863
 msgid "Show anyway"
 msgstr ""
 
@@ -13918,7 +13975,7 @@ msgstr "Shows {0} notifications"
 msgid "Shows how view counts work"
 msgstr "Shows how view counts work"
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:631
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:632
 msgid "Shows information about when this post was created"
 msgstr ""
 
@@ -14895,7 +14952,7 @@ msgstr ""
 msgid "That's all, folks!"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1327
+#: src/screens/VideoFeed/index.tsx:1328
 msgid "That's everything!"
 msgstr ""
 
@@ -15547,7 +15604,7 @@ msgstr "This post can’t be shared as an image."
 
 #. placeholder {0}: niceDate(i18n, createdAt)
 #. placeholder {1}: niceDate(i18n, indexedAt)
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:671
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:672
 msgid "This post claims to have been created on <0>{0}</0>, but was first seen by Bluesky on <1>{1}</1>."
 msgstr ""
 
@@ -16118,7 +16175,7 @@ msgstr ""
 msgid "Unfollow account"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1044
+#: src/screens/VideoFeed/index.tsx:1045
 msgid "Unfollows the user"
 msgstr ""
 
@@ -16518,6 +16575,10 @@ msgstr ""
 msgid "Username cannot begin or end with a hyphen"
 msgstr ""
 
+#: src/screens/Profile/Header/Handle.tsx:55
+msgid "Username copied to clipboard"
+msgstr "Username copied to clipboard"
+
 #: src/screens/Signup/StepHandle/index.tsx:200
 msgid "Username is available"
 msgstr "Username is available"
@@ -16679,12 +16740,12 @@ msgid "Video Feed"
 msgstr ""
 
 #. placeholder {0}: author.handle
-#: src/components/VideoPostCard.tsx:113
+#: src/components/VideoPostCard.tsx:114
 msgid "Video from {0}: {text}"
 msgstr ""
 
 #. placeholder {0}: sanitizeHandle( post.author.handle, '@', )
-#: src/screens/VideoFeed/index.tsx:1289
+#: src/screens/VideoFeed/index.tsx:1290
 msgid "Video from {0}. Tap to play or pause the video"
 msgstr ""
 
@@ -16693,11 +16754,11 @@ msgstr ""
 msgid "Video Games"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1288
+#: src/screens/VideoFeed/index.tsx:1289
 msgid "Video is paused"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1288
+#: src/screens/VideoFeed/index.tsx:1289
 msgid "Video is playing"
 msgstr ""
 
@@ -16743,21 +16804,26 @@ msgid "View {0}"
 msgstr "View {0}"
 
 #. placeholder {0}: profile.handle
-#: src/screens/Profile/Header/Shell.tsx:280
+#: src/screens/Profile/Header/Shell.tsx:253
 msgid "View {0}'s avatar"
 msgstr ""
+
+#. placeholder {0}: profile.handle
+#: src/screens/Profile/Header/Shell.tsx:318
+msgid "View {0}'s banner"
+msgstr "View {0}'s banner"
 
 #. placeholder {0}: info.creatorHandle
 #. placeholder {0}: profile.handle
 #. placeholder {0}: sanitizeDisplayName( post.author.displayName || post.author.handle, )
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:544
 #: src/screens/Search/components/SearchProfileCard.tsx:37
-#: src/screens/VideoFeed/index.tsx:1005
+#: src/screens/VideoFeed/index.tsx:1006
 msgid "View {0}'s profile"
 msgstr ""
 
 #. placeholder {0}: profile.displayName || sanitizeHandle(profile.handle)
-#: src/components/ProfileCard.tsx:146
+#: src/components/ProfileCard.tsx:147
 msgid "View {0}’s profile"
 msgstr "View {0}’s profile"
 
@@ -16844,8 +16910,8 @@ msgstr "View Bluesky profile"
 msgid "View debug entry"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:884
-#: src/screens/VideoFeed/index.tsx:902
+#: src/screens/VideoFeed/index.tsx:885
+#: src/screens/VideoFeed/index.tsx:903
 msgid "View details"
 msgstr ""
 
@@ -16922,7 +16988,7 @@ msgstr ""
 msgid "View profile"
 msgstr ""
 
-#: src/screens/Profile/Header/Shell.tsx:187
+#: src/screens/Profile/Header/Shell.tsx:369
 msgid "View profile banner"
 msgstr "View profile banner"
 
@@ -16971,7 +17037,7 @@ msgstr ""
 msgid "View users who like this feed"
 msgstr ""
 
-#: src/components/VideoPostCard.tsx:390
+#: src/components/VideoPostCard.tsx:391
 msgid "View video"
 msgstr ""
 
@@ -17011,7 +17077,7 @@ msgstr ""
 msgid "Views full image"
 msgstr ""
 
-#: src/components/VideoPostCard.tsx:112
+#: src/components/VideoPostCard.tsx:113
 msgid "Views video in immersive mode"
 msgstr ""
 
@@ -18158,7 +18224,7 @@ msgstr ""
 msgid "You've reached your daily limit for video uploads (too many videos)"
 msgstr ""
 
-#: src/screens/VideoFeed/index.tsx:1336
+#: src/screens/VideoFeed/index.tsx:1337
 msgid "You've run out of videos to watch. Maybe it's a good time to take a break?"
 msgstr ""
 
